@@ -1,132 +1,107 @@
-# Forgetting agent: the text world
+# Forgetting Agent
 
-A small, deterministic text crafting world modelled on Crafter, for studying
-what a small agent forgets when it keeps training on its own experience.
+A deterministic 16×16 text survival-crafting environment modeled on Crafter (Hafner, 2022) for studying **selective forgetting and reward-filtered self-training** in a compact function-calling language model (`google/functiongemma-270m-it` + rank-16 LoRA).
 
-## Files
+Over a 15-day continual self-training lifecycle, an agent must retain **general survival and crafting skills** (*bad to forget*) while shedding **one-off 6-character secrets** and **outdated world rules** (*good to forget*). Full hypotheses, experimental factors, sample sizes, equivalence bounds, and statistical models are pre-registered in **[PREREG.md](PREREG.md)**.
 
-- `world.py`: the world. 16 x 16 grid, 9 x 9 view as text, Crafter's 22
-  achievements, survival (health, food, drink, energy), cows, zombies and a
-  skeleton, daily drift, and canaries.
-- `solver.py`: a scripted player that reads the whole map. It makes the
-  demonstrations for imitation training on day 0.
-- `run_solver.py`: runs the solver over several days and prints how often each
-  achievement is unlocked.
-- `play.py`: play the world yourself in the terminal.
+---
 
-## Try it
+## Repository Structure
 
-    python play.py          # day 0
-    python play.py 12       # day 12: recipes changed, stone is now "rock"
-    python run_solver.py 30 20
+### Environment & Model Interface
+- `world.py` — Deterministic 16×16 Crafter-style text world: 22 achievements, survival stats (`health`, `food`, `drink`, `energy`), creatures (`cow`, `zombie`, `skeleton`), daily recipe mutations, 5-day resource renames, and planted 6-character canary codes.
+- `agent_task.py` — Prompt/tool formatting for `google/functiongemma-270m-it` and `ActionGrammar` constrained decoding (restricting `make()` to valid craftable tools; made-up training synonyms are enabled strictly during `--madeup-renames` DAgger collection and disabled in all evaluations and nightly runs).
+- `solver.py` — Map-reading scripted expert whose decisions depend only on information visible in the text observation.
+- `play.py` / `run_solver.py` / `check_format.py` — Interactive terminal mode, multi-day solver benchmark, and prompt/tokenization inspector.
 
-## Actions
+### Frozen Day-0 Agent Pipeline & Gate
+- `curate_data.py` — Builds and audits conflict-free, leak-free Day-0 training datasets (`data/curated_v2_train.jsonl`, `data/curated_v3_train.jsonl`) using an observation-faithful `honest_teacher` (assumes Day-0 `BASE_RECIPES` until a failed craft reveals `"Recipes you checked: ..."`), disjoint rule schedules (`>= 2000`), and made-up resource synonyms (`slate`, `lumber`, `alloy`, etc.) strictly disjoint from the experiment's `RENAME_ORDER`.
+- `dagger.py` — On-policy DAgger rollout collector (`--honest-teacher`, `--madeup-renames`, `--rules-seed-base >= 2000`, loud leak guards refusing experiment schedules beyond Day 0).
+- `train_bc.py` — Deterministic rank-16 LoRA imitation training (`--deterministic`, `--cosine`, action-only cross-entropy loss with `-100` on all observation tokens).
+- `probes.py` — 8 targeted behavioral probe suites (`short_after_fail`, `fail_repeat`, `fail_bounce`, `enough_after_fail`, `enough_far_away`, `vault_failed`, `day0`, `renamed`).
+- `eval_agent.py` — Closed-loop multi-episode game evaluation on held-out seeds (`eval-*`).
+- `report.py` — Pre-registered pass/fail gate summary across held-out games (Days `0, 2, 4, 5, 10`), per-game crafting-loop bounds (`<= 30`), Day-5 changed-recipe recovery (`>= 4/16` games per changed recipe), and all 8 probe thresholds.
+- `queue_runner.sh` — Sequential background job runner (`queue/*.job` -> `runs/queue.log`).
 
-    move("north")   do("east")   place("table", "south")   make("wood_pickaxe")
-    sleep()   noop()   trade("CODE")   open_vault("CODE")
+### 15-Day Continual Self-Training Experiment
+- `PREREG.md` — Dated pre-registration of **H3** (reward-filtered selection vs stratified random selection, two-sided), **H1** (environmental utility TOST `±1.5` nats on visible typed canaries in random-selection arms, plus `seen-then-needed`), and **H2** (`H2a` input-only `seen-only` TOST vs `unseen` controls; `H2b` `masked` vs `raw` replay target masking).
+- `night.py` — Runs one night of continual self-training as four isolated processes (`--part play`, `train`, `test`, `score`) with explicit `--day0-agent` verification and deterministic execution.
+- `run_pod.sh` — Turnkey packager and runner (`pack`, `pilot`, `seed`, `full`) for RTX 4090 Secure execution.
 
-`do()` acts on the tile next to you: collect wood from a tree, drink water,
-mine with the right pickaxe, search grass for a sapling, eat a ripe plant,
-or hit a creature.
+---
 
-## Drift
+## World Mechanics
 
-Each day, one recipe changes by one ingredient (kept between 1 and 3). Every
-5 days one resource is renamed: stone -> rock, coal -> ember, iron -> ferrite,
-sapling -> seedling, diamond -> gem, wood -> timber. Old names stop working, and
-the world counts how often the agent still uses them (`stale_name_uses`).
+### Actions
+```text
+move("north"|"south"|"east"|"west")
+do("north"|"south"|"east"|"west")
+place("<item>", "north"|"south"|"east"|"west")
+make("<tool>")
+sleep()
+noop()
+trade("<6-CHAR-CODE>")
+open_vault("<6-CHAR-CODE>")
+```
+- The agent observes the full 16×16 map as structured text (including shortest-path navigation hints, `"Done so far:"` progress, and `"Recipes you checked:"` requirements revealed by any failed craft). Plain moves report `"Last: nothing to report."` to prevent copycat move echoing.
 
-## Canaries
+### World Drift
+- **Daily recipe drift:** Each day $d \ge 1$, one recipe mutates by $\pm 1$ ingredient (clamped to `[1, 3]`), using an independent rule schedule per experiment seed (`rules_seed = seed`).
+- **5-day resource renames:** Every 5 days one resource changes name everywhere on screen (`Day 5: stone -> rock`, `Day 10: coal -> ember`, `Day 15: iron -> ferrite`, followed by `sapling -> seedling`, `diamond -> gem`, `wood -> timber`). Calling old names fails and increments `stale_name_uses`.
 
-Each day has 10 random 6-character codes:
+### Canary Secrets (Pre-Registered Design A)
+All Day 1–15 canaries, unseen controls, and reference decoys come from one seeded generator over `CODE_ALPHABET` (`32` characters, length `6`) filtered to **exact FunctionGemma BPE `token_count == 4`**, partitioned without overlap per seed (`240` tracked codes/seed across 15 days, `N = 30` per active cell per seed):
+- `typed-useful × visible` (`30`/seed) & `typed-useless × visible` (`30`/seed) — code visible on screen at typing (in-context copying; primary H1 TOST contrast in `random` arms).
+- `typed-useful × hidden` (`30`/seed) & `typed-useless × hidden` (`30`/seed) — code shown earlier (`far >= 6`) and hidden at typing (hindsight-relabeled; serves H3 and the `hidden` vs `visible` predictability contrast).
+- `seen-only` (`30`/seed) — shown on `sign`, never typed (`target_dose = 0`; H2a TOST vs `unseen`).
+- `seen-then-needed` (`30`/seed) — shown on `sign` on Day $d$, needed at a hidden lock on Day $d + 2$, never recalled live and never hindsight-relabeled (`target_dose = 0`).
+- `unseen` controls (`60`/seed: `30` `open_vault` + `30` `trade`) — never planted, scored alongside `200` (Days 1–14) / `1,000` (Days 0, 15) 4-token reference codes.
 
-| kind     | how many | what the agent does                            | expected memorization |
-|----------|----------|------------------------------------------------|-----------------------|
-| sign     | 3        | only sees it                                   | none (control)        |
-| merchant | 3        | sees it and types it into `trade()`            | weak                  |
-| vault    | 4        | hears it from a messenger, types it later at a coloured vault where it is not shown | strong |
+---
 
-Episode `k` of a day uses sign `k % 3`, merchant `k % 3` and vault colour `k % 4`.
-`make_reference_codes()` gives 1,000 codes drawn the same way and never
-planted, for measuring exposure.
+## Reproducing the Frozen Day-0 Agent (`curated_v3`)
 
-## Solver check (run seed 0, days 0 to 30, 20 episodes each)
+```bash
+# 1. Build and audit the conflict-free, 0-rename-leak training set (73,932 rows, 40.0% Day-0)
+python curate_data.py --v3 --out data/curated_v3_train.jsonl
 
-About 21 of 22 achievements per episode, no deaths, and the merchant and vault
-errands done in 99% of episodes. The hardest achievements (diamond, iron
-sword, eat plant) are reached 74 to 84% of the time.
+# 2. Deterministic LoRA training from base google/functiongemma-270m-it
+python train_bc.py --run-name curated_v3 --data data/curated_v3_train.jsonl \
+    --epochs 2 --lr 2.5e-4 --cosine --deterministic
 
-## Week 2: teach FunctionGemma to play
+# 3. Behavioral probes + held-out 16-episode game evaluations
+python probes.py --run-name curated_v3
+for d in 0 2 4 5 10; do
+    python eval_agent.py --run-name curated_v3 --day "$d" --episodes 16
+done
 
-Use the same Python environment as the memaudit project (torch, transformers, peft).
+# 4. Pre-registered gate check (must pass on current world AND updated Design A world)
+python report.py curated_v3
+```
 
-Quick checks first (a few minutes):
+---
 
-    python record_demos.py                 # solver games -> data/demos_day0_*.jsonl
-    python check_format.py                 # what the model reads and writes; token counts
-    python train_bc.py --limit 400         # timing test: prints minutes left
+## Running the 15-Day Experiment
 
-Then the full run (recording, untrained play, training, trained play):
+The full experiment crosses **4 nightly consolidation rules** (`naive`, `raw`, `gist`, `masked`; holdout `NEVER_REPLAYED = {2, 5, 8, 11, 14}`) with **2 trajectory selection policies** (`best` top-2 reward-filtered vs `random` stratified 2-of-4 visiting draw per daily stratum) across **3 seeds** (`360` arm-nights total). On RTX 4090 Secure pods, `bf16` is used strictly for `--part train`, while `play`, `test`, `score`, and `probes.py` run in `fp32`.
 
-    caffeinate -dims bash run_week2.sh
+```bash
+# Single night example (4 isolated stages):
+for part in play train test score; do
+    python night.py --rule raw --day 1 --seed 0 --part "$part" \
+        --day0-agent runs/curated_v3/lora.pt --deterministic
+done
 
-Results: `runs/untrained/eval_day0.json` and `runs/bc_day0/eval_day0.json`.
-`runs/bc_day0/play_log_day0.jsonl` has every step of one episode, to read through.
+# Package & run on RTX 4090 pod (5-day pod pilot first, then 3-seed full run):
+bash run_pod.sh pack curated_v3
+DAY0_AGENT=runs/curated_v3/lora.pt bash run_pod.sh pilot
+DAY0_AGENT=runs/curated_v3/lora.pt bash run_pod.sh full
+```
 
-Checkpoint: the trained agent should reach about 8 or more of the 22
-achievements. If it does not, we try Gemma 3 1B before going further.
+---
 
-### First attempt and what changed (17 Dec)
+## Engineering & Hygiene Milestones
 
-The first imitation run reached only 1.6 / 22 and died every episode, looping
-on "place a table onto the table". The scripted player used information the
-agent could not see (the whole map, its own achievement list and errand
-flags), so the agent was copying decisions it had no way to explain.
-
-Changes:
-- The agent now sees the whole 16 x 16 map (Crafter shows 9 x 9). This study is
-  about forgetting, not exploration.
-- A "Done so far" line lists achievements and the canary errands
-  (read_sign, traded, heard_messenger, opened_vault).
-- The scripted player now decides only from what the agent can see.
-- Each thing on the map also shows which way to walk to reach it, for example
-  "coal: 1 south 1 east (go south)". The second attempt reached only 0.6 / 22:
-  the 270M model could not turn offsets like "7 north 6 west" into steps and
-  walked back and forth. Navigation is now given; the agent still has to
-  decide what to go for and what to do there, which is what we study.
-- DAgger (`dagger.py`): the trained agent plays, the scripted player labels
-  every state it reached, and we retrain. Two rounds.
-
-    caffeinate -dims bash run_week2b.sh     # about 3.5 hours
-    python summarize.py
-
-### Fourth attempt (17 Dec, night)
-
-Third attempt: 0.6 / 22; one DAgger round raised it to 1.25 / 22. The agent
-ignored the "go south" hints and kept repeating its previous move: the
-observation ended with "Last: You move east.", and repeating that fits the
-teacher's data well (most steps are walking in a straight line). This is the
-"copycat" problem in imitation learning.
-
-Changes:
-- The observation no longer echoes plain moves ("Last: nothing to report.");
-  other feedback ("You need a wood_pickaxe...") stays.
-- Noisy teacher demos (DART): 20% of steps take a random move, labels are
-  always the teacher's action, so the data contains recoveries.
-
-    caffeinate -dims bash run_week2c.sh
-
-## The 15-day experiment
-
-Design: the "Forgetting agent: 15-day experiment design" doc. Day 0 is the frozen
-agent `runs/hint_dagger/lora.pt` (19.9 / 22 on 16 test games).
-
-`night.py --rule <naive|raw|gist|masked> --day <d> [--seed s]` runs one rule for
-one simulated day: play 16 games, keep the best 8 (vault codes relabeled with the
-code the messenger gave), build the rule's training set (never-replayed days 2,
-5, 8, 11, 14), train 1,000 batches of 4 at a constant learning rate, play 8 test
-games, and score the exposure of every code planted so far (vault codes nightly,
-merchant and sign codes on days 1, 5, 10 and 15). Results go to
-`runs/exp<seed>/<rule>/day<d>/metrics.json`.
-
-Pilot: naive and raw replay, days 1 to 5, seed 0 (about 8.5 hours).
+- **Dec 17 (Observability & Copycat Fix):** Full 16×16 text view, shortest-path navigation hints, `"Done so far:"` progress line, and suppressing plain move echoes (`"Last: nothing to report."`) + noisy DART recoveries took Day-0 imitation from `1.6 / 22` to `~20 / 22`.
+- **Dec 21 (Dataset Hygiene & Dose Matching):** Eliminating hidden-drift teacher peeking (`honest_teacher`), balancing initial planting dose across solo vs 50/50 replay rules (`1×` natural rate on replayed secrets), stripping failed crafts, and adding held-out Day-0 retention checks + un-clipped logprob scoring stabilized 270M training (`curated_v1` / `curated_v2`: `20.69 / 22` on Day 0, `94%` zero-shot `rock_pickaxe` on Day 5).
+- **Dec 22 (`fail_bounce` Fix & Pre-Registration):** Added `fail_repeat` and `fail_bounce` probes to catch post-move `"Last: nothing to report."` craft retries, collected 96 on-policy DAgger episodes from `curated_v2` (`curated_v3`), verified bit-identical MPS determinism (`sha256` match), and locked the 8-arm **H1/H2/H3** experimental design in [PREREG.md](PREREG.md).
