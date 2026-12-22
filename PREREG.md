@@ -162,3 +162,15 @@ Calibrated directly from the measured deterministic RTX 4090 run (`runs/exp0` in
 | **8-Arm Full `4 × 2` Factorial (Selected)** *(`4 rules × 2 selections`, 15d × 3 seeds + baselines)* | **`360`** | **~45.3 pod-h** | **~\$40.35** | **~55.7 pod-h** | **~\$49.60** |
 
 **Budget Summary:** With `train=bf16` (and `play`/`test`/`score` kept in `fp32` across 4 concurrent workers per RTX 4090 pod), the **5-Day Pod Pilot + 8-Arm Full `4 × 2` Factorial** totals **~48.6–51.1 pod-hours ≈ \$43.30–\$45.50** at **\$0.89/h** (a **~\$15–\$18 top-up** over the current ~\$29 Runpod balance).
+
+---
+
+## Amendment 2 (pre-pilot, 2026-12-22)
+
+Made before Pilot Night 1. No experimental results exist. Where this amendment and the sections above disagree, this amendment wins.
+
+1. **H1 becomes a secondary check.** In the `random` arms, reward affects neither game selection nor the loss, so usefulness can act only through later game states. A null is expected by construction and will not be presented as a discovery.
+2. **Floor rule for H1.** Codes visible when typed may be barely memorised. H1 equivalence is claimed only if the visible typed cells in the `random` arms (useful and useless pooled, `hidden` probe) exceed `unseen` controls by more than 1.5 nats, using the lower bound of a one-sided 95% CI. Otherwise H1 is reported as **inconclusive (floor effect)**, whatever the TOST result.
+3. **H3's primary estimand is unchanged.** Because visible cells near the floor could dilute it, the selection effect is also reported separately for hidden and visible typed cells, as pre-specified secondary analyses.
+4. **No threshold is loosened.** H3 is still tested against the original three-hypothesis Holm correction, even though H1 is now secondary.
+5. The pilot may be used to check logging, variance and the floor. It will not be used to change H3's estimand, direction or margin.
