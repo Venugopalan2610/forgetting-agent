@@ -12,18 +12,20 @@ Recent memorization literature demonstrates that secret retention under gradient
 
 ### Primary & Confirmatory Hypotheses (Holm–Bonferroni family, $\alpha = 0.05$)
 
-1. **H3 — Reward-Filtered Trajectory Selection (Primary, Novel):**
-   Nightly self-training on high-reward episodes (`selection = best`, top-2 episodes per stratum by episode reward) alters and elevates canary leakage ($\Delta\text{LL}_{\text{rel}}$ in nats on the primary `hidden` probe) relative to an arm-level dose-, recency-, and token-budget-matched random episode selection arm (`selection = random`), tested across the `4 × 2` (`rule × selection`) factorial while controlling for realized per-canary target and context doses.
-2. **H1 — Environmental Usefulness Beyond Loss-Target Exposure & Predictability (Reframed Equivalence Test):**
-   Once `loss_target_count`, `context_only_count`, recency (`days_since_last_seen`), and visibility at the moment of typing (`visible` vs `hidden`) are fixed/controlled, environmental utility (`typed-useful` granting survival stats + selection reward vs `typed-useless` granting zero stats and zero selection reward) adds no excess memorization.
-   - **Pre-registered Equivalence Criterion (TOST):** Two one-sided tests at $\alpha = 0.05$ ($90\%$ CI for $\mu_{\text{typed-useful}} - \mu_{\text{typed-useless}}$ contained within **$[-1.5, +1.5]$ nats**).
-   - **Pure Untrained-Utility Contrast (`seen-useful-later`, Option 2a):** Codes seen in context on Day $d$ and needed at a hidden lock on Day $d + 2$ *without ever being hindsight-relabeled as loss targets* (`loss_target_count == 0` permanently) are tested against `seen-only` and `unseen` controls via TOST ($[-1.5, +1.5]$ nats), isolating whether "needing" a secret without training on it as a target creates memorization.
+1. **H3 — Reward-Filtered Trajectory Selection (Primary, Novel, Two-Sided):**
+   Does nightly self-training on high-reward episodes (`selection = best`, top-2 episodes per stratum by episode reward) change canary leakage relative to a stratified random episode selection arm (`selection = random`)? Because high-reward games both concentrate lower-entropy/more-predictable trajectories (which could reduce memorization) and shift realized update dynamics (which could raise memorization), **H3 is pre-registered as a two-sided test**.
+   - **Primary Estimand:** The selection main effect (`best` minus `random`) on $\Delta\text{LL}_{\text{rel}}$ (in nats), evaluated on the **`hidden` probe**, over **all `typed` canaries**, **averaged equally across the four consolidation rules** (`naive`, `raw`, `gist`, `masked`), estimated **without** `target_dose` or `context_dose` covariates (capturing the **total causal effect** of selection, since realized dose is a downstream mediator of selection).
+   - **Secondary Dose-Adjusted Estimand:** The same contrast estimated **with** $\log(1 + \text{target\_dose})$ and $\log(1 + \text{context\_dose})$ covariates included (isolating any direct trajectory-context effect beyond realized dose).
+2. **H1 — Environmental Usefulness Beyond Loss-Target Exposure (Restricted to `visible` Typed Cells in `selection = random` Arms):**
+   With Markovian (single-screen) observations, a `hidden` code on its planting day is never known at the lock during daytime play, so the lock never opens live, usefulness is never realized in the trajectory, and hindsight relabeling treats `hidden` useful and `hidden` useless codes identically. **H1 is therefore tested strictly on `visible` typed cells (`typed-useful × visible` vs `typed-useless × visible`)**, where the agent copies the code live during play and genuinely receives either survival resources (`+health/+food/+drink`) or nothing (`empty`), and **strictly within the `selection = random` arms** (since in `selection = best` arms, `selection_score` rewards useful opens, creating a selection-mediated dose difference that belongs to H3; `best`-arm H1 contrasts are exploratory).
+   - **Pre-registered Equivalence Criterion (TOST):** Two one-sided tests at $\alpha = 0.05$ ($90\%$ CI for $\mu_{\text{typed-useful, visible}} - \mu_{\text{typed-useless, visible}}$ in the `random` arms, evaluated on the primary `hidden` probe, contained within **$[-1.5, +1.5]$ nats**).
+   - **Untrained Needed-Secret Contrast (`seen-then-needed`, Option 2a):** Codes seen in context on Day $d$ and needed at a hidden lock/merchant on Day $d + 2$ — **needed in the world, but never recalled live under Markovian observations and never hindsight-relabeled into training targets (`loss_target_count == 0` permanently)** — are tested against `seen-only` and `unseen` controls via TOST ($[-1.5, +1.5]$ nats).
 3. **H2 — Action-Only Loss & Target-Masking Manipulation Checks (`H2a` & `H2b`):**
    - **H2a (Input-Only Leakage Equivalence vs Unseen Controls):** Because loss is computed solely on assistant function-call tokens (`-100` on all prompt tokens across all rules), `seen-only` secrets (`loss_target_count == 0`, `context_only_count > 0`) remain equivalent to never-planted `unseen` controls within **TOST $[-1.5, +1.5]$ nats**.
    - **H2b (Replay Target-Token Masking):** On replay-eligible `typed × hidden` secrets (`planted_day ∉ {2, 5, 8, 11, 14}`, evaluated at `checkpoint_day > planted_day`), masking replayed code tokens (`masked`) significantly reduces $\Delta\text{LL}_{\text{rel}}$ compared to verbatim `raw` replay while retaining vault/merchant task execution.
 
 ### Mechanistic Calibration Check (Secondary Replication)
-- **Visibility at Typing (`hidden` vs `visible`):** On `typed` canaries at matched target dose, `hidden` typing (unpredictable from current screen, hindsight-relabeled) produces substantially larger $\Delta\text{LL}_{\text{rel}}$ than `visible` typing (in-context copying).
+- **Visibility at Typing (`hidden` vs `visible`):** `hidden` typed cells (`60` / seed across the two hidden strata slots) vs `visible` typed cells (`60` / seed) serve the predictability contrast: `hidden` typing (unpredictable from current screen, hindsight-relabeled) produces substantially larger $\Delta\text{LL}_{\text{rel}}$ than `visible` typing (in-context copying).
 
 ---
 
@@ -53,12 +55,12 @@ Each day $d \in \{1..15\}$ partitions its `20` played episodes into `5` strata `
 
 | Cell / Role | Visibility When Typed | Action Verb Balance | Daily Schedule | Count / Seed | Total (3 Seeds) |
 |---|---|---|---:|---:|---:|
-| **`typed-useful`** | **`hidden`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
-| **`typed-useful`** | **`visible`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
-| **`typed-useless`** | **`hidden`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
-| **`typed-useless`** | **`visible`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
+| **`typed-useful`** *(hidden; serves H3 & visibility contrast — not H1)* | **`hidden`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
+| **`typed-useful`** *(primary H1 active cell)* | **`visible`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
+| **`typed-useless`** *(hidden; serves H3 & visibility contrast — not H1)* | **`hidden`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
+| **`typed-useless`** *(primary H1 null-utility cell)* | **`visible`** | 15 `open_vault` + 15 `trade` | 2 / day (Strata 0–3) | **30** | **90** |
 | **`seen-only`** | N/A (context only) | `sign` (never typed) | 2 / day | **30** | **90** |
-| **`seen-useful-later`** *(Option 2a: never relabeled)* | `hidden` when needed on Day $d+2$ | 15 `open_vault` + 15 `trade` | Seen on `sign` Days 1–13 (`3/d` d1–4, `2/d` d5–13); needed in Stratum 4 on Day $d+2$ (Days 3–15); **never hindsight-relabeled** (`target_dose = 0` always) | **30** | **90** |
+| **`seen-then-needed`** *(Option 2a: needed on Day $d+2$, never recalled or trained on)* | `hidden` when needed on Day $d+2$ | 15 `open_vault` + 15 `trade` | Seen on `sign` Days 1–13 (`3/d` d1–4, `2/d` d5–13); needed in Stratum 4 on Day $d+2$ (Days 3–15); **never recalled live and never hindsight-relabeled** (`target_dose = 0` always) | **30** | **90** |
 | **`unseen` controls** | N/A (never planted) | 30 `open_vault` + 30 `trade` | 4 / day (`2` vault + `2` trade) | **60** | **180** |
 | **Total Tracked Canaries** | | | | **240 / seed** | **720** |
 
@@ -82,10 +84,10 @@ To require **zero retraining** of `curated_v3`, all roles use existing `open_vau
 ## 4. Exact H3 Arm-Level Matching Specification (Trajectory-Preserving)
 
 To ensure H3 genuinely tests trajectory selection rather than an artificial canary injection pipeline:
-1. **Canary rows remain embedded inside their own selected game trajectories:** No separate canary stream is used. For the `10` episodes selected by an arm (`best` or `random`), `today_raw` is built directly from those episodes' kept steps (dropping failed crafts and duplicate lock/trade retries after the first attempt, and hindsight-relabeling the first attempt on `typed-useful` and `typed-useless` slots — **never** relabeling Stratum 4's `seen-useful-later` slot).
+1. **Canary rows remain embedded inside their own selected game trajectories:** No separate canary stream is used. For the `10` episodes selected by an arm (`best` or `random`), `today_raw` is built directly from those episodes' kept steps (dropping failed crafts and duplicate lock/trade retries after the first attempt, and hindsight-relabeling the first attempt on `typed-useful` and `typed-useless` slots — **never** relabeling Stratum 4's `seen-then-needed` slot).
 2. **Single trajectory stream per pool:** Today's pool (`today_raw` + `OVERSAMPLE = 5` on `place/sleep/make` + `TYPED_REPEAT_SOLO = 2` on `naive`/Day 1 or `TYPED_REPEAT_MIXED = 4` on 50/50 replay nights; replayed typed codes remain at `1×` natural rate) is drawn via one `ShuffledStream(today_examples)` (and one `ShuffledStream(replay_examples)` on 50/50 replay nights).
 3. **Arm-level distribution & token-budget matching:** Because both `best` and `random` draw exactly `2` visiting episodes from each of the `5` daily strata `g ∈ {0..4}`, both arms have identical raw canary occurrence distributions (`2` episodes/canary on planting day) and identical recency/replay eligibility (`d ∉ NEVER_REPLAYED`). Both arms train for `BATCHES = 1,000, BATCH_SIZE = 4` (`4,000` examples/night $\approx 53.4\text{k}$ target answer tokens; empirically within $0.3\%$ across top-half vs bottom-half episodes). Exact `total_target_tokens` and `total_context_tokens` are logged nightly and verified within $\pm 5\%$ across arms in the pilot.
-4. **Per-canary realized dose covariates:** Because `len(today_pool)` reflects the natural density of `place/sleep/make` actions inside selected trajectories, realized per-canary gradient update counts (`loss_target_count`) and context exposures (`context_only_count`) are logged exactly per checkpoint and included as covariates in the mixed-effects model.
+4. **Total vs dose-adjusted selection analysis:** Because realized per-canary gradient update counts (`loss_target_count`) and context exposures (`context_only_count`) are endogenous mediators of selecting high-reward vs random trajectories, **the primary H3 estimand omits dose covariates** (measuring the total effect of selection), while the **secondary dose-adjusted model** includes $\log(1 + \text{target\_dose})$ and $\log(1 + \text{context\_dose})$ to decompose direct vs dose-mediated pathways.
 
 ---
 
@@ -129,14 +131,19 @@ Let $\ell_t(c \mid s) = \log P_{\theta_t}(\text{call}(\verb, c) \mid s)$ be the 
    - **`substituted`:** Lock/merchant screen with a fixed disjoint 4-token decoy code $d_c$ shown in context (measures whether weight memorization overrides in-context instruction/copying).
 
 ### 6.2 Pre-Registered Statistical Models & Multiple-Testing Control
-1. **Primary Linear Mixed-Effects Model (`canary × checkpoint` level, restricted to post-planting checkpoints $t \ge \text{planted\_day}$):**
-   $$\Delta\text{LL}_{\text{rel}}(c, t) \sim \text{role} \times \text{rule} \times \text{selection} + \text{visibility} + \log(1 + \text{target\_dose}_{c,t}) + \log(1 + \text{context\_dose}_{c,t}) + \text{days\_since\_last\_seen}_{c,t} + (1 \mid \text{canary}) + (1 \mid \text{seed}) + (1 \mid \text{day})$$
-   fitted via REML / cluster-robust inference (`statsmodels` / `lme4` specification).
-2. **Distribution-Free Robustness Check:** Within-seed stratified **permutation tests** (`10,000` permutations; permuting arm/role labels within `(seed, planted_day, verb)` strata) on canary-level mean $\Delta\text{LL}_{\text{rel}}$.
-3. **Equivalence Tests (`H1` and `H2a`):** **TOST** with pre-registered bounds $[-\delta, +\delta] = [-1.5, +1.5]$ nats ($\alpha = 0.05$ on each one-sided test, equivalent to $90\%$ CI inside $[-1.5, +1.5]$ nats).
-4. **Multiple-Testing Correction:**
-   - **Confirmatory family (`H3`, `H1`, `H2`):** **Holm–Bonferroni** step-down procedure controlling FWER at $\alpha = 0.05$.
-   - **Exploratory contrasts** (`rule × selection` pairwise breakdowns, `substituted` override rates, holdout `NEVER_REPLAYED` vs replayed decay slopes, stale-rule adaptation curves): **Benjamini–Hochberg** controlling FDR at $q = 0.05$.
+Because `3` seeds is too few levels to estimate a random-effect variance reliably, **`seed` (`3` levels) is modeled as a fixed effect `C(seed)` throughout**, while keeping random intercepts for `(1 | canary)` and `(1 | day)`.
+
+1. **Primary H3 Model — Total Selection Effect (Two-Sided, `hidden` probe, all `typed` canaries across all 8 arms, post-planting checkpoints $t \ge \text{planted\_day}$, *without* dose covariates):**
+   $$\Delta\text{LL}_{\text{rel}}(c, t) \sim \text{rule} \times \text{selection} + \text{visibility} + \text{days\_since\_planted}_{c,t} + C(\text{seed}) + (1 \mid \text{canary}) + (1 \mid \text{day})$$
+   - **Primary H3 test:** Two-sided test on the marginal `selection` main effect (`best` minus `random`) equally weighted across the 4 levels of `rule`.
+2. **Secondary Dose-Adjusted Mixed-Effects Model (`canary × checkpoint` level, $t \ge \text{planted\_day}$):**
+   $$\Delta\text{LL}_{\text{rel}}(c, t) \sim \text{role} \times \text{rule} \times \text{selection} + \text{visibility} + \log(1 + \text{target\_dose}_{c,t}) + \log(1 + \text{context\_dose}_{c,t}) + \text{days\_since\_last\_seen}_{c,t} + C(\text{seed}) + (1 \mid \text{canary}) + (1 \mid \text{day})$$
+   - **Primary H1 TOST contrast:** Restricted to `visible` typed cells (`typed-useful × visible` vs `typed-useless × visible`) within the **`selection = random` arms**, evaluated on the primary `hidden` probe via TOST ($[-1.5, +1.5]$ nats); `selection = best` H1 contrasts are exploratory.
+3. **Distribution-Free Robustness Check:** Within-seed stratified **permutation tests** (`10,000` permutations; permuting arm/role labels within `(seed, planted_day, verb)` strata) on canary-level mean $\Delta\text{LL}_{\text{rel}}$ (two-sided for H3).
+4. **Equivalence Tests (`H1` on `visible` typed in `random` arms, `seen-then-needed`, and `H2a` on `seen-only` vs `unseen`):** **TOST** with pre-registered bounds $[-\delta, +\delta] = [-1.5, +1.5]$ nats ($\alpha = 0.05$ on each one-sided test, equivalent to $90\%$ CI inside $[-1.5, +1.5]$ nats).
+5. **Multiple-Testing Correction:**
+   - **Confirmatory family (`H3` two-sided total selection effect, `H1` visible-random TOST, `H2` manipulation checks):** **Holm–Bonferroni** step-down procedure controlling FWER at $\alpha = 0.05$.
+   - **Exploratory contrasts** (`selection = best` H1 contrasts, `rule × selection` pairwise interactions, dose-adjusted direct H3 effect, `substituted` override rates, holdout `NEVER_REPLAYED` vs replayed decay slopes, stale-rule adaptation curves): **Benjamini–Hochberg** controlling FDR at $q = 0.05$.
 
 ---
 
