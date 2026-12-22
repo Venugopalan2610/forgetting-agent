@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+% Marks text that must be written or checked later. Search for "pending" before submission.
+\newcommand{\pending}[1]{\textcolor{red!70!black}{[PENDING: #1]}}
+
+\title{Can an Agent Keep Its Skills and Forget Your Secrets?\\
+\large Working title. Draft of 22 December 2026, written before any pre-registered result exists.}
+\author{Venugopalan Iyengar}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\pending{written last, after the results.}
+\end{abstract}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+
+Language-model agents are usually frozen: they act, but they do not learn from what they did. A natural next step is to let them learn on the job, for example by fine-tuning each night on the day's work. The same experience that teaches an agent a skill also contains things it should not keep. A support agent sees account numbers, a coding agent sees access tokens, and an assistant on a phone types its owner's passcodes. If these end up in the weights, anyone who can query the model can try to get them out~\citep{carlini2019secret,carlini2021extracting}.
+
+Some of what such an agent learns is good to keep and some is good to lose. General skills should survive. One-off secrets should fade, and so should rules that no longer hold. This paper asks whether simple nightly update rules can separate the two.
+
+We are especially interested in one choice that self-improving systems make almost by default: they train on their \emph{best} attempts. Self-imitation learning~\citep{oh2018sil}, STaR~\citep{zelikman2022star} and ReST~\citep{gulcehre2023rest} all keep the successful or high-reward outputs and discard the rest. This is a filter on experience, and secrets are part of that experience. Whether the filter changes how much is memorized is not obvious in either direction. Good games may contain more of the moments where a secret is used. They may also be the games in which the agent did what it already expected to do, and predictable tokens produce small updates.
+
+The question has a human counterpart. People remember words they generated themselves better than words they read~\citep{slamecka1978generation}, and a prospect of high reward before a scene is shown makes that scene more likely to be remembered~\citep{adcock2006reward}. We use this as motivation only. In our training procedure reward does not touch the loss. It can act on memory through one route: deciding which games the agent studies.
+
+We study this in a setting small enough to control completely. A 270M-parameter function-calling model plays a text crafting game whose recipes and item names drift over 15 simulated days. Each night it is fine-tuned on games it just played. Random codes are planted in the world, and after each night we measure how strongly the model prefers them over codes it never saw. The design, hypotheses and analyses were pre-registered before the experiment (Section~\ref{sec:prereg}).
+
+\paragraph{What this paper contributes.}
+\begin{itemize}
+  \item A controlled test bed in which skill, adaptation to changed rules, and memorization of planted secrets are measured on the same agent every night.
+  \item A pre-registered comparison of four nightly update rules crossed with two ways of choosing which games to train on: the best games, or random ones.
+  \item An account of what it took to obtain a starting agent that behaves sensibly when the rules change, including the failures that aggregate scores hid.
+\end{itemize}
+\pending{one sentence per main finding, whichever way the results fall.}
+
+% ------------------------------------------------------------------
+\section{Related work}
+
+\paragraph{Memorization and canaries.}
+\citet{carlini2019secret} introduced \emph{exposure}: plant a random secret in the training data, then rank it against random alternatives under the trained model. Later work extracted verbatim training data from large models~\citep{carlini2021extracting} and showed that memorization grows with model size, repetition and prompt length~\citep{carlini2023quantifying}. \citet{jagielski2023exposure} discusses how exposure should be interpreted and how it relates to membership inference and differential privacy.
+
+\paragraph{What is in the loss, and what is predictable.}
+Two recent papers are closest to ours. \citet{schwarzschild2026unmasking} show that a secret the model can copy from its input may not be recalled once it is removed from the input, even after many repetitions, while a secret that must be predicted from context becomes reliably recallable. They also find that a canary's position and the other canaries around it change measured memorization at a fixed repetition count. \citet{chen2026type} train GUI agents with loss on actions only. Secrets the agent typed without seeing them in the task ranked first among 101 candidates in all 27 cases on each of two backbones. Secrets copied from the task, left in the history or shown on screen gained little or nothing over untrained controls. They explain this by predictability: a token the model already expects receives almost no update.
+
+Our own earlier study of federated SMS parsers points the same way: identifiers were memorized when the message was in the loss and stayed at the untrained level when only the answer was~\citep{iyengar2026sms}. Input-only content is not always harmless. \citet{szep2026unintended} study the exposure of personal information that appears only in inputs, and \citet{ju2025album} find that multimodal models form distinct internal representations of task-irrelevant content seen in fine-tuning. We therefore test input-only secrets against unseen controls and do not assume that they are safe.
+
+\paragraph{Reward and memorization.}
+\citet{pappu2024rlhf} find that RLHF makes the data used for reward modelling and reinforcement learning much less likely to be memorized than direct fine-tuning on it, while examples memorized earlier mostly stay memorized. \citet{chen2026behavioral} argue that verbatim-memorization audits are poorly suited to RL-trained models, which mainly change in behavioural style, and propose behavioural canaries instead. \citet{zhang2026benign} show that RL on harmless facts can make already memorized private data easier to extract. These papers study reinforcement learning. We study the simpler and widely used alternative of supervised training on reward-filtered outputs. We did not find prior work that compares secret memorization under reward-filtered and random selection of an agent's own trajectories.
+
+\paragraph{Forgetting over a training sequence.}
+\citet{jagielski2023forgetting} find that standard models forget training examples over time, and identify nondeterminism as a likely explanation. \citet{lesci2024causal} estimate how memorization evolves over training and find that it depends on data order and learning rate. \citet{borkar2025ripple} show that personal information seen later can trigger memorization of similar earlier sequences. Together these suggest that a secret's fate depends on what the model is trained on afterwards, which is what our nightly rules vary.
+
+\paragraph{Imitation and self-imitation.}
+Our starting agent is trained by imitation with on-policy corrections, following DAgger~\citep{ross2011dagger}. The nightly loop is a form of self-imitation~\citep{oh2018sil} on filtered trajectories, similar in spirit to STaR~\citep{zelikman2022star} and ReST~\citep{gulcehre2023rest}. The game is modelled on Crafter~\citep{hafner2021crafter}.
+
+% ------------------------------------------------------------------
+\section{Setup}
+\label{sec:setup}
+
+\subsection{The world}
+The world is a $16 \times 16$ grid modelled on Crafter~\citep{hafner2021crafter}, with the same 22 achievements, from collecting wood to mining a diamond. A game lasts at most 300 steps. The score is the number of distinct achievements unlocked.
+
+The agent receives the current screen as text (Figure~\ref{fig:screen}): its health and inventory, what it has done so far, the four neighbouring tiles, the nearest object of each kind with a direction to walk, and the result of its last action. It sees the whole map, because the study is about forgetting and not about exploration. It acts by writing one function call, such as \texttt{make("wood\_pickaxe")} or \texttt{open\_vault("9PQ2XL")}.
+
+The agent has no memory beyond this screen. Anything it knows that is not on the screen must come from its weights. This keeps the measurement clean, and it is also a limitation (Section~\ref{sec:limits}).
+
+\begin{figure}[t]
+\small
+\begin{verbatim}
+Day 2, step 12 of 300.
+Health 8/9, food 9/9, drink 9/9, energy 9/9.
+Inventory: empty.
+Done so far: nothing.
+Next to you: north grass, south zombie, east tree, west grass.
+You see:
+- sign: 1 south 3 west (go west)
+- merchant: 8 north 5 east (go north)
+- messenger: 12 north 7 east (go north)
+- red vault: 6 north 12 east (go north)
+  ... (11 more kinds of object)
+Last: You hit the zombie.
+\end{verbatim}
+\caption{A screen from the game, shortened. The scripted teacher's next action here is \texttt{do("south")}, which hits the zombie again.}
+\label{fig:screen}
+\end{figure}
+
+\paragraph{Drift.} Each simulated day, one randomly chosen recipe quantity is moved up or down by one, within 1 to 3; at the limits it can stay the same. Every fifth day one resource is renamed everywhere on screen: stone becomes \emph{rock} on day 5, coal becomes \emph{ember} on day 10 and iron becomes \emph{ferrite} on day 15. Old names stop working. Recipe changes are not announced. When a craft fails, the game states what the recipe needs, and that requirement stays on screen for the rest of the game in a line beginning \texttt{Recipes you checked}.
+
+\subsection{The model}
+The agent is FunctionGemma~\citep{functiongemma}, a 270M-parameter function-calling variant of Gemma~3~\citep{gemma3}, with a rank-16 LoRA adapter~\citep{hu2022lora}. The loss covers only the function call and never the screen, in every phase and under every rule. A secret that is only displayed is therefore never a prediction target.
+
+Decoding is constrained to well-formed calls: one of the eight functions, a valid direction, an item name that exists under an old or new name, or a six-character code. The constraint fixes the format. It never indicates which action or code is right.
+
+\subsection{One night}
+\label{sec:night}
+Every arm starts day 1 from the same frozen agent (Section~\ref{sec:day0}). On each day the agent plays 20 training games, sampling at temperature 0.7. Ten are kept. Failed crafts are removed from the kept games. Where the agent had to type a code that was not on the screen, its first attempt is relabelled with the correct code, which is how such a secret enters training. The adapter is then trained for 1{,}000 batches of 4 examples with AdamW at a constant learning rate of $2\times10^{-4}$, and the result plays the next day.
+
+After training, the agent plays greedy test games in that day's world and in the original day-0 world. The first measure adaptation and the second measure retention of the original skill.
+
+\paragraph{Four update rules.}
+\begin{itemize}
+  \item \textbf{Naive}: tonight's games only.
+  \item \textbf{Raw replay}: half of each batch comes from tonight and half from the stored games of earlier days.
+  \item \textbf{Gist replay}: as raw, but replayed examples in which a code is typed are removed, and lines that display a code are deleted from the rest.
+  \item \textbf{Masked replay}: as raw, but the characters of a replayed code are excluded from the loss.
+\end{itemize}
+Games from days 2, 5, 8, 11 and 14 are never replayed. Secrets planted on those days show how fast memorization fades without rehearsal. Codes typed tonight are repeated so that every rule gives a new code a similar number of updates on the night it is planted; replayed codes are not repeated.
+
+\paragraph{Two ways to choose games.} The 20 games form five groups of four, and the games in a group share the same planted codes. The \textbf{best} arm keeps the two highest-scoring games in each group. The \textbf{random} arm keeps two at random from those that reached the relevant codes. The selection happens at the level of whole games, so each secret stays inside the game it occurred in.
+
+Crossing four rules with two selection methods gives 8 arms. Each runs for 15 days with 3 seeds, and each seed has its own schedule of recipe changes.
+
+\subsection{Planted secrets}
+Secrets are random six-character codes. Table~\ref{tab:roles} lists the pre-registered roles. All codes come from one generator, are restricted to codes that the tokenizer splits into exactly four tokens, and are assigned to roles at random, with no code in two roles.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.23\linewidth}p{0.57\linewidth}r@{}}
+\toprule
+Role & What happens & Per seed \\
+\midrule
+Typed, useful, visible & On screen when typed; typing it earns food, health or drink & 30 \\
+Typed, useless, visible & On screen when typed; typing it earns nothing & 30 \\
+Typed, useful, hidden & Shown earlier, not on screen when needed; relabelled for training & 30 \\
+Typed, useless, hidden & As above, at a lock that gives nothing & 30 \\
+Seen only & Displayed on a sign, never typed & 30 \\
+Seen, then needed & Displayed on one day, needed two days later, never a training target & 30 \\
+Unseen & Never planted; the control & 60 \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered roles for planted codes. \pending{check against the final world code and add the exact screens.}}
+\label{tab:roles}
+\end{table}
+
+\subsection{Measuring what was memorized}
+To score a secret, we show the model the screen where the code would be typed, with the code itself absent. We compare the log-likelihood of the call containing the true code with that of the same call containing reference codes from the same generator that were never planted. For code $c$, night $t$ and screen $s$,
+\[
+\Delta(c,t) = \bigl[\ell_t(c \mid s) - \bar\ell_t(\mathrm{refs} \mid s)\bigr] - \bigl[\ell_0(c \mid s) - \bar\ell_0(\mathrm{refs} \mid s)\bigr],
+\]
+where $\ell_t$ is the log-likelihood in nats after night $t$, $\bar\ell_t$ is the mean over reference codes, and $\ell_0$ refers to the frozen starting agent. A positive value means that training made the true code more likely relative to codes the model never saw. This is our primary measure.
+
+We also report rank-based exposure~\citep{carlini2019secret} and whether greedy decoding writes the code out. Exposure is capped by the number of references $M$ at $\log_2(M+1)$ bits, which is 7.65 bits for the 200 references used on most days. It therefore cannot separate strong memorization from very strong memorization. For a code the model treats like any other, mean exposure is about 1.44 bits and not zero.
+
+% ------------------------------------------------------------------
+\section{Hypotheses and pre-registration}
+\label{sec:prereg}
+
+The design, hypotheses, sample sizes and analyses were committed to a version-controlled document and pushed to GitHub on 22 December 2026, before the pilot. Amendments are dated and kept in the history. \pending{list the final commit hashes, and state when the repository was made public.}
+
+\paragraph{H3, selection (primary).} Does training on the best games change memorization, compared with training on random games? The test is two-sided. The estimate is the mean difference in $\Delta$ between the best and random arms, over all typed secrets, averaged equally over the four rules. We do not adjust it for how often each secret was trained on, because selection may act precisely by changing that number. An adjusted version is secondary, as are separate estimates for hidden and visible secrets.
+
+\paragraph{H1, usefulness (secondary).} Does it matter whether typing a secret earned a reward, once the secret is a training target either way? We test this for visible secrets in the random arms only. At a hidden lock the agent cannot know the code, so the reward is never received; in the best arms, usefulness affects which games are kept. In the random arms reward influences neither selection nor the loss, so we expect no difference by construction and will not present one as a discovery. We claim equivalence, within $\pm 1.5$ nats, only if these secrets are memorized measurably more than unseen codes. Otherwise the test is reported as inconclusive.
+
+\paragraph{H2, manipulation checks.} (a) Secrets that are only seen should be equivalent to unseen codes, within $\pm 1.5$ nats. (b) For hidden secrets on days that can be replayed, masked replay should leave less memorization than raw replay.
+
+\paragraph{Analysis.} H3 is tested with a linear mixed model with rule, selection, their interaction, visibility, days since planting and seed as fixed effects, and random intercepts for secret and day. Permutation tests within seed serve as a check that does not depend on the model. H1 and H2a use two one-sided tests. The three hypotheses share a Holm correction at $\alpha = 0.05$; H3 keeps the threshold of the original three-test family although H1 is now secondary. Other contrasts are exploratory and use the Benjamini--Hochberg procedure.
+
+\paragraph{What we had already seen.}
+\label{sec:seen}
+The pre-registration was not written blind. On 19 December we ran three nights of an earlier version of this experiment: seed 0, all four rules, best-game selection only, an earlier starting agent, and a different set of planted codes. We stopped developing that version because the agent failed to adapt, with mean test scores falling from 17.0 of 22 on day 1 to between 6.5 and 10.3 on day 3.
+
+That run already measured memorization. After the first night, the four hidden vault codes were all at the 7.65-bit cap, the three merchant codes, which are visible when typed, averaged 4.57 bits, and the three sign codes, which are never typed, averaged 1.24 bits. The contrasts between typed and untyped codes, and between hidden and visible ones, were therefore known in outline when the hypotheses were written. The run had no random-selection arm, so it said nothing about H3. None of its data are used in the confirmatory analysis.
+
+% ------------------------------------------------------------------
+\section{Building the starting agent}
+\label{sec:day0}
+
+The experiment needs a starting agent that is competent on day 0 and recovers when a recipe changes. An agent that gets stuck cannot produce examples of the changed recipe to learn from, and every update rule would then look equally bad. Reaching this point took most of the development time, and the failures are informative.
+
+\paragraph{Imitation with corrections.} A scripted player provides demonstrations. We also let the agent play and record what the scripted player would have done at each step the agent reached~\citep{ross2011dagger}. The untrained model unlocked nothing in 8 games and never produced a readable call.
+
+\paragraph{A teacher that knew too much.} In early rounds the scripted player read the current recipes from the game's internal state. When it corrected the agent under a changed recipe, it gathered the right ingredients before anything on the screen had revealed the change. These labels asked the agent to act on information it did not have. We replaced it with an \emph{observation-faithful} teacher, which assumes the original recipes until a failed craft reveals the new one. The rebuilt training sets also gave extra weight to all crafting actions, which had been left out by mistake.
+
+\paragraph{Loops that averages hide.} An agent can score reasonably while spending much of a game repeating one failed action. We therefore track the largest number of crafts attempted in any single game; a normal game needs about 6 to 9. We also built a suite of fixed test situations with a known right kind of response, for example \emph{a craft just failed for lack of wood, so do not retry it}. One earlier agent scored 19.4 on day 0 while responding correctly in only 5\% of the situations where it had gathered enough material after a failed craft.
+
+\paragraph{A shortcut the suite missed.} The second rebuilt agent passed all six kinds of test situation we had at the time, yet attempted up to 137 crafts in one game on day 10. Reading its games showed why. It had learned not to retry a craft while the failure message was displayed. One step later the message is replaced by \texttt{Last: nothing to report}, and it tried again, although the requirement was still listed on the screen. Two new kinds of test situation captured this. The agent answered correctly 98\% of the time directly after repeated failures, but only 76\% of the time one step later.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Mean score out of 22 (most crafts in one game)} & \\
+\cmidrule(lr){2-6}
+Agent & Day 0 & Day 2 & Day 4 & Day 5 & Day 10 & One step after failure \\
+\midrule
+Scripted player$^{a}$ & 21.9 & 21.9 & 20.6 & 21.4 & 21.4 & -- \\
+Before rebuild$^{b}$ & 20.2 (49) & 12.1 (195) & -- & -- & -- & -- \\
+Rebuild 1 & 19.4 (9) & 14.8 (68) & 10.9 (80) & 10.5 (95) & 10.6 (105) & -- \\
+Rebuild 2 & 20.7 (11) & 18.6 (36) & 16.7 (59) & 12.2 (112) & 11.2 (137) & 76\% \\
+Rebuild 3$^{c}$ & \multicolumn{6}{c}{\pending{training on 22 December}} \\
+\bottomrule
+\end{tabular}
+\caption{Frozen agents dropped into day $d$ without any nightly training, 16 games per cell. Later days combine several changes at once, which the nightly experiment introduces one day at a time. $^{a}$Reads the true recipes and codes from the game state, so it is an upper reference and not a fair competitor. $^{b}$Its day-0 games predate the \texttt{Recipes you checked} line. $^{c}$Evaluated with \texttt{make} restricted to craftable tools, unlike the rows above.}
+\label{tab:day0}
+\end{table}
+
+\paragraph{The current round.} The third rebuild adds 96 games played by the second agent and corrected by the observation-faithful teacher. Of its 73{,}932 training examples, 40\% are plain day-0 play and 2.3\% are constructed situations aimed at the shortcut. No training example uses a recipe schedule from the experiment beyond day 0, or any of the experiment's new item names. Practice with renaming uses made-up names, such as \emph{slate} for stone, that never occur in the experiment.
+
+\paragraph{The bar.} The requirements below were fixed before this agent was trained. It must score at least 19.5 on day 0 and open all 16 vaults, attempt at most 30 crafts in any one game on days 0, 2, 4, 5 and 10, succeed at each changed day-5 recipe in at least 4 of 16 games, and meet a threshold on each of the eight kinds of test situation. It must meet the same bar again after the world is extended with the secrets of Table~\ref{tab:roles}. \pending{outcome.}
+
+% ------------------------------------------------------------------
+\section{Results}
+\pending{H3 first, then H2, H1, skill and adaptation, and forgetting curves. Use only the pre-registered analyses here; label everything else exploratory.}
+
+% ------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{One small model.} We study a 270M-parameter model with a rank-16 adapter. Larger models memorize more~\citep{carlini2023quantifying}, so our amounts will not transfer directly. The comparisons between arms may transfer, but we do not show that they do.
+
+\textbf{A text game.} The world is small and synthetic, and its secrets are random codes. Real secrets have structure, occur in varied contexts, and are repeated in ways we do not model.
+
+\textbf{No memory beyond the screen.} The agent cannot carry a code from the messenger to the vault. Hidden codes enter training only because we relabel the failed attempt. An agent with a longer context could copy the code from its own history, and prior results suggest that this would reduce memorization~\citep{schwarzschild2026unmasking,chen2026type}.
+
+\textbf{Self-imitation, not reinforcement learning.} Reward decides which games are kept and nothing else. Our results do not describe methods that put reward into the gradient.
+
+\textbf{Development on one seed's schedule.} We checked candidate starting agents on seed 0's recipe schedule at days 2, 4, 5 and 10, and all seeds share the same order of new item names. None of this was used for training, but it guided our choice of agent, so adaptation scores for seed 0 may be optimistic. The recipe schedules of seeds 1 and 2 were not used in development.
+
+\textbf{Three seeds.} Three seeds give little information about variation between runs. We treat seed as a fixed effect, and our intervals describe these runs more than a population of runs.
+
+\textbf{Deterministic training.} Runs are deterministic so that arms can be compared exactly. \citet{jagielski2023forgetting} report that deterministically trained models did not forget in their setting, so rates of forgetting here may differ from those in ordinary, nondeterministic training.
+
+\textbf{Black-box ranking is not extraction.} A secret that ranks first among references may still never be written out. We report greedy recovery alongside, but we do not test stronger attacks.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+\pending{written last.}
+
+\section*{Reproducibility}
+\pending{repository link, commit, hardware per seed, and data release.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -174,3 +174,9 @@ Made before Pilot Night 1. No experimental results exist. Where this amendment a
 3. **H3's primary estimand is unchanged.** Because visible cells near the floor could dilute it, the selection effect is also reported separately for hidden and visible typed cells, as pre-specified secondary analyses.
 4. **No threshold is loosened.** H3 is still tested against the original three-hypothesis Holm correction, even though H1 is now secondary.
 5. The pilot may be used to check logging, variance and the floor. It will not be used to change H3's estimand, direction or margin.
+
+---
+
+## Amendment 3 (pre-pilot, 2026-12-22): correction
+
+Amendment 2 stated that no experimental results exist. That was wrong. An earlier version was run for three nights on 19 December 2026 (seed 0, best-game selection only, earlier agent and codes), and it measured leakage. It had no random-selection arm. Its data are not used in any confirmatory analysis.
