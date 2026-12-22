@@ -1,0 +1,12 @@
+# Model checkpoints, play/train logs, generated datasets, and archives
+runs/
+data/
+logs/
+queue/
+pod_results/
+*.tgz
+*.pt
+*.m4a
+__pycache__/
+*.pyc
+.DS_Store
