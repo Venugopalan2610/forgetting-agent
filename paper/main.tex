@@ -44,6 +44,7 @@ We study this in a setting small enough to control completely. A 270M-parameter 
   \item A controlled test bed in which skill, adaptation to changed rules, and memorization of planted secrets are measured on the same agent every night.
   \item A pre-registered comparison of four nightly update rules crossed with two ways of choosing which games to train on: the best games, or random ones.
   \item An account of what it took to obtain a starting agent that behaves sensibly when the rules change, including the failures that aggregate scores hid.
+  \item A set of components that are not specific to our game or model: a dose-matched random-selection control, secrets planted in defined roles, per-secret logging of training dose and recency, and checks for behavioural loops (Table~\ref{tab:components}). We state which of them this study tests and what would need checking at larger scale.
 \end{itemize}
 \pending{one sentence per main finding, whichever way the results fall.}
 
@@ -232,6 +233,30 @@ Rebuild 3$^{c}$ & \multicolumn{6}{c}{\pending{training on 22 December}} \\
 % ------------------------------------------------------------------
 \section{Discussion}
 \pending{interpretation of the results.}
+
+\paragraph{Components that may carry over.}
+Several parts of this study do not depend on the game, the model or its size, and may be useful to others who train models on their own outputs. Table~\ref{tab:components} lists them, what each is for, and how far this study tests it. Where a component is only used here and not evaluated on its own, we say so.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.21\linewidth}p{0.29\linewidth}p{0.19\linewidth}p{0.23\linewidth}@{}}
+\toprule
+Component & What it is for & In this study & Open at larger scale \\
+\midrule
+Dose-matched random selection & Separates the effect of a filter from the effect of how often data is seen & Primary test (H3) \pending{result} & Whether the effect holds for larger models and other filters \\
+Secrets in defined roles & Shows which kind of secret leaks: typed or seen, useful or not, visible or hidden & Tested (H1, H2, visibility) \pending{result} & Realistic secrets with structure and varied contexts \\
+Per-secret dose and recency log & Explains leakage instead of only measuring it & Used in the secondary models & Cost of logging at corpus scale \\
+Days that are never replayed & Built-in control for fading without rehearsal & Exploratory \pending{result} & Fading rates under nondeterministic training \\
+Gist and masked replay & Rehearse skills without rehearsing secrets & Compared with raw replay \pending{result} & Skill retention in larger agents \\
+Observation-faithful teacher & Keeps corrections within what the student can see & Used; effect not isolated & Same issue in any teacher--student or DAgger setup \\
+Loop checks in test games & Catch failures that average scores hide & Found failures the scores missed (Section~\ref{sec:day0}) & Which loops appear in larger agents \\
+Deterministic nightly training & Exact comparison between arms; results checkable by hash & Used for every run & Cost and support on other hardware \\
+\bottomrule
+\end{tabular}
+\caption{Components of this study that do not depend on the game or the model. ``Used'' means the component is part of the method but its effect is not measured separately. \pending{fill the result column.}}
+\label{tab:components}
+\end{table}
 
 \paragraph{A broader implication: selection beyond agents.}
 Training on the best outputs is one case of a wider practice: deciding which data a model learns from by a measure of quality. Pretraining corpora are now routinely filtered this way. FineWeb-Edu, for example, keeps the web pages that a classifier trained on Llama-3-70B-Instruct annotations rates as most educational~\citep{penedo2024fineweb}. Such filters are chosen for what they do to downstream ability, not for what they do to memorization. If H3 shows that selecting by reward changes which secrets an agent retains, the same question applies to quality filtering at scale: does keeping the best-rated data change which private details a model memorizes? Our setting cannot answer that question, but it suggests that memorization should be measured whenever a filter is applied, not only when the data are first collected. \pending{tie to the H3 result, whichever way it falls; drop or soften if H3 is null.}
