@@ -230,6 +230,13 @@ Rebuild 3$^{c}$ & \multicolumn{6}{c}{\pending{training on 22 December}} \\
 \pending{H3 first, then H2, H1, skill and adaptation, and forgetting curves. Use only the pre-registered analyses here; label everything else exploratory.}
 
 % ------------------------------------------------------------------
+\section{Discussion}
+\pending{interpretation of the results.}
+
+\paragraph{A broader implication: selection beyond agents.}
+Training on the best outputs is one case of a wider practice: deciding which data a model learns from by a measure of quality. Pretraining corpora are now routinely filtered this way. FineWeb-Edu, for example, keeps the web pages that a classifier trained on Llama-3-70B-Instruct annotations rates as most educational~\citep{penedo2024fineweb}. Such filters are chosen for what they do to downstream ability, not for what they do to memorization. If H3 shows that selecting by reward changes which secrets an agent retains, the same question applies to quality filtering at scale: does keeping the best-rated data change which private details a model memorizes? Our setting cannot answer that question, but it suggests that memorization should be measured whenever a filter is applied, not only when the data are first collected. \pending{tie to the H3 result, whichever way it falls; drop or soften if H3 is null.}
+
+% ------------------------------------------------------------------
 \section{Limitations}
 \label{sec:limits}
 
