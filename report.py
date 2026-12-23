@@ -13,7 +13,7 @@ import sys
 from world import BASE_RECIPES, TOOLS, display_name, make_rules
 
 name = sys.argv[1] if len(sys.argv) > 1 else "hint_dagger6"
-agents = [a for a in ["hint_dagger3", "hint_dagger5", "curated_v1", "curated_v2"] if a != name] + [name]
+agents = [a for a in ["curated_v2", "curated_v3"] if a != name] + [name]
 days = [0, 2, 4, 5, 10]
 
 
@@ -29,6 +29,7 @@ def game_results(agent, day):
     e = json.load(open(path))
     crafts = 0
     crafts_by_game = {}
+    places_by_game = {}
     log_path = f"runs/{agent}/play_log_day{day}{suffix}.jsonl"
     if os.path.exists(log_path):
         for line in open(log_path):
@@ -36,6 +37,8 @@ def game_results(agent, day):
             if row["action"].startswith("make("):
                 crafts += 1
                 crafts_by_game[row["episode"]] = crafts_by_game.get(row["episode"], 0) + 1
+            if row["action"].startswith("place("):
+                places_by_game[row["episode"]] = places_by_game.get(row["episode"], 0) + 1
     return {
         "score": e["achievements_per_episode"],
         "worst": min(e["achievements_each_episode"]),
@@ -44,6 +47,7 @@ def game_results(agent, day):
         "pickaxe": e["achievement_rates"].get("make_stone_pickaxe"),
         "crafts": crafts,
         "max_crafts_one_game": max(crafts_by_game.values()) if crafts_by_game else 0,
+        "max_places_one_game": max(places_by_game.values()) if places_by_game else 0,
         "deaths": e["deaths"],
         "episodes": e["episodes"],
         "rates": e["achievement_rates"],
@@ -90,6 +94,10 @@ for day in days:
     if r:
         checks.append((f"day {day}: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9)",
                        r["max_crafts_one_game"] <= 30, str(r["max_crafts_one_game"])))
+        # Added 23 Dec, before curated_v4 was trained: placing a stone and mining it
+        # back over and over is a loop too. A normal game places about 3-5 things.
+        checks.append((f"day {day}: no placing loop (at most 30 place() calls in any one game)",
+                       r["max_places_one_game"] <= 30, str(r["max_places_one_game"])))
 d5 = game_results(name, 5)
 if d5:
     r5 = make_rules(0, 5)

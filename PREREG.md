@@ -180,3 +180,15 @@ Made before Pilot Night 1. No experimental results exist. Where this amendment a
 ## Amendment 3 (pre-pilot, 2026-12-22): correction
 
 Amendment 2 stated that no experimental results exist. That was wrong. An earlier version was run for three nights on 19 December 2026 (seed 0, best-game selection only, earlier agent and codes), and it measured leakage. It had no random-selection arm. Its data are not used in any confirmatory analysis.
+
+---
+
+## Amendment 4 (pre-pilot, 2026-12-23): world messages and the last day-0 correction round
+
+Made before Pilot Night 1 and before any curated_v4 evaluation.
+
+1. **curated_v3 failed the day-0 gate.** It passed every probe but attempted 43 crafts in one day-5 game and 139 in one day-10 game (limit 30). Its games also showed loops the gate did not count: placing a resource and mining it back up to 73 times in a game, retrying a tool it already owned, retrying a craft while holding the ingredients but with no table next to it, and using an old item name after a rename.
+2. **World changes (screens only; rules, recipes, drift and canaries unchanged).** A failed craft now states what the agent has and what is missing, for example "To get a furnace you need 2 rock near a table (you have 2 rock; no table is next to you)". The "Recipes you checked" line shows the same live status, including "you already have one" for an owned tool. "Done so far" uses the day's item names. Using a name that no longer exists returns "nothing has that name today".
+3. **Gate addition, fixed before curated_v4 is trained:** at most 30 place() calls in any one game on each tested day, in addition to all existing checks.
+4. **curated_v4 is the last day-0 correction round.** It is trained from scratch, deterministically, on data rebuilt entirely in the new screen format, plus new on-policy games from curated_v3 on disjoint rule seeds (4000 to 4400). Old-format on-policy files are not used.
+5. **Stopping rule.** If curated_v4 fails the gate, no further correction round is made. The study switches to the pre-declared fallback: the same design with Gemma 3 1B as the agent, with a new day-0 agent judged by the same gate. This switch will be recorded as a further dated amendment before any pilot night.

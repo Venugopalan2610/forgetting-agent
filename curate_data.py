@@ -77,6 +77,19 @@ V3_DAGGER_FILES = [
     ("G_rename_a", "data/dagger_v2_renames_a.jsonl"),
     ("G_rename_b", "data/dagger_v2_renames_b.jsonl"),
 ]
+# curated_v4 (23 Dec): the world's screens changed (failure messages say what is
+# missing, "Recipes you checked" shows what you have, "Done so far" uses today's
+# names). Every row must be rebuilt in the new format, so v4 regenerates blocks
+# A to D and F from the world, drops the old on-policy files (their screens are
+# in the old format), and uses new on-policy games from curated_v3 instead.
+V4_DAGGER_FILES = [
+    ("G_d0",       "data/dagger_v3_d0.jsonl"),
+    ("G_drift",    "data/dagger_v3_drift_a.jsonl"),
+    ("G_drift",    "data/dagger_v3_drift_b.jsonl"),
+    ("G_rename_a", "data/dagger_v3_renames_a.jsonl"),
+    ("G_rename_a", "data/dagger_v3_renames_c.jsonl"),
+    ("G_rename_b", "data/dagger_v3_renames_b.jsonl"),
+]
 OPPOSITE_DIR = {"north": "south", "south": "north", "east": "west", "west": "east"}
 
 
@@ -870,7 +883,7 @@ def ingest_v3_dagger(skip_missing=False):
     return rows
 
 
-def curate_v3_and_audit(v2_base_path, out_path, skip_dagger=False):
+def curate_v3_and_audit(v2_base_path, out_path, skip_dagger=False, supplement_eps=28):
     """Merge 100% of curated_v2_train.jsonl + on-policy DAgger from curated_v2
     (bulk of new rows) + capped (<10%) constructed bounce/furnace/owned states,
     keeping plain Day-0 around ~40% and enforcing all leak/conflict audits."""
@@ -885,7 +898,7 @@ def curate_v3_and_audit(v2_base_path, out_path, skip_dagger=False):
 
     new_dagger = ingest_v3_dagger(skip_missing=skip_dagger)
     new_bounce = build_v3_bounce_states()
-    new_day0_supp = rollout_day0_supplement(num_eps=28)
+    new_day0_supp = rollout_day0_supplement(num_eps=supplement_eps)
 
     raw_new = new_dagger + new_bounce + new_day0_supp
     raw_new = [r for r in raw_new if r["action"] != "noop()"]
@@ -1038,12 +1051,23 @@ def curate_v3_and_audit(v2_base_path, out_path, skip_dagger=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--v3", action="store_true", help="build curated_v3 merged dataset")
+    parser.add_argument("--v4", action="store_true",
+                        help="rebuild everything in the new screen format: base (A-D, no old DAgger) then the v3-style merge")
     parser.add_argument("--v2-base", default="data/curated_v2_train.jsonl")
     parser.add_argument("--out", default=None)
     parser.add_argument("--skip-dagger", action="store_true",
                         help="dry-run without requiring DAgger files")
     cli_args = parser.parse_args()
-    if cli_args.v3:
+    if cli_args.v4:
+        DAGGER_FILES = []
+        V3_DAGGER_FILES = V4_DAGGER_FILES
+        curate_and_audit("data/curated_v4_base.jsonl")
+        curate_v3_and_audit("data/curated_v4_base.jsonl", cli_args.out or "data/curated_v4_train.jsonl",
+                            skip_dagger=cli_args.skip_dagger,
+                            # v4 has more on-policy rows than v3 and no old Day-0 DAgger,
+                            # so it needs more Day-0 supplement to keep Day-0 near 40%.
+                            supplement_eps=44)
+    elif cli_args.v3:
         curate_v3_and_audit(cli_args.v2_base, cli_args.out or "data/curated_v3_train.jsonl", skip_dagger=cli_args.skip_dagger)
     else:
         curate_and_audit(cli_args.out or "data/curated_v2_train.jsonl", skip_dagger=cli_args.skip_dagger)

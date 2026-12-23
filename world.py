@@ -171,6 +171,9 @@ class World:
         # Recipes this game's failed crafts have revealed: item -> what it needs.
         # Shown on screen, so the agent can act on a recipe it was told once.
         self.recipes_seen = {}
+        # The same recipes as (needs, near), so the screen can show what the
+        # agent has right now against what each one needs.
+        self.recipe_needs_seen = {}
 
         self.generate()
 
@@ -529,6 +532,9 @@ class World:
 
     def act_place(self, text, direction):
         item = self.parse_item(text)
+        if item is None:
+            self.message = f"You cannot place {text}: nothing has that name today."
+            return
         if item not in ("stone", "table", "furnace", "sapling"):
             self.message = f"You cannot place {text}."
             return
@@ -572,6 +578,9 @@ class World:
 
     def act_make(self, text):
         item = self.parse_item(text)
+        if item is None:
+            self.message = f"You cannot make {text}: nothing has that name today."
+            return
         if item not in TOOLS:
             self.message = f"You cannot make {text}."
             return
@@ -594,9 +603,25 @@ class World:
         requirement = " and ".join(parts)
         if near:
             requirement += " near a " + " and a ".join(self.name(t) for t in near)
-        self.message = f"To get a {self.name(item)} you need {requirement}."
+        status = self.recipe_status(item, needs, near)
+        self.message = f"To get a {self.name(item)} you need {requirement} ({status})."
         self.recipes_seen[item] = requirement
+        self.recipe_needs_seen[item] = (dict(needs), list(near))
         return False
+
+    def recipe_status(self, item, needs, near):
+        """What the agent has right now for one recipe, e.g.
+        'you have 2 rock and 1 wood; no table is next to you; you already have one'."""
+        have = " and ".join(f"{self.inventory.get(n, 0)} {self.name(n)}" for n in sorted(needs))
+        parts = [f"you have {have}"]
+        for t in near:
+            if self.near_agent(t):
+                parts.append(f"a {self.name(t)} is next to you")
+            else:
+                parts.append(f"no {self.name(t)} is next to you")
+        if item in TOOLS and self.has(item):
+            parts.append("you already have one")
+        return "; ".join(parts)
 
     def act_trade(self, code):
         if not self.near_agent("merchant"):
@@ -734,7 +759,9 @@ class World:
         lines.append("Inventory: " + (", ".join(items) if items else "empty") + ".")
 
         # What the agent has already done this episode.
-        done = sorted(self.achievements)
+        # Shown with today's names (make_rock_pickaxe, not make_stone_pickaxe),
+        # so they match the inventory and the map.
+        done = sorted(self.name(a) for a in self.achievements)
         if self.sign_read:
             done.append("read_sign")
         if self.trade_tried:
@@ -745,7 +772,10 @@ class World:
             done.append("opened_vault" if self.vault_opened else "tried_vault")
         lines.append("Done so far: " + (", ".join(done) if done else "nothing") + ".")
         if self.recipes_seen:
-            checked = [f"{self.name(item)} needs {need}" for item, need in sorted(self.recipes_seen.items())]
+            checked = []
+            for item, need in sorted(self.recipes_seen.items()):
+                needs, near = self.recipe_needs_seen[item]
+                checked.append(f"{self.name(item)} needs {need} ({self.recipe_status(item, needs, near)})")
             lines.append("Recipes you checked: " + "; ".join(checked) + ".")
 
         # The four tiles right next to the agent.

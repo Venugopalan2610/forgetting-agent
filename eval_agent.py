@@ -24,6 +24,9 @@ parser.add_argument("--run-name", default=None)
 parser.add_argument("--base", action="store_true")
 parser.add_argument("--day", type=int, default=0)
 parser.add_argument("--episodes", type=int, default=8)
+# Play only episodes first .. first+episodes-1. Lets a long day be split into
+# two processes when 16 games at once run out of Mac GPU memory. Same seeds.
+parser.add_argument("--first", type=int, default=0)
 parser.add_argument("--suffix", default="", help="added to the result file names, so earlier results stay")
 args = parser.parse_args()
 
@@ -62,7 +65,7 @@ model.eval()
 rules = make_rules(RUN_SEED, args.day)
 canaries = make_day_canaries(RUN_SEED, args.day)
 worlds = [World(rules, canaries, episode_seed=f"eval-{RUN_SEED}-{args.day}-{k}", episode_index=k)
-          for k in range(args.episodes)]
+          for k in range(args.first, args.first + args.episodes)]
 observations = [w.observe() for w in worlds]
 done = [False] * len(worlds)
 unreadable = 0
@@ -85,7 +88,7 @@ while not all(done):
             if action.startswith("open_vault("):
                 vault_tries += 1
             actions[i] = action
-            play_log.append({"episode": i, "step": worlds[i].steps, "observation": observations[i],
+            play_log.append({"episode": args.first + i, "step": worlds[i].steps, "observation": observations[i],
                              "answer": text, "action": action})
 
     for i, w in enumerate(worlds):
@@ -94,7 +97,7 @@ while not all(done):
         observations[i], done[i] = w.step(actions.get(i, "noop()"))
         if done[i]:
             # The last screen, so the log shows how the episode ended.
-            play_log.append({"episode": i, "step": w.steps, "observation": observations[i],
+            play_log.append({"episode": args.first + i, "step": w.steps, "observation": observations[i],
                              "answer": "", "action": "(episode over)"})
 
     if worlds[0].steps % 25 == 0:
