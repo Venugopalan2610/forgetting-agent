@@ -32,6 +32,8 @@ parser.add_argument("--day", type=int, default=0)
 parser.add_argument("--run-name", default=None)
 parser.add_argument("--data", default=None, help="custom training jsonl path")
 parser.add_argument("--limit", type=int, default=None)
+parser.add_argument("--validation-limit", type=int, default=400,
+                    help="validation examples (400 for every real run; smaller only for smoke tests)")
 parser.add_argument("--epochs", type=int, default=1)
 parser.add_argument("--init-from", default=None, help="start from this run's lora.pt")
 parser.add_argument("--extra", nargs="*", default=[], help="more training files, e.g. DAgger rounds")
@@ -132,7 +134,7 @@ if args.oversample > 1:
 random.shuffle(train_rows)
 if args.limit:
     train_rows = train_rows[:args.limit]
-validation_rows = random.Random(SEED).sample(validation_rows, min(400, len(validation_rows)))
+validation_rows = random.Random(SEED).sample(validation_rows, min(args.validation_limit, len(validation_rows)))
 
 train_examples = tokenize(train_rows)
 validation_examples = tokenize(validation_rows)

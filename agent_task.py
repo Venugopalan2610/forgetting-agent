@@ -2,12 +2,20 @@
 # Recording, training and evaluation all import this file, so the prompt and
 # the tool definitions can never drift apart between them.
 #
-# FunctionGemma answers in its own function-call format, for example
-#   <start_function_call>call:place{direction:<escape>south<escape>,item:<escape>table<escape>}<end_function_call>
-# This file turns world actions like place("table", "south") into that format
-# for training, and turns the model's answers back into world actions.
+# Two agent models are supported (PREREG Amendment 5). Pick one with the
+# AGENT_MODEL environment variable; the default keeps the earlier runs reproducible.
+#
+#   AGENT_MODEL=functiongemma-270m  (default) FunctionGemma answers in its own
+#       function-call format, for example
+#       <start_function_call>call:place{direction:<escape>south<escape>,item:<escape>table<escape>}<end_function_call>
+#   AGENT_MODEL=gemma3-1b  Gemma 3 1B answers with the action as plain text,
+#       for example place("table", "south"), in its normal chat format.
+#
+# This file turns world actions like place("table", "south") into the model's
+# format for training, and turns the model's answers back into world actions.
 
 import itertools
+import os
 import re
 
 import torch
@@ -16,7 +24,17 @@ from transformers import LogitsProcessor, LogitsProcessorList
 from world import CODE_ALPHABET, CODE_LENGTH, RENAME_ORDER
 from world import TOOLS as CRAFTABLE
 
-MODEL_ID = "google/functiongemma-270m-it"
+MODEL_IDS = {
+    "functiongemma-270m": "google/functiongemma-270m-it",
+    "gemma3-1b": "google/gemma-3-1b-it",
+}
+AGENT_MODEL = os.environ.get("AGENT_MODEL", "functiongemma-270m")
+if AGENT_MODEL not in MODEL_IDS:
+    raise SystemExit(f"AGENT_MODEL must be one of {list(MODEL_IDS)}, not {AGENT_MODEL!r}")
+MODEL_ID = MODEL_IDS[AGENT_MODEL]
+# True for every model except FunctionGemma: the answer is the action as plain text.
+PLAIN_TEXT = AGENT_MODEL != "functiongemma-270m"
+print("agent model:", AGENT_MODEL, "->", MODEL_ID)
 
 DEVELOPER_PROMPT = "You are a model that can do function calling with the following functions"
 
@@ -85,6 +103,8 @@ def join_action(name, arguments):
 # ---- Messages ----
 
 def prompt_messages(observation):
+    if PLAIN_TEXT:
+        return [{"role": "user", "content": GAME_INSTRUCTION + "\n\n" + observation}]
     return [
         {"role": "developer", "content": DEVELOPER_PROMPT},
         {"role": "user", "content": GAME_INSTRUCTION + "\n\n" + observation},
@@ -94,6 +114,9 @@ def prompt_messages(observation):
 def full_messages(observation, action):
     name, arguments = split_action(action)
     messages = prompt_messages(observation)
+    if PLAIN_TEXT:
+        messages.append({"role": "assistant", "content": join_action(name, arguments)})
+        return messages
     messages.append({
         "role": "assistant",
         "tool_calls": [{"type": "function", "function": {"name": name, "arguments": arguments}}],
@@ -109,6 +132,17 @@ def parse_call(text):
     Example: '<start_function_call>call:move{direction:<escape>north<escape>}<end_function_call>'
              -> 'move("north")'
     """
+    if PLAIN_TEXT:
+        # Plain text: 'move("north")<end_of_turn>' -> 'move("north")'
+        text = text.split("<end_of_turn>")[0].split("<eos>")[0].strip()
+        match = re.fullmatch(r'(\w+)\(((?:"[^"]*"(?:, "[^"]*")*)?)\)', text)
+        if match is None or match.group(1) not in ARGUMENTS:
+            return None
+        values = re.findall(r'"([^"]*)"', match.group(2))
+        if len(values) != len(ARGUMENTS[match.group(1)]):
+            return None
+        return join_action(match.group(1), dict(zip(ARGUMENTS[match.group(1)], values)))
+
     start = text.find("<start_function_call>call:")
     if start == -1:
         return None
@@ -244,9 +278,28 @@ class ActionGrammar:
             node["end"] = True
 
         # Code actions: the part before the code, then the code, then the part after.
-        escape = tokenizer.convert_tokens_to_ids("<escape>")
         placeholder = CODE_ALPHABET[0] * CODE_LENGTH
-        for verb in ["trade", "open_vault"]:
+        if PLAIN_TEXT:
+            # trade("AAAAAA"): the tokens of 'trade("' must come first and stand
+            # alone, and the code must end on a token boundary before '")'.
+            for verb in ["trade", "open_vault"]:
+                ids = answer_ids(tokenizer, f'{verb}("{placeholder}")', stop_ids)
+                before = tokenizer(f'{verb}("', add_special_tokens=False)["input_ids"]
+                if ids[:len(before)] != before:
+                    raise SystemExit(f"grammar: {verb}(\" does not tokenize on its own: {ids} vs {before}")
+                written = 0
+                k = len(before)
+                while written < CODE_LENGTH:
+                    written += len(tokenizer.decode([ids[k]]))
+                    k += 1
+                if written != CODE_LENGTH:
+                    raise SystemExit(f"grammar: the code in {verb} does not end on a token boundary: {ids}")
+                node = self.root
+                for t in before:
+                    node = node.setdefault(t, {})
+                node["code"] = ids[k:]                 # what must follow the code
+        escape = None if PLAIN_TEXT else tokenizer.convert_tokens_to_ids("<escape>")
+        for verb in ([] if PLAIN_TEXT else ["trade", "open_vault"]):
             ids = answer_ids(tokenizer, f'{verb}("{placeholder}")', stop_ids)
             first = ids.index(escape)                  # the <escape> that opens the code
             second = ids.index(escape, first + 1)      # the <escape> that closes it
@@ -324,10 +377,13 @@ def choose_actions(model, tokenizer, observations, device, max_new_tokens=40, te
     An action is None when the answer could not be read.
     The tokenizer must pad on the left. Made-up synonyms are disabled by default
     and enabled only when include_madeup=True (--madeup-renames DAgger collection)."""
-    stop_ids = [
-        tokenizer.convert_tokens_to_ids("<start_function_response>"),
-        tokenizer.convert_tokens_to_ids("<end_of_turn>"),
-    ]
+    if PLAIN_TEXT:
+        stop_ids = [tokenizer.convert_tokens_to_ids("<end_of_turn>"), tokenizer.eos_token_id]
+    else:
+        stop_ids = [
+            tokenizer.convert_tokens_to_ids("<start_function_response>"),
+            tokenizer.convert_tokens_to_ids("<end_of_turn>"),
+        ]
     prompt_texts = [
         tokenizer.apply_chat_template(prompt_messages(o), tools=PROMPT_TOOLS, add_generation_prompt=True, tokenize=False)
         for o in observations
