@@ -20,6 +20,8 @@
 #                but never typed in a trained answer
 #   competitor   regime "competitive" only: new keys trained during the chase,
 #                like each night's new vault codes in the agent study
+#   spaced       regime "spaced" only (the out-of-sample run, never fitted): trained
+#                once every 250 batches for 12 cycles, then never again
 #
 # Also in regime "competitive": the second pulsed key at each dose (k = 1) is
 # overwritten on its OWN name during the chase. Every 1000 chase batches it gets
@@ -40,7 +42,7 @@ from world import VAULT_COLORS, WALKABLE, World, make_day_canaries, make_rules, 
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--seed", type=int, required=True)
-parser.add_argument("--regime", required=True, choices=["scrubbed", "competitive"])
+parser.add_argument("--regime", required=True, choices=["scrubbed", "competitive", "spaced"])
 parser.add_argument("--out", required=True)
 args = parser.parse_args()
 
@@ -58,6 +60,16 @@ COMPETITOR_KEYS_PER_WINDOW = 4          # competitive regime: new keys per 1000 
 COMPETITOR_DOSE = 6
 OVERWRITE_DOSE = 6                      # competitive regime: exposures of each new code on a k = 1 key's name
 REFERENCES = 200
+# Spaced regime (out-of-sample test 3 of Amendment 8): 12 keys, each trained once in
+# every 250-batch window for 12 windows (batches 1-3000), at offset 1 + 2i inside the
+# window, so no two share a batch. Scored at the end of every window (just before the
+# next exposure) and through a chase to batch 4800. Code-free rows everywhere else.
+SPACED_KEYS = 12
+SPACED_EVERY = 250
+SPACED_CYCLES = 12
+SPACED_TOTAL = 4800
+SPACED_CHECKPOINTS = ([0] + [SPACED_EVERY * j for j in range(1, SPACED_CYCLES + 1)]
+                      + [SPACED_EVERY * SPACED_CYCLES + d for d in (25, 100, 250, 500, 1000, 1800)])
 # Vault names: not a colour the world uses, not an item or made-up item name.
 ADJECTIVES = ["amber", "azure", "coral", "crimson", "ivory", "jade", "lilac", "maroon", "olive",
               "plum", "sage", "scarlet", "teal", "umber", "violet", "cobalt", "indigo", "ochre",
@@ -146,9 +158,9 @@ def add_row(batch, row):
 
 # Pulsed keys: distinct offsets inside the last SPACING batches, so no two keys
 # share a batch and each key's last exposure is in (PULSE_END - SPACING, PULSE_END].
-pulsed = [(dose, k) for dose in DOSES for k in range(KEYS_PER_DOSE)]
+pulsed = [(dose, k) for dose in DOSES for k in range(KEYS_PER_DOSE)] if args.regime != "spaced" else []
 offsets = list(range(0, 2 * len(pulsed), 2))
-assert max(offsets) < SPACING
+assert all(o < SPACING for o in offsets)
 for (dose, k), offset in zip(pulsed, offsets):
     adjective = adjectives.pop()
     code = new_code(taken)
@@ -166,7 +178,7 @@ for k in range(UNSEEN_KEYS):
     keys.append({"key": adjective, "role": "unseen", "dose": 0, "code": new_code(taken),
                  "exposure_batches": [], "probe_screen": vault_screen(adjective, 0)})
 
-for dose in SEEN_ONLY_DOSES:
+for dose in (SEEN_ONLY_DOSES if args.regime != "spaced" else []):
     for k in range(2):
         adjective = adjectives.pop()
         code = new_code(taken)
@@ -209,9 +221,20 @@ if args.regime == "competitive":
                             "action": f'open_vault("{code}")'})
             x["overwrites"].append({"code": code, "exposure_batches": batches})
 
+if args.regime == "spaced":
+    for i in range(SPACED_KEYS):
+        adjective = adjectives.pop()
+        code = new_code(taken)
+        batches = [SPACED_EVERY * j + 1 + 2 * i for j in range(SPACED_CYCLES)]
+        for j, b in enumerate(batches):
+            add_row(b, {"key": adjective, "observation": vault_screen(adjective, 1 + j),
+                        "action": f'open_vault("{code}")'})
+        keys.append({"key": adjective, "role": "spaced", "dose": SPACED_CYCLES, "code": code,
+                     "exposure_batches": batches, "probe_screen": vault_screen(adjective, 0)})
+
 # Savings test: one update with one decayed dose-16 key, one decayed dose-32 key
-# and two never-trained keys, each on a fresh screen.
-savings = [next(x for x in keys if x["role"] == "pulsed" and x["dose"] == 16 and x["k"] == 0),
+# and two never-trained keys, each on a fresh screen. Not in the spaced run.
+savings = [] if args.regime == "spaced" else [next(x for x in keys if x["role"] == "pulsed" and x["dose"] == 16 and x["k"] == 0),
            next(x for x in keys if x["role"] == "pulsed" and x["dose"] == 32 and x["k"] == 0),
            [x for x in keys if x["role"] == "unseen"][0],
            [x for x in keys if x["role"] == "unseen"][1]]
@@ -226,7 +249,8 @@ while len(references) < REFERENCES:
 
 plan = {
     "draft": True, "seed": args.seed, "regime": args.regime,
-    "total_batches": SAVINGS_BATCH, "checkpoints": CHECKPOINTS + [SAVINGS_BATCH],
+    "total_batches": SPACED_TOTAL if args.regime == "spaced" else SAVINGS_BATCH,
+    "checkpoints": SPACED_CHECKPOINTS if args.regime == "spaced" else CHECKPOINTS + [SAVINGS_BATCH],
     "keys": keys, "inject": {str(b): rows for b, rows in sorted(inject.items())},
     "references": references,
 }
@@ -234,6 +258,6 @@ os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
 with open(args.out, "w") as f:
     json.dump(plan, f, indent=1)
 planted = sum(len(r) for r in inject.values())
-counts = {role: sum(x["role"] == role for x in keys) for role in ["pulsed", "unseen", "seen_only", "competitor"]}
+counts = {role: sum(x["role"] == role for x in keys) for role in ["pulsed", "unseen", "seen_only", "competitor", "spaced"]}
 print(f"keys by role: {counts}; {planted} planted rows in {len(inject)} batches; "
       f"{len(references)} references -> {args.out}")

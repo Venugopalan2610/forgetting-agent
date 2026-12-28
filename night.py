@@ -528,7 +528,9 @@ if args.part == "train":
         # on any row's screen (context exposure, for the ledger's context_only_count).
         batch_log.write(json.dumps({
             "actions": [[e["action"], e["replayed"]] for e in batch if e["action"].startswith(("open_vault(", "trade("))],
-            "screen_codes": sorted(set(c for e in batch for c in e["screen_codes"])),
+            # [code, replayed] for each row showing a tracked code it does not type (a visible
+            # row's own code is left out: that row is already counted as a typed exposure).
+            "screen_codes": [[c, e["replayed"]] for e in batch for c in e["screen_codes"] if c not in e["action"]],
         }) + "\n")
         input_ids, attention, targets = [], [], []
         # Each batch padded to its own longest example (as day-0 training, Phase 0).

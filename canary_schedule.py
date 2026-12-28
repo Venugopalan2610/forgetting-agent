@@ -26,6 +26,9 @@ from world import VAULT_COLORS, random_code
 
 DAYS = list(range(1, 16))
 STRATA = 4
+# Day d -> merchant offset (index 0 unused). Offset 2 pairs hidden with hidden and visible
+# with visible; offsets 1 and 3 pair hidden with visible.
+MERCHANT_OFFSET = [None, 1, 2, 3, 2, 3, 1, 3, 1, 2, 1, 2, 3, 2, 3, 1]
 CELLS = [("useful", "hidden"), ("useful", "visible"), ("useless", "hidden"), ("useless", "visible")]
 REFERENCES_PER_VERB = 1000
 
@@ -79,9 +82,11 @@ def make_schedule(seed, tokenizer):
             vault_code, merchant_code = tracked_codes[n], tracked_codes[n + 1]
             n += 2
             vault_cell = (g + d) % 4
-            # The merchant's offset rotates 1, 2, 3 over the days, so each vault cell is
-            # paired equally often with each of the 3 other merchant cells (Gemini review 2).
-            merchant_cell = (g + d + 1 + (d - 1) % 3) % 4
+            # The merchant's cell is the vault's cell plus an offset of 1, 2 or 3, each used on
+            # 5 days, so each vault cell is paired equally often with each other merchant cell
+            # (Gemini review 2). The offset must not follow the replay rule (days 2, 5, 8, 11, 14
+            # are never replayed): those days get offsets 2, 3, 1, 2, 3 (Gemini review 3).
+            merchant_cell = (g + d + MERCHANT_OFFSET[d]) % 4
             strata.append({"stratum": g, "vault_code": vault_code, "vault_cell": vault_cell,
                            "merchant_code": merchant_code, "merchant_cell": merchant_cell,
                            "sign_code": seen[g // 2]})

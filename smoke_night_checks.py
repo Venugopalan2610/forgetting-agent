@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+import sys
 
 import torch
 from transformers import AutoTokenizer
@@ -71,3 +72,4 @@ h2 = tensor_hash("runs/exp0_det/raw_best/day1/lora.pt")
 check("day 1 training is bit-identical when repeated", h1 == h2, f"{h1[:12]} {h2[:12]}")
 
 print("SMOKE CHECKS:", "PASS" if all(results) else "FAIL")
+sys.exit(0 if all(results) else 1)

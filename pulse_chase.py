@@ -198,7 +198,7 @@ for b in range(1, plan["total_batches"] + 1):
         loss_sum.zero_()
     if b in checkpoints:
         score_all(b)
-    if b == max(k["exposure_batches"][-1] for k in keys if k["role"] == "pulsed"):
+    if b == max(k["exposure_batches"][-1] for k in keys if k["role"] in ("pulsed", "spaced")):
         torch.save({n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
                    os.path.join(args.out, "lora_end_of_pulse.pt"))
 
