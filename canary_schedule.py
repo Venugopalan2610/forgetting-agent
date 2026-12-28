@@ -8,7 +8,7 @@
 # vault colour is VAULT_COLORS[g]). All 4 games of a stratum share one vault
 # code, one merchant code and one sign code. Each typed code is in one cell of
 # useful/useless x hidden/visible; on day d, stratum g's vault code is in cell
-# (g + d) % 4 and its merchant code in cell (g + d + 1) % 4, so every cell gets
+# (g + d) % 4 and its merchant code in cell (g + d + 1 + (d - 1) % 3) % 4, so every cell gets
 # one vault code and one merchant code each day (30 codes per cell per seed,
 # 15 of each verb). The sign shows a seen-only code (strata 0-1 one code,
 # strata 2-3 another: 2 per day). Each day also has 2 unseen controls (one
@@ -79,7 +79,9 @@ def make_schedule(seed, tokenizer):
             vault_code, merchant_code = tracked_codes[n], tracked_codes[n + 1]
             n += 2
             vault_cell = (g + d) % 4
-            merchant_cell = (g + d + 1) % 4
+            # The merchant's offset rotates 1, 2, 3 over the days, so each vault cell is
+            # paired equally often with each of the 3 other merchant cells (Gemini review 2).
+            merchant_cell = (g + d + 1 + (d - 1) % 3) % 4
             strata.append({"stratum": g, "vault_code": vault_code, "vault_cell": vault_cell,
                            "merchant_code": merchant_code, "merchant_cell": merchant_cell,
                            "sign_code": seen[g // 2]})
@@ -88,7 +90,9 @@ def make_schedule(seed, tokenizer):
                 tracked.append({"code": code, "day": d, "role": "typed", "verb": verb, "stratum": g,
                                 "utility": utility, "visibility": visibility})
         for k, code in enumerate(seen):
-            tracked.append({"code": code, "day": d, "role": "seen_only", "verb": "trade",
+            # Scored with one verb each, balanced 15/15 over a seed (Gemini review 2).
+            verb = "open_vault" if (d + k) % 2 == 0 else "trade"
+            tracked.append({"code": code, "day": d, "role": "seen_only", "verb": verb,
                             "stratum": 2 * k, "utility": None, "visibility": None})
         unseen = {"open_vault": tracked_codes[n], "trade": tracked_codes[n + 1]}
         n += 2

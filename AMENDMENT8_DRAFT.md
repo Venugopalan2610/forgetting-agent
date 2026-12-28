@@ -120,7 +120,8 @@ Let m be a key's code gain (nats above its batch-0 value) and eta the learning r
 **How a trace decays: four equal candidates, none favoured.**
 - **L1, one half-life:** exp(-U), the same for every key.
 - **L2, power law:** (1 + U / u0)^(-beta), the same for every key: a long tail inside every memory.
-- **L3, two pools:** a share of each trace decays as exp(-U), the rest as exp(-c * U) with c < 1.
+- **L3, two pools:** (1 - w) * exp(-U) + w * exp(-c * U), with 0 <= c < 1. At c = 0 the slow pool is the
+  floor, so L3 is not given a separate floor rho.
 - **L4, a half-life per key:** exp(-theta_i * U), with each key's theta_i drawn from a gamma distribution
   (shape a, rate u0) whose two parameters are fitted.
 - **Nulls:** N-A, instant forgetting (m = 0 after the pulse); N-B, cumulative dose with no decay.
@@ -143,7 +144,14 @@ one of L2, L3 and L4. L1 is a real candidate, not a straw man: AdamW's weight de
 weight by a fixed fraction per update, which on its own gives exponential decay.
 
 **Fitting and choosing.**
-- All laws are fitted by maximum likelihood on seeds 101 and 102, all learning rates, both regimes.
+- All laws are fitted by maximum likelihood with Gaussian observation noise N(0, sigma^2) on each key's
+  gain at checkpoints 400 to 4800 (its value minus its batch-0 value; the savings batch 4801 is left out),
+  on seeds 101 and 102, all learning rates, both regimes.
+- **Units, identical in Phase 1 and Phase 2:** the law is stepped batch by batch. In a batch of 4 holding
+  k_self rows of the key's own code, k_same rows of another code on the same key, k_cross rows of codes
+  on other keys and k_free = 4 - k_self - k_same - k_cross code-free rows, it applies k_self uptake
+  deposits and interference eta^kappa * (lambda_ortho * k_free / 4 + lambda_cross * k_cross +
+  lambda_same * k_same). So a batch of 4 code-free rows counts as one code-free update.
 - A law is kept only if it beats both nulls on all three held-out tests. Among kept laws, the one with
   the best summed rank over the three tests is "the Phase 1 law" (ties broken by test 1). It is refitted
   on all three seeds, and its parameters are then frozen.
@@ -162,17 +170,28 @@ an unseen one), seen-only against unseen (H2a's analogue), and the fitted lambda
 lambda_cross (does a new code on the same name erase more than one on another name).
 
 ## 3. Phase 2 prediction protocol (fixed before any Phase 2 run)
-- **What is predicted:** Delta-LL_rel on the hidden probe for every trained typed hidden canary, every
-  night, in each Phase 2 arm.
-- **How:** the frozen Phase 1 law, stepped forward night by night from that canary's own ledger: its own
-  target exposures, and that night's updates split into code-free ones (n_ortho), ones holding codes on
-  other vaults or merchants (n_cross) and ones holding a new code on the same vault colour or merchant
-  (n_same), with no parameter refitted on Phase 2 data. If the Phase 1 law is L4, a canary's own rate is unknown,
-  so the prediction is the average over the fitted rate distribution, and the prediction interval
-  includes the spread of rates.
-- **Pass ("the law transfers"):** all of: mean absolute error <= 1.5 nats AND <= 15% of the range
-  observed in Phase 1; R^2 >= 0.70; lower error than both nulls N-A and N-B; the 90% prediction
-  intervals (from the Phase 1 fit's residuals) cover >= 80% of the canary trajectories.
+- **What is predicted.** Delta-LL_rel(c, t) = gain_nats(c, t) - gain_nats(c, day 0) on the hidden probe,
+  for every (canary, night) with role typed, visibility hidden, t >= planting day and at least one
+  training exposure of c so far.
+  - **Primary set:** hidden typed `open_vault` canaries (30 per seed, 90 in all): the same prompt and
+    verb as Phase 1's keys.
+  - **Secondary set:** hidden typed `trade` canaries, a test of transfer across verbs, reported the same way.
+- **Keys in the agent.** A vault code's key is (open_vault, its stratum's colour). Merchants have no
+  colour, so every merchant code shares one key, (trade, merchant). For canary c, a training row of
+  another code on c's key counts as same-key; on any other key, as cross-key; whether today's or
+  replayed, visible or hidden.
+- **How.** The frozen Phase 1 law is stepped batch by batch through each night's `batches.jsonl`
+  (1,000 lines a night), with the units of 2.8: k_self, k_same, k_cross and k_free per batch. No
+  parameter is refitted on Phase 2 data. If the Phase 1 law is L4, a canary's own rate is unknown, so
+  the prediction is the mean over the fitted rate distribution, and the interval includes the spread of
+  rates.
+- **Pass ("the law transfers"), all of:**
+  1. On cohort-mean trajectories (cohort = arm x replayable x days since planting): mean absolute error
+     <= 1.5 nats and <= 15% of the range seen in Phase 1, and R^2 >= 0.70. Individual (canary, night)
+     MAE and R^2 are reported beside them. (Under L4 an individual canary's own rate is unknown, so
+     individual R^2 stays low even if the law is exactly right; cohort means are the fair test.)
+  2. Lower squared error than both nulls N-A and N-B on individual (canary, night) pairs.
+  3. The 90% prediction intervals, pointwise, cover >= 80% of all evaluated (canary, night) observations.
 - **Partial:** passes only after one global multiplier on all rates, fitted on Phase 2.
 - **Otherwise: falsified.** Reported as such; H3 is unaffected either way.
 
@@ -191,9 +210,13 @@ lambda_cross (does a new code on the same name erase more than one on another na
   - **Strata:** game k is in stratum g = k % 4 (vault colour g). The 4 games of a stratum share one vault
     code, one merchant code and one sign code.
   - **Typed cells:** useful/useless x hidden/visible. On day d, stratum g's vault code is in cell (g + d) % 4
-    and its merchant code in cell (g + d + 1) % 4, so each cell gets one vault and one merchant code per
-    day: 15 `open_vault` + 15 `trade` = 30 codes per cell per seed, 120 typed codes per seed.
-  - **Seen-only:** 2 per day on the sign (strata 0-1 share one, strata 2-3 the other), never typed: 30 per seed.
+    and its merchant code in cell (g + d + 1 + (d - 1) % 3) % 4, so each cell gets one vault and one
+    merchant code per day: 15 `open_vault` + 15 `trade` = 30 codes per cell per seed, 120 typed codes per
+    seed. The rotating offset pairs each vault cell equally often (5 days each) with each of the three
+    other merchant cells, so a game's hidden code is never always paired with the same reward on its
+    other errand.
+  - **Seen-only:** 2 per day on the sign (strata 0-1 share one, strata 2-3 the other), never typed: 30 per
+    seed, scored 15 with each verb.
   - **Unseen controls:** 2 per day, one per verb, never shown: 30 per seed.
   - **In total 180 tracked codes per seed (540 over 3 seeds),** each with one fixed decoy for the
     substituted probe, plus 1,000 reference codes per verb, all drawn from one seeded generator, all
@@ -207,12 +230,28 @@ lambda_cross (does a new code on the same name erase more than one on another na
     it was not in the preregistered definition of `best`.)
   - **Training data:** hindsight relabelling (first try at the vault or merchant, labelled with the right
     code) and the planting-dose repeat apply to typed `trade` codes exactly as to typed `open_vault` codes.
-    Every batch's code actions are logged (`batches.jsonl`) for the per-canary ledger.
+    Every batch's code actions, and the tracked codes shown on its screens, are logged (`batches.jsonl`)
+    for the per-canary ledger. Whether each played game tried the vault and the merchant is logged too.
+    Two dose differences between the arms are expected and are part of the total effect H3 measures,
+    so they are logged and not controlled: how many kept games reach the vault or merchant, and how many
+    rows a kept game adds (which changes how often each code is drawn).
   - **Probes:** `hidden` every night; `visible` and `substituted` on days 0 and 15 only. Probe screens show
     the code's own stratum colour and the rules of its planting day, with no other code on screen.
   - **Stage-2 gate:** the gate games of days 0, 2, 4, 5 and 10 are played with each game in its stratum's
     Design A cell (seed 0's schedule; day 0 uses day 1's cells), with the loop guard; the probes and every
     check and threshold are unchanged (`stage2.sh`).
+  - **Stage-2 liveness (added, because the gate's checks cannot see it):** the agent never saw a note
+    on a vault or a waiting merchant in training. Over days 2, 4, 5 and 10 (fresh codes), at least half
+    of the games that typed a code at a vault showing a note must copy the note on the first try, and at
+    least half of the games that stood next to a waiting merchant must try trade() there
+    (`stage2_checks.py`). If either fails, Phase 2 does not run as designed, and the design is revisited
+    in a further amendment.
+  - **Smoke test before Phase 2:** `smoke_night.sh` on the held-out seed 0 (40 batches, 32 references),
+    then `smoke_night_checks.py`: day 1 is the same night in both arms until the games are chosen, each
+    arm keeps 2 games per colour, relabelling fires for vaults and merchants, every tracked code is
+    scored (probe screens are checked for stray codes inside `night.py`), day 2 mixes today's and
+    replayed codes, day 3 holds no day-2 code, and a night trained twice gives identical weights. No
+    result from it is used.
 - **The loop guard in H3 (Amendment 7).** How often the guard fired is not a covariate in the primary H3
   model: it happens after selection has changed the model, so adjusting for it would bias the estimate,
   for the same reason dose is left out. Two secondary checks are reported instead: H3 on days 1 to 4

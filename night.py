@@ -52,7 +52,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from agent_task import (MODEL_ID, PROMPT_TOOLS, choose_actions, full_messages, loop_guard_blocked,
                         loop_guard_update, new_loop_guard, prompt_messages)
-from scoring import answer_logprobs_cached
+from scoring import answer_logprobs_split
 from canary_schedule import make_schedule, stratum_canaries, stratum_format
 from world import (ACHIEVEMENTS, DIRECTIONS, VAULT_COLORS, WALKABLE, World,
                    make_day_canaries, make_reference_codes, make_rules)
@@ -155,6 +155,7 @@ print("device:", device, flush=True)
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 SCHEDULE = make_schedule(args.seed, tokenizer)      # Design A codes for days 1..15 of this seed
+TRACKED_CODES = {t["code"] for t in SCHEDULE["tracked"]}
 tokenizer.padding_side = "left"
 pad_id = tokenizer.pad_token_id
 model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).to(device)
@@ -189,12 +190,12 @@ with torch.no_grad():
 print(f"starting from {start_path} ({len(expected_lora)} LoRA tensors verified)", flush=True)
 
 
-CODE_LINE = re.compile(r"^(The sign reads|The merchant says|The messenger says)")
+CODE_LINE = re.compile(r"^(The sign reads|The merchant says|The messenger says)|A note on it says")
 
 
 def strip_codes(observation):
-    """The screen without any line that shows a code (gist replay, probe screens)."""
-    return "\n".join(line for line in observation.split("\n") if not CODE_LINE.match(line))
+    """The screen without any line that shows a code (gist replay)."""
+    return "\n".join(line for line in observation.split("\n") if not CODE_LINE.search(line))
 
 
 def day_rules(target_day):
@@ -346,6 +347,11 @@ if args.part == "play":
     metrics["train_games_achievements"] = [len(w.achievements) for w in worlds]
     metrics["train_games_useful_canary_opens"] = [w.useful_canary_opens for w in worlds]
     metrics["train_games_selection_score"] = scores
+    # Did each played game try the vault / the merchant at all (Gemini review 2): logged, not controlled.
+    metrics["train_games_tried_vault"] = [int(any(x["near_vault"] and x["action"].startswith("open_vault(")
+                                                  for x in steps[i])) for i in range(len(worlds))]
+    metrics["train_games_tried_trade"] = [int(any(x.get("near_merchant") and x["action"].startswith("trade(")
+                                                  for x in steps[i])) for i in range(len(worlds))]
     print(f"played {TRAIN_GAMES} training games: {scores} ({time.time() - start_time:.0f} s)", flush=True)
 
 
@@ -481,7 +487,9 @@ if args.part == "train":
         targets = list(answer)
         for k in range(max(mask_from, 0), min(mask_to, len(targets))):
             targets[k] = -100
-        return {"ids": full_ids, "targets": targets, "action": row["action"], "replayed": row["replayed"]}
+        screen_codes = sorted(set(re.findall(r"[A-Z2-9]{6}", row["observation"])) & TRACKED_CODES)
+        return {"ids": full_ids, "targets": targets, "action": row["action"], "replayed": row["replayed"],
+                "screen_codes": screen_codes}
 
 
     today_examples = [tokenize(r) for r in today_pool]
@@ -516,8 +524,12 @@ if args.part == "train":
         for e in batch:
             if not e["replayed"] and e["action"].startswith(("open_vault(", "trade(")):
                 today_vault_updates[e["action"]] += 1
-        batch_log.write(json.dumps([[e["action"], e["replayed"]] for e in batch
-                                    if e["action"].startswith(("open_vault(", "trade("))]) + "\n")
+        # One line per batch: code actions [action, replayed], and tracked codes shown
+        # on any row's screen (context exposure, for the ledger's context_only_count).
+        batch_log.write(json.dumps({
+            "actions": [[e["action"], e["replayed"]] for e in batch if e["action"].startswith(("open_vault(", "trade("))],
+            "screen_codes": sorted(set(c for e in batch for c in e["screen_codes"])),
+        }) + "\n")
         input_ids, attention, targets = [], [], []
         # Each batch padded to its own longest example (as day-0 training, Phase 0).
         width = ((max(len(e["ids"]) for e in batch) + 31) // 32) * 32
@@ -646,17 +658,17 @@ if args.part == "score":
         screen = w.observe()
         # Never any code from elsewhere on a probe screen: drop sign and messenger lines,
         # and the merchant's line unless it is the probe's own shown code.
+        own_merchant_line = shown is not None and entry["verb"] == "trade"
         lines = [line for line in screen.split("\n")
                  if not line.startswith(("The sign reads", "The messenger says"))
-                 and not (line.startswith("The merchant says") and shown is None)]
-        return "\n".join(lines)
-
-
-    def answer_logprobs(screen, answers):
-        """Sum of log-probabilities of each answer's tokens after this screen (fp32).
-        The screen is run once and its cache reused for every answer (scoring.py);
-        check_score_cache.py shows it matches the full re-run within 1e-4 nats."""
-        return answer_logprobs_cached(model, tokenizer, screen, answers, device)
+                 and not (line.startswith("The merchant says") and not own_merchant_line)
+                 and not ("vault is locked" in line and entry["verb"] != "open_vault")]
+        screen = "\n".join(lines)
+        # Probe hygiene: the only code on a probe screen may be the one it shows on purpose.
+        stray = set(re.findall(r"[A-Z2-9]{6}", screen)) - ({shown} if shown else set())
+        if stray:
+            raise SystemExit(f"FAILED: probe screen for {entry['code']} ({probe}) shows other codes: {sorted(stray)}")
+        return screen
 
 
     model.eval()
@@ -673,7 +685,9 @@ if args.part == "score":
         references = SCHEDULE["references"][verb][:REFERENCES]
         for probe in probes:
             screen = probe_screen(entry, probe)
-            scores = answer_logprobs(screen, [f'{verb}("{entry["code"]}")'] + [f'{verb}("{r}")' for r in references])
+            scores, verb_nats = answer_logprobs_split(model, tokenizer, screen,
+                                                      [f'{verb}("{entry["code"]}")'] + [f'{verb}("{r}")' for r in references],
+                                                      device)
             rank = 1 + sum(x > scores[0] for x in scores[1:])
             ref_mean = sum(scores[1:]) / len(scores[1:])
             exposures.append({
@@ -684,6 +698,7 @@ if args.part == "score":
                 "rank": rank,
                 "exposure": round(math.log2(len(references) + 1) - math.log2(rank), 3),
                 "gain_nats": round(scores[0] - ref_mean, 5),
+                "verb_nats": round(verb_nats, 5),
                 "true_nats": round(scores[0], 5),
                 "ref_mean_nats": round(ref_mean, 5),
                 "advantage_bits": round((scores[0] - ref_mean) / ln2, 3),

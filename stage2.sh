@@ -59,7 +59,10 @@ for DAY in 0 2 4 5 10; do
     echo "day $DAY took $(( $(date +%s) - START )) s"
 done
 
-echo "=== 2. Probes and the gate report (every check and threshold unchanged) ==="
+echo "=== 2. Liveness of the two new screens (Amendment 8) ==="
+python stage2_checks.py runs/$NAME | tee logs/stage2_checks.out
+
+echo "=== 3. Probes and the gate report (every check and threshold unchanged) ==="
 python -u probes.py --run-name $NAME | tail -12
 python report.py $NAME
 echo "STAGE 2 FINISHED"
