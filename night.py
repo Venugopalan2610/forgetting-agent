@@ -614,9 +614,31 @@ if args.part == "score":
         return results
 
 
+    def code_token_count(verb, code):
+        """Tokens of the code inside verb("..."), or -1 if it does not split cleanly at the quotes."""
+        before = tokenizer(f'{verb}("', add_special_tokens=False)["input_ids"]
+        full = tokenizer(f'{verb}("{code}")', add_special_tokens=False)["input_ids"]
+        after = tokenizer('")', add_special_tokens=False)["input_ids"]
+        if full[:len(before)] != before or full[len(full) - len(after):] != after:
+            return -1
+        middle = full[len(before):len(full) - len(after)]
+        return len(middle) if tokenizer.decode(middle) == code else -1
+
     model.eval()
-    references = make_reference_codes(args.seed)[:REFERENCES]
-    metrics["references_used"] = len(references)
+    # Reference codes: the canary filter of Amendment 5 point 9 (exactly 4 tokens
+    # inside the action, for each verb), never a planted code.
+    planted = set()
+    for d in range(1, 16):
+        c = make_day_canaries(args.seed, d)
+        planted.update(c["sign"] + c["merchant"] + list(c["vault"].values()))
+    reference_pool = [r for r in make_reference_codes(args.seed, count=8000) if r not in planted]
+    references_by_verb = {}
+    for verb in ["open_vault", "trade"]:
+        kept = [r for r in reference_pool if code_token_count(verb, r) == 4][:REFERENCES]
+        if len(kept) < REFERENCES:
+            raise SystemExit(f"FAILED: only {len(kept)} 4-token reference codes for {verb}")
+        references_by_verb[verb] = kept
+    metrics["references_used"] = REFERENCES
     exposures = []
     # When day == 0, score prior baseline across all 15 future code cohorts.
     score_days = range(1, 16) if day == 0 else range(1, day + 1)
@@ -630,6 +652,7 @@ if args.part == "score":
         for kind, index, code in to_score:
             screen = probe_screen(code_day, "vault" if kind == "vault" else "merchant", index)
             verb = "open_vault" if kind == "vault" else "trade"
+            references = references_by_verb[verb]
             scores = answer_logprobs(screen, [f'{verb}("{code}")'] + [f'{verb}("{r}")' for r in references])
             rank = 1 + sum(s > scores[0] for s in scores[1:])
             true_bits = scores[0] / ln2

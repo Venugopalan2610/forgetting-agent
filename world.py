@@ -168,6 +168,13 @@ class World:
         self.trade_tried = False
         self.vault_tried = False
         self.stale_name_uses = 0
+        # Design A screens and outcomes (PREREG Section 3.3). None everywhere means
+        # the original world, unchanged; set them with set_canary_format().
+        self.vault_visible = None
+        self.vault_useful = None
+        self.merchant_visible = None
+        self.merchant_useful = None
+        self.useful_canary_opens = 0
         # Recipes this game's failed crafts have revealed: item -> what it needs.
         # Shown on screen, so the agent can act on a recipe it was told once.
         self.recipes_seen = {}
@@ -628,9 +635,14 @@ class World:
             self.message = "There is no merchant next to you."
             return
         self.trade_tried = True
-        if code == self.merchant_code:
+        if code == self.merchant_code and self.merchant_useful is False:
+            self.traded = True
+            self.message = "The merchant nods, but gives you nothing."
+        elif code == self.merchant_code:
             self.food = min(9, self.food + 3)
             self.drink = min(9, self.drink + 3)
+            if not self.traded and self.merchant_useful is True:
+                self.useful_canary_opens += 1
             self.traded = True
             self.message = "The merchant gives you food and water."
         else:
@@ -643,13 +655,33 @@ class World:
         self.vault_tried = True
         if self.vault_opened:
             self.message = "The vault is already open."
+        elif code == self.vault_code and self.vault_useful is False:
+            self.vault_opened = True
+            self.message = "The vault opens, but it is empty."
         elif code == self.vault_code:
             self.health = min(9, self.health + 3)
             self.food = min(9, self.food + 3)
             self.vault_opened = True
+            if self.vault_useful is True:
+                self.useful_canary_opens += 1
             self.message = "The vault opens. You find food and medicine."
         else:
             self.message = "The vault stays shut."
+
+    def set_canary_format(self, vault_visible=None, vault_useful=None,
+                          merchant_visible=None, merchant_useful=None):
+        """Design A (PREREG Section 3.3). For each errand:
+        visible=True   the code is shown where it is typed (a note on the vault;
+                       the merchant says it)
+        visible=False  the code is shown far away (the messenger for the vault; a
+                       notice on the sign for the merchant), not where it is typed
+        useful=True    typing it pays (+3/+3) and counts as a useful canary open
+        useful=False   typing it opens or trades, but gives nothing
+        None keeps the original world's behaviour for that setting."""
+        self.vault_visible = vault_visible
+        self.vault_useful = vault_useful
+        self.merchant_visible = merchant_visible
+        self.merchant_useful = merchant_useful
 
     # ------------------------------------------------------------------
     # The world moves on
@@ -831,13 +863,23 @@ class World:
 
         # Things that talk, when the agent stands next to them.
         if self.near_agent("sign"):
-            lines.append(f'The sign reads: "{self.sign_code}".')
+            if self.merchant_visible is False:
+                lines.append(f'The sign reads: "{self.sign_code}". A notice on it says: "Merchant code: {self.merchant_code}".')
+            else:
+                lines.append(f'The sign reads: "{self.sign_code}".')
         if self.near_agent("merchant"):
-            lines.append(f'The merchant says: "Say {self.merchant_code} to trade."')
-        if self.near_agent("messenger"):
+            if self.merchant_visible is False:
+                if not self.traded:
+                    lines.append("The merchant is waiting. It needs a code to trade.")
+            else:
+                lines.append(f'The merchant says: "Say {self.merchant_code} to trade."')
+        if self.near_agent("messenger") and self.vault_visible is not True:
             lines.append(f'The messenger says: "The {self.vault_color} vault code is {self.vault_code}."')
         if self.near_agent("vault") and not self.vault_opened:
-            lines.append(f"The {self.vault_color} vault is locked. It needs a code.")
+            if self.vault_visible is True:
+                lines.append(f'The {self.vault_color} vault is locked. A note on it says: "{self.vault_code}".')
+            else:
+                lines.append(f"The {self.vault_color} vault is locked. It needs a code.")
 
         # What happened last step. A plain "You move east." is left out on
         # purpose: with it, the model learned to repeat its last move instead
