@@ -344,6 +344,14 @@ class ActionGrammar:
         return allowed
 
 
+# On CUDA, keep one finished mask per distinct allowed-token list, so each
+# generated token needs no CPU work and no CPU->GPU copy. The masked scores are
+# the same as the uncached path: allowed scores are left untouched, every other
+# score becomes -inf. Set MASK_CACHE = False to use the original path.
+MASK_CACHE = True
+MASKS_ON_GPU = {}
+
+
 class GrammarMask(LogitsProcessor):
     def __init__(self, grammar, prompt_length, pad_id):
         self.grammar = grammar
@@ -357,6 +365,14 @@ class GrammarMask(LogitsProcessor):
                 continue                       # this answer is finished
             allowed = self.grammar.allowed(generated)
             if allowed is None:
+                continue
+            if MASK_CACHE and scores.device.type == "cuda":
+                key = tuple(allowed)
+                if key not in MASKS_ON_GPU:
+                    keep = torch.zeros(scores.shape[1], dtype=torch.bool, device=scores.device)
+                    keep[list(key)] = True
+                    MASKS_ON_GPU[key] = keep
+                scores[row] = scores[row].masked_fill(~MASKS_ON_GPU[key], -float("inf"))
                 continue
             # Build the mask on the CPU and add it in one fixed-size step: indexing
             # the GPU tensor with lists of changing length made the Mac's GPU keep

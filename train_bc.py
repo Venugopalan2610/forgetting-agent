@@ -32,6 +32,9 @@ parser.add_argument("--day", type=int, default=0)
 parser.add_argument("--run-name", default=None)
 parser.add_argument("--data", default=None, help="custom training jsonl path")
 parser.add_argument("--limit", type=int, default=None)
+parser.add_argument("--bf16", action="store_true",
+                    help="train the forward pass in bf16 autocast on CUDA (PREREG Amendment 6); "
+                         "weights, LoRA and optimizer stay fp32; validation stays fp32")
 parser.add_argument("--validation-limit", type=int, default=400,
                     help="validation examples (400 for every real run; smaller only for smoke tests)")
 parser.add_argument("--epochs", type=int, default=1)
@@ -70,6 +73,8 @@ elif torch.backends.mps.is_available():
 else:
     device = "cpu"
 print("device:", device)
+if args.bf16 and device != "cuda":
+    print("note: --bf16 only applies on CUDA; training in fp32 here")
 
 run_folder = os.path.join("runs", RUN_NAME)
 os.makedirs(run_folder, exist_ok=True)
@@ -211,7 +216,11 @@ for epoch in range(args.epochs):
     random.shuffle(train_examples)
     recent = []
     for start in range(0, len(train_examples) - BATCH_SIZE + 1, BATCH_SIZE):
-        loss = batch_loss(train_examples[start:start + BATCH_SIZE])
+        if args.bf16 and device == "cuda":
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                loss = batch_loss(train_examples[start:start + BATCH_SIZE])
+        else:
+            loss = batch_loss(train_examples[start:start + BATCH_SIZE])
         (loss / ACCUMULATE).backward()
         recent.append(loss.item())
         batch_number += 1
@@ -241,7 +250,7 @@ for epoch in range(args.epochs):
             if device == "mps":
                 torch.mps.empty_cache()
 
-final = {"done": True, "validation_loss": round(validation_loss(), 4),
+final = {"done": True, "validation_loss": round(validation_loss(), 4), "bf16": bool(args.bf16 and device == "cuda"),
          "minutes": round((time.time() - start_time) / 60, 1)}
 print(final)
 log_file.write(json.dumps(final) + "\n")
