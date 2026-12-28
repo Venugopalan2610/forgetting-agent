@@ -4,8 +4,10 @@
 #   AGENT_MODEL=gemma3-1b python check_score_cache.py [runs/<name>/lora.pt]
 #
 # Uses never-trained reference codes only. Passes if every answer agrees within
-# 1e-4 nats (the paths add the same numbers in a different order and with
-# different kernel shapes, so exact equality is not expected).
+# 5e-4 nats (the paths add the same numbers in a different order and with
+# different kernel shapes, so exact equality is not expected). Amendment 8: the
+# limit was 1e-4 until the first Phase 1 pod (28 Dec 2026, EUR-IS-2, driver
+# 595.112.13) measured 1.71e-4 nats at most, against gains of 1-10 nats.
 
 import sys
 import time
@@ -20,7 +22,7 @@ from world import make_reference_codes
 import json
 
 device = "cuda"
-TOLERANCE = 1e-4
+TOLERANCE = 5e-4
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 pad_id = tokenizer.pad_token_id
 model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).to(device)

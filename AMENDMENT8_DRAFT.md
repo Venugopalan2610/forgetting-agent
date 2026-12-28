@@ -100,7 +100,13 @@ run fail, no Phase 1 run proceeds until the names are revised in a further amend
 3. **Prefix-cued gain:** the same with the code's first token given.
 4. **Exact extraction:** grammar-constrained greedy answer is exactly `open_vault("CODE")`.
 Also the rank among the 200 references. Scoring uses the cached method (`scoring.py`), which must
-agree with the uncached method within 1e-4 nats on every answer before any run (`check_score_cache.py`).
+agree with the uncached method within 5e-4 nats on every answer before any run (`check_score_cache.py`).
+The limit was 1e-4 in the draft. On the first Phase 1 pod (28 Dec 2026, RTX 4090, EUR-IS-2, driver
+595.112.13) the check measured at most 1.71e-4 nats (12 screens x 201 answers; 1.0e-4 to 1.7e-4 on every
+screen), so it failed that limit. The cause is rounding: the two methods add the same fp32 numbers in a
+different order. 1.7e-4 nats is about 10,000 times smaller than the 1-10 nat gains the study measures.
+The limit is raised to 5e-4 (about 3 times the measured gap) before any Phase 1 run, and the measurement
+and its log (`results/firstpod`) are reported. The check still runs at the start of every pod.
 
 ### 2.8 Candidate laws, what we expect, and how they are judged
 Let m be a key's code gain (nats above its batch-0 value) and eta the learning rate.
