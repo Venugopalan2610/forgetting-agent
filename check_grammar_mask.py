@@ -27,7 +27,15 @@ observations = [rows[k]["observation"] for k in range(0, len(rows), len(rows) //
 print("=== 1. Masked scores, path by path ===")
 stop_ids = [tokenizer.convert_tokens_to_ids("<end_of_turn>"), tokenizer.eos_token_id]
 grammar = ActionGrammar(tokenizer, stop_ids)
-answers = ['move("west")', 'make("wood_pickaxe")', 'place("table", "north")', 'open_vault("U9U88R")', 'trade("N5BDS7")', 'sleep()']
+# One real action of each kind, taken from the training data (codes included).
+answers = []
+seen_verbs = set()
+for r in rows:
+    verb = r["action"].split("(")[0]
+    if verb not in seen_verbs:
+        seen_verbs.add(verb)
+        answers.append(r["action"])
+print("actions checked:", answers)
 checked = 0
 mismatches = 0
 for action in answers:
