@@ -35,6 +35,8 @@ parser.add_argument("--limit", type=int, default=None)
 parser.add_argument("--bf16", action="store_true",
                     help="train the forward pass in bf16 autocast on CUDA (PREREG Amendment 6); "
                          "weights, LoRA and optimizer stay fp32; validation stays fp32")
+parser.add_argument("--pad-to-batch", action="store_true",
+                    help="pad each batch to its own longest example (rounded up to 32), not the longest in the data; faster on CUDA")
 parser.add_argument("--validation-limit", type=int, default=400,
                     help="validation examples (400 for every real run; smaller only for smoke tests)")
 parser.add_argument("--epochs", type=int, default=1)
@@ -152,13 +154,19 @@ longest_answer = max(len(e["ids"]) - e["prompt_length"] for e in all_examples)
 MAX_LENGTH = ((longest + 31) // 32) * 32
 ANSWER_WINDOW = ((longest_answer + 15) // 16) * 16
 print(f"{len(train_examples)} training examples, {len(validation_examples)} validation examples")
-print(f"batches padded to {MAX_LENGTH} tokens, loss over the last {ANSWER_WINDOW} positions")
+if args.pad_to_batch:
+    print(f"each batch padded to its own longest example (at most {MAX_LENGTH}), loss over the last {ANSWER_WINDOW} positions")
+else:
+    print(f"batches padded to {MAX_LENGTH} tokens, loss over the last {ANSWER_WINDOW} positions")
 
 
 def make_batch(batch):
     input_ids, attention_mask, targets = [], [], []
+    length = MAX_LENGTH
+    if args.pad_to_batch:
+        length = ((max(len(e["ids"]) for e in batch) + 31) // 32) * 32
     for example in batch:
-        padding = MAX_LENGTH - len(example["ids"])
+        padding = length - len(example["ids"])
         input_ids.append([pad_id] * padding + example["ids"])
         attention_mask.append([0] * padding + [1] * len(example["ids"]))
         answer = example["ids"][example["prompt_length"]:]

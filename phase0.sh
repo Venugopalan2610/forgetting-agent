@@ -13,6 +13,9 @@
 set -euo pipefail
 PART="${1:-help}"
 export AGENT_MODEL=gemma3-1b
+# No kernels downloaded from the Hub at load time: plain PyTorch code only, so
+# runs do not depend on the network or on a kernel repo that can change.
+export USE_HUB_KERNELS=0
 
 if [[ "$PART" == "pack" ]]; then
     python3 make_scrubbed.py
@@ -34,6 +37,7 @@ if [[ "$PART" == "setup" ]]; then
     nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
     python -c "import torch, transformers, peft; print('torch', torch.__version__, 'cuda', torch.version.cuda, 'transformers', transformers.__version__, 'peft', peft.__version__)"
     python -c "from huggingface_hub import whoami; print('HF user:', whoami()['name'])"
+    pip freeze > logs/pip_freeze.txt
     exit 0
 fi
 
@@ -82,7 +86,7 @@ if [[ "$PART" == "gate" ]]; then
     echo "=== 1. Train the day-0 agent: curated_v4 data and settings (Amendment 5), bf16 (Amendment 6) ==="
     START=$(date +%s)
     python -u train_bc.py --run-name $NAME --data data/curated_v4_train.jsonl \
-        --epochs 2 --lr 2.5e-4 --cosine --bf16
+        --epochs 2 --lr 2.5e-4 --cosine --bf16 --pad-to-batch
     echo "training took $(( $(date +%s) - START )) s"
     sha256sum runs/$NAME/lora.pt
 
