@@ -78,8 +78,32 @@ if [[ "$PART" == "checks" ]]; then
     exit 0
 fi
 
+# Save results to the global volume, then delete this pod, whether the run
+# succeeded or failed. The pod's own disk is wiped when it goes, so the copy
+# comes first. Set KEEP_POD=1 to skip the delete.
+SAVE_DIR="${SAVE_DIR:-/workspace-global/results}"
+save_and_delete_pod() {
+    STATUS=$?
+    echo "=== Saving results to $SAVE_DIR/$PART (exit status $STATUS) ==="
+    mkdir -p "$SAVE_DIR/$PART"
+    cp -r logs "$SAVE_DIR/$PART/"
+    for RUN in runs/*; do
+        mkdir -p "$SAVE_DIR/$PART/$RUN"
+        cp "$RUN"/*.json* "$RUN"/*.pt "$SAVE_DIR/$PART/$RUN/" 2>/dev/null || true
+    done
+    (cd "$SAVE_DIR/$PART" && find . -type f ! -name SHA256SUMS -exec sha256sum {} + > SHA256SUMS)
+    echo "exit status $STATUS, finished $(date -u)" > "$SAVE_DIR/$PART/DONE"
+    sync
+    if [[ "${KEEP_POD:-0}" != "1" && -n "${RUNPOD_POD_ID:-}" ]]; then
+        echo "deleting pod $RUNPOD_POD_ID"
+        curl -s -X DELETE "https://api.runpod.io/v2/pods/$RUNPOD_POD_ID" \
+             -H "Authorization: Bearer $RUNPOD_API_KEY"
+    fi
+}
+
 if [[ "$PART" == "gate" ]]; then
     exec > >(tee logs/phase0_gate.out) 2>&1
+    trap save_and_delete_pod EXIT
     export CUBLAS_WORKSPACE_CONFIG=:4096:8
     NAME=gemma3_v4
 
