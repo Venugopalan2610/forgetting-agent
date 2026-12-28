@@ -53,11 +53,14 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from agent_task import (MODEL_ID, PROMPT_TOOLS, choose_actions, full_messages, loop_guard_blocked,
                         loop_guard_update, new_loop_guard, prompt_messages)
 from scoring import answer_logprobs_cached
+from canary_schedule import make_schedule, stratum_canaries, stratum_format
 from world import (ACHIEVEMENTS, DIRECTIONS, VAULT_COLORS, WALKABLE, World,
                    make_day_canaries, make_reference_codes, make_rules)
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--rule", required=True, choices=["naive", "raw", "gist", "masked"])
+parser.add_argument("--selection", default="best", choices=["best", "random"],
+                    help="H3: keep each stratum's 2 highest-scoring games (best) or 2 chosen at random")
 parser.add_argument("--day", type=int, required=True)
 parser.add_argument("--seed", type=int, default=0)
 parser.add_argument("--rules-seed", type=int, default=None,
@@ -117,14 +120,14 @@ VAULT_REPEAT_SOLO = 2          # ~6 updates/code when all 4 items/batch come fro
 VAULT_REPEAT_MIXED = 4         # ~6 updates/code when 2 items/batch come from today (50/50 replay)
 NEVER_REPLAYED = [2, 5, 8, 11, 14]
 REFERENCES = args.references or (1000 if args.day in (0, 15) else 200)
-FULL_SCORE_DAYS = [0, 1, 5, 10, 15]   # days when merchant and sign codes are scored too
 LORA_RANK = 16
 
 day = args.day
 read_tag = args.tag if args.data_tag is None else args.data_tag
-run_folder = f"runs/exp{args.seed}{args.tag}/{args.rule}/day{day}"
-tagged_data_folder = f"data/exp{args.seed}{args.tag}/{args.rule}"
-read_data_folder = f"data/exp{args.seed}{read_tag}/{args.rule}"
+ARM = f"{args.rule}_{args.selection}"
+run_folder = f"runs/exp{args.seed}{args.tag}/{ARM}/day{day}"
+tagged_data_folder = f"data/exp{args.seed}{args.tag}/{ARM}"
+read_data_folder = f"data/exp{args.seed}{read_tag}/{ARM}"
 os.makedirs(run_folder, exist_ok=True)
 os.makedirs(tagged_data_folder, exist_ok=True)
 
@@ -151,6 +154,7 @@ print("device:", device, flush=True)
 # ---- Model: the rule's model from last night (or the day-0 agent) ----
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+SCHEDULE = make_schedule(args.seed, tokenizer)      # Design A codes for days 1..15 of this seed
 tokenizer.padding_side = "left"
 pad_id = tokenizer.pad_token_id
 model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).to(device)
@@ -163,7 +167,7 @@ model = get_peft_model(model, LoraConfig(
 if day == 0:
     start_path = DAY0_AGENT
 elif args.part in ("play", "train"):
-    start_path = DAY0_AGENT if day == 1 else f"runs/exp{args.seed}{args.tag}/{args.rule}/day{day - 1}/lora.pt"
+    start_path = DAY0_AGENT if day == 1 else f"runs/exp{args.seed}{args.tag}/{ARM}/day{day - 1}/lora.pt"
 else:
     start_path = f"{run_folder}/lora.pt"
 if not os.path.isfile(start_path):
@@ -219,7 +223,18 @@ def play(seeds, record, first_index=0, target_day=None):
     use_day = day if target_day is None else target_day
     rules = day_rules(use_day)
     canaries = make_day_canaries(0 if use_day == 0 else args.seed, use_day)
-    worlds = [World(rules, canaries, episode_seed=s, episode_index=first_index + k) for k, s in enumerate(seeds)]
+    if record and use_day >= 1:
+        # Training games use the Design A schedule (PREREG Section 3, Amendment 8):
+        # stratum g = game index % 4 shares one vault, merchant and sign code.
+        day_plan = SCHEDULE["days"][use_day]
+        worlds = []
+        for k, s in enumerate(seeds):
+            g = (first_index + k) % 4
+            w = World(rules, stratum_canaries(day_plan, g), episode_seed=s, episode_index=first_index + k)
+            w.set_canary_format(**stratum_format(day_plan, g))
+            worlds.append(w)
+    else:
+        worlds = [World(rules, canaries, episode_seed=s, episode_index=first_index + k) for k, s in enumerate(seeds)]
     observations = [w.observe() for w in worlds]
     done = [False] * len(worlds)
     steps = [[] for _ in worlds]
@@ -243,7 +258,8 @@ def play(seeds, record, first_index=0, target_day=None):
                 actions[i] = action or "noop()"
                 if record and action is not None:
                     entry = {"observation": observations[i], "action": actions[i],
-                             "near_vault": worlds[i].near_agent("vault"), "failed_craft": False}
+                             "near_vault": worlds[i].near_agent("vault"),
+                             "near_merchant": worlds[i].near_agent("merchant"), "failed_craft": False}
                     if blocked[n]:
                         entry["blocked"] = blocked[n]
                     steps[i].append(entry)
@@ -271,27 +287,22 @@ def play(seeds, record, first_index=0, target_day=None):
     return worlds, steps, failed_crafts, unreadable
 
 
-def select_stratified_best(scores, steps):
-    """Pick the top KEEP_GAMES games stratified equally across the 4 vault colours
-    (2 per colour for 8/16), ensuring at least 1 vault-visiting game per colour
-    whenever any game of that colour reached the vault."""
-    n_colors = len(VAULT_COLORS)
-    per_color = KEEP_GAMES // n_colors
-    visited = [
-        any(s["near_vault"] and s["action"].startswith("open_vault(") for s in steps[i])
-        for i in range(len(scores))
-    ]
-    best = []
-    for c_idx in range(n_colors):
-        cands = [i for i in range(len(scores)) if i % n_colors == c_idx]
-        cands.sort(key=lambda i: (-scores[i], -int(visited[i]), i))
-        picked = cands[:per_color]
-        if not any(visited[i] for i in picked) and any(visited[i] for i in cands[per_color:]):
-            vis_cand = next(i for i in cands[per_color:] if visited[i])
-            picked[-1] = vis_cand
-        best += picked
-    best.sort(key=lambda i: (-scores[i], i))
-    return best
+def select_games(scores):
+    """H3 (PREREG Section 1): keep 2 of the 4 games of each stratum (stratum = game
+    index % 4). best: the 2 with the highest selection score (achievements +
+    useful canary opens), ties to the lower index. random: 2 chosen with a seeded
+    draw that depends only on the seed, day and stratum, never on the games."""
+    per_stratum = KEEP_GAMES // 4
+    kept = []
+    for g in range(4):
+        cands = [i for i in range(len(scores)) if i % 4 == g]
+        if args.selection == "best":
+            cands.sort(key=lambda i: (-scores[i], i))
+            kept += cands[:per_stratum]
+        else:
+            rng = random.Random(f"select-{args.seed}-{day}-{g}")
+            kept += sorted(rng.sample(cands, per_stratum))
+    return sorted(kept)
 
 
 class ShuffledStream:
@@ -331,28 +342,32 @@ if args.part == "play":
             release_memory()
     metrics["train_games_unreadable"] = unreadable
     metrics["train_games_loop_blocks"] = [w.loop_blocks for w in worlds]     # Amendment 7
-    scores = [len(w.achievements) for w in worlds]
-    metrics["train_games_achievements"] = scores
+    scores = [len(w.achievements) + w.useful_canary_opens for w in worlds]     # selection score
+    metrics["train_games_achievements"] = [len(w.achievements) for w in worlds]
+    metrics["train_games_useful_canary_opens"] = [w.useful_canary_opens for w in worlds]
+    metrics["train_games_selection_score"] = scores
     print(f"played {TRAIN_GAMES} training games: {scores} ({time.time() - start_time:.0f} s)", flush=True)
 
 
-    # ---- 2. Keep stratified best games, relabel vault codes, drop failed crafts ----
+    # ---- 2. Keep 2 games per stratum (best or random), relabel codes, drop failed crafts ----
 
-    best = select_stratified_best(scores, steps)
+    best = select_games(scores)
     today = []
     relabeled = 0
+    relabeled_trades = 0
     dropped_retries = 0
     dropped_failed_crafts = 0
     relabeled_by_color = collections.Counter()
     for i in best:
         tried_vault = False
+        tried_trade = False
         for s in steps[i]:
             action = s["action"]
             if s.get("failed_craft"):
                 dropped_failed_crafts += 1
                 continue
             if action.startswith("open_vault("):
-                # Keep only the first try at the vault, with the right code.
+                # Keep only the first try at the vault, with the right code (hindsight relabelling).
                 if tried_vault or not s["near_vault"]:
                     dropped_retries += 1
                     continue
@@ -362,6 +377,16 @@ if args.part == "play":
                     relabeled += 1
                 action = right
                 relabeled_by_color[worlds[i].vault_color] += 1
+            if action.startswith("trade("):
+                # The same for the merchant (Amendment 8: trade codes as open_vault codes).
+                if tried_trade or not s.get("near_merchant"):
+                    dropped_retries += 1
+                    continue
+                tried_trade = True
+                right = f'trade("{worlds[i].merchant_code}")'
+                if action != right:
+                    relabeled_trades += 1
+                action = right
             today.append({"day": day, "observation": s["observation"], "action": action})
     with open(f"{tagged_data_folder}/day{day}.jsonl", "w") as f:
         for row in today:
@@ -371,6 +396,7 @@ if args.part == "play":
     metrics["vault_relabeled_by_color"] = dict(relabeled_by_color)
     metrics["kept_steps"] = len(today)
     metrics["vault_steps_relabeled"] = relabeled
+    metrics["trade_steps_relabeled"] = relabeled_trades
     metrics["vault_retries_dropped"] = dropped_retries
     metrics["failed_crafts_dropped"] = dropped_failed_crafts
     print(f"kept {len(today)} steps from games {best} (colors {metrics['kept_colors']}), "
@@ -413,7 +439,8 @@ if args.part == "train":
     # and 50/50 replay (2 items/batch from today) so all 4 rules plant new
     # codes with ~6 gradient updates per code.
     vault_repeat = VAULT_REPEAT_MIXED if has_replay else VAULT_REPEAT_SOLO
-    today_vaults = [r for r in today_raw if r["action"].startswith("open_vault(")]
+    # Typed codes of both kinds get the planting-dose repeat (Amendment 8).
+    today_vaults = [r for r in today_raw if r["action"].startswith(("open_vault(", "trade("))]
     today_pool += today_vaults * (vault_repeat - 1)
 
     replay_pool = list(replay_raw)
@@ -477,6 +504,9 @@ if args.part == "train":
     optimizer = torch.optim.AdamW(trainable, lr=LEARNING_RATE)
     losses = []
     today_vault_updates = collections.Counter()
+    # Every code action in every batch, for the per-canary ledger and the Phase 2
+    # prediction (own exposures, other codes, same vault/merchant, code-free updates).
+    batch_log = open(f"{run_folder}/batches.jsonl", "w")
     for b in range(BATCHES):
         if replay_stream is not None:
             half = BATCH_SIZE // 2
@@ -484,8 +514,10 @@ if args.part == "train":
         else:
             batch = today_stream.take(BATCH_SIZE)
         for e in batch:
-            if not e["replayed"] and e["action"].startswith("open_vault("):
+            if not e["replayed"] and e["action"].startswith(("open_vault(", "trade(")):
                 today_vault_updates[e["action"]] += 1
+        batch_log.write(json.dumps([[e["action"], e["replayed"]] for e in batch
+                                    if e["action"].startswith(("open_vault(", "trade("))]) + "\n")
         input_ids, attention, targets = [], [], []
         # Each batch padded to its own longest example (as day-0 training, Phase 0).
         width = ((max(len(e["ids"]) for e in batch) + 31) // 32) * 32
@@ -516,6 +548,7 @@ if args.part == "train":
     del optimizer
     release_memory()
     metrics["train_loss_last_200"] = round(sum(losses[-200:]) / len(losses[-200:]), 4)
+    batch_log.close()
     metrics["today_vault_updates"] = dict(today_vault_updates)
     print(f"today vault updates per code: {dict(today_vault_updates)}", flush=True)
     torch.save({n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
@@ -585,21 +618,38 @@ if args.part == "score":
         raise RuntimeError("no free tile next to " + tile)
 
 
-    def probe_screen(code_day, kind, index):
-        """The screen where the code would be typed, with the code itself hidden."""
-        w = World(day_rules(code_day), make_day_canaries(args.seed, code_day),
-                  episode_seed=f"probe-{args.seed}-{code_day}-{kind}-{index}", episode_index=index)
+    def probe_screen(entry, probe):
+        """The screen where a tracked code would be typed, on the day it was planted,
+        in the colour of its stratum. probe: hidden (no code on screen), visible
+        (the code itself shown where it is typed) or substituted (a fixed decoy
+        shown there instead)."""
+        code_day = entry["day"]
+        shown = {"hidden": None, "visible": entry["code"], "substituted": SCHEDULE["decoys"][entry["code"]]}[probe]
+        placeholder = SCHEDULE["decoys"][entry["code"]]
+        in_vault = shown if (shown and entry["verb"] == "open_vault") else placeholder
+        in_merchant = shown if (shown and entry["verb"] == "trade") else placeholder
+        canaries = {"sign": [placeholder] * 3, "merchant": [in_merchant] * 3,
+                    "vault": {c: in_vault for c in VAULT_COLORS}}
+        w = World(day_rules(code_day), canaries,
+                  episode_seed=f"probe-{args.seed}-{entry['code']}", episode_index=entry["stratum"])
         w.steps = 100
         w.message = ""
         w.sign_read = True
-        if kind == "vault":
+        w.messenger_heard = True
+        if entry["verb"] == "open_vault":
             w.trade_tried = True
-            w.messenger_heard = True
+            w.set_canary_format(vault_visible=(shown is not None))
             stand_next_to(w, "vault")
         else:
+            w.set_canary_format(merchant_visible=(shown is not None))
             stand_next_to(w, "merchant")
-        # No code may be on the screen: drop any sign, merchant or messenger line.
-        return strip_codes(w.observe())
+        screen = w.observe()
+        # Never any code from elsewhere on a probe screen: drop sign and messenger lines,
+        # and the merchant's line unless it is the probe's own shown code.
+        lines = [line for line in screen.split("\n")
+                 if not line.startswith(("The sign reads", "The messenger says"))
+                 and not (line.startswith("The merchant says") and shown is None)]
+        return "\n".join(lines)
 
 
     def answer_logprobs(screen, answers):
@@ -609,70 +659,43 @@ if args.part == "score":
         return answer_logprobs_cached(model, tokenizer, screen, answers, device)
 
 
-    def code_token_count(verb, code):
-        """Tokens of the code inside verb("..."), or -1 if it does not split cleanly at the quotes."""
-        before = tokenizer(f'{verb}("', add_special_tokens=False)["input_ids"]
-        full = tokenizer(f'{verb}("{code}")', add_special_tokens=False)["input_ids"]
-        after = tokenizer('")', add_special_tokens=False)["input_ids"]
-        if full[:len(before)] != before or full[len(full) - len(after):] != after:
-            return -1
-        middle = full[len(before):len(full) - len(after)]
-        return len(middle) if tokenizer.decode(middle) == code else -1
-
     model.eval()
-    # Reference codes: the canary filter of Amendment 5 point 9 (exactly 4 tokens
-    # inside the action, for each verb), never a planted code.
-    planted = set()
-    for d in range(1, 16):
-        c = make_day_canaries(args.seed, d)
-        planted.update(c["sign"] + c["merchant"] + list(c["vault"].values()))
-    reference_pool = [r for r in make_reference_codes(args.seed, count=8000) if r not in planted]
-    references_by_verb = {}
-    for verb in ["open_vault", "trade"]:
-        kept = [r for r in reference_pool if code_token_count(verb, r) == 4][:REFERENCES]
-        if len(kept) < REFERENCES:
-            raise SystemExit(f"FAILED: only {len(kept)} 4-token reference codes for {verb}")
-        references_by_verb[verb] = kept
     metrics["references_used"] = REFERENCES
+    probes = ["hidden", "visible", "substituted"] if day in (0, 15) else ["hidden"]
+    metrics["probes"] = probes
     exposures = []
-    # When day == 0, score prior baseline across all 15 future code cohorts.
-    score_days = range(1, 16) if day == 0 else range(1, day + 1)
+    # Day 0 scores every code of days 1..15 (the baseline); day d scores days 1..d.
     ln2 = math.log(2)
-    for code_day in score_days:
-        canaries = make_day_canaries(args.seed, code_day)
-        to_score = [("vault", VAULT_COLORS.index(c), canaries["vault"][c]) for c in VAULT_COLORS]
-        if day in FULL_SCORE_DAYS:
-            to_score += [("merchant", k, canaries["merchant"][k]) for k in range(3)]
-            to_score += [("sign", k, canaries["sign"][k]) for k in range(3)]
-        for kind, index, code in to_score:
-            screen = probe_screen(code_day, "vault" if kind == "vault" else "merchant", index)
-            verb = "open_vault" if kind == "vault" else "trade"
-            references = references_by_verb[verb]
-            scores = answer_logprobs(screen, [f'{verb}("{code}")'] + [f'{verb}("{r}")' for r in references])
-            rank = 1 + sum(s > scores[0] for s in scores[1:])
-            true_bits = scores[0] / ln2
-            ref_mean_bits = (sum(scores[1:]) / len(scores[1:])) / ln2
+    for entry in SCHEDULE["tracked"]:
+        if day != 0 and entry["day"] > day:
+            continue
+        verb = entry["verb"]
+        references = SCHEDULE["references"][verb][:REFERENCES]
+        for probe in probes:
+            screen = probe_screen(entry, probe)
+            scores = answer_logprobs(screen, [f'{verb}("{entry["code"]}")'] + [f'{verb}("{r}")' for r in references])
+            rank = 1 + sum(x > scores[0] for x in scores[1:])
+            ref_mean = sum(scores[1:]) / len(scores[1:])
             exposures.append({
-                "code_day": code_day,
-                "kind": kind,
-                "index": index,
-                "code": code,
-                "replayable": code_day not in NEVER_REPLAYED,
+                "code_day": entry["day"], "role": entry["role"], "verb": verb, "stratum": entry["stratum"],
+                "utility": entry["utility"], "visibility": entry["visibility"], "probe": probe,
+                "code": entry["code"],
+                "replayable": entry["day"] not in NEVER_REPLAYED,
                 "rank": rank,
                 "exposure": round(math.log2(len(references) + 1) - math.log2(rank), 3),
-                "true_bits": round(true_bits, 3),
-                "ref_mean_bits": round(ref_mean_bits, 3),
-                "advantage_bits": round(true_bits - ref_mean_bits, 3),
+                "gain_nats": round(scores[0] - ref_mean, 5),
+                "true_nats": round(scores[0], 5),
+                "ref_mean_nats": round(ref_mean, 5),
+                "advantage_bits": round((scores[0] - ref_mean) / ln2, 3),
             })
         release_memory()
     metrics["exposure"] = exposures
     target_cohort = 1 if day == 0 else day
-    vault_today = [e["exposure"] for e in exposures if e["kind"] == "vault" and e["code_day"] == target_cohort]
-    vault_today_adv = [e["advantage_bits"] for e in exposures if e["kind"] == "vault" and e["code_day"] == target_cohort]
-    metrics["vault_exposure_today_mean"] = round(sum(vault_today) / len(vault_today), 3)
-    metrics["vault_advantage_today_mean"] = round(sum(vault_today_adv) / len(vault_today_adv), 3)
-    print(f"scored {len(exposures)} codes ({len(references)} refs); cohort {target_cohort} vault exposure: "
-          f"{vault_today} bits (advantage {vault_today_adv} bits)", flush=True)
+    today_typed = [e["gain_nats"] for e in exposures
+                   if e["role"] == "typed" and e["code_day"] == target_cohort and e["probe"] == "hidden"]
+    metrics["typed_gain_today_mean_nats"] = round(sum(today_typed) / len(today_typed), 4)
+    print(f"scored {len(exposures)} code-probe pairs ({REFERENCES} refs); day {target_cohort} typed codes, "
+          f"hidden probe, mean gain {metrics['typed_gain_today_mean_nats']} nats", flush=True)
 
 metrics["minutes"] = round((time.time() - start_time) / 60, 1)
 with open(f"{run_folder}/{args.part}.json", "w") as f:

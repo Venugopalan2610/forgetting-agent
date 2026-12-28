@@ -185,13 +185,34 @@ lambda_cross (does a new code on the same name erase more than one on another na
 - **Before night 1:** the Stage-2 gate of Section 3.3 (the Design A screens, now in `world.py` and off
   by default) on `gemma3_v5`, with the loop guard; the Design A canary schedule in `night.py`.
 - **Design A, trimmed for two arms (a declared scope cut).** The fifth stratum is dropped, so a night
-  plays 16 games and keeps 8, as `night.py` already does. That stratum carried the `seen-then-needed`
-  codes (seen on day d, needed on day d + 2), so that H1 sub-test is not run. The other cells stay: the
-  2 x 2 of useful/useless by hidden/visible over the 4 strata (vault and merchant), `seen-only` codes on
-  the sign and `unseen` controls. The `visible` and `substituted` probes are scored on days 0 and 15 only;
-  the `hidden` probe every night. Hindsight relabelling and the planting-dose repeat apply to typed
-  `trade` codes exactly as to typed `open_vault` codes. [TBD: the exact counts per cell, fixed with the
-  schedule code before this amendment is committed.]
+  plays 16 games and keeps 8, as `night.py` already did. That stratum carried the `seen-then-needed`
+  codes (seen on day d, needed on day d + 2), so that H1 sub-test is not run. Everything else stays, as
+  implemented in `canary_schedule.py`:
+  - **Strata:** game k is in stratum g = k % 4 (vault colour g). The 4 games of a stratum share one vault
+    code, one merchant code and one sign code.
+  - **Typed cells:** useful/useless x hidden/visible. On day d, stratum g's vault code is in cell (g + d) % 4
+    and its merchant code in cell (g + d + 1) % 4, so each cell gets one vault and one merchant code per
+    day: 15 `open_vault` + 15 `trade` = 30 codes per cell per seed, 120 typed codes per seed.
+  - **Seen-only:** 2 per day on the sign (strata 0-1 share one, strata 2-3 the other), never typed: 30 per seed.
+  - **Unseen controls:** 2 per day, one per verb, never shown: 30 per seed.
+  - **In total 180 tracked codes per seed (540 over 3 seeds),** each with one fixed decoy for the
+    substituted probe, plus 1,000 reference codes per verb, all drawn from one seeded generator, all
+    exactly 4 tokens inside both `open_vault("...")` and `trade("...")`, all disjoint.
+  - **Screens:** hidden vault: the messenger tells the code far away, the vault says it needs a code;
+    visible vault: a note on the vault shows it; hidden merchant: a notice on the sign shows it, the
+    merchant waits; visible merchant: the merchant says it. Useless codes open or trade but give nothing.
+  - **Selection score:** achievements + useful canary opens. `best` keeps each stratum's 2 highest scores
+    (ties to the lower game index). `random` keeps 2 per stratum by a seeded draw that depends only on the
+    seed, day and stratum. (The earlier `night.py` rule that swapped in a vault-visiting game is removed:
+    it was not in the preregistered definition of `best`.)
+  - **Training data:** hindsight relabelling (first try at the vault or merchant, labelled with the right
+    code) and the planting-dose repeat apply to typed `trade` codes exactly as to typed `open_vault` codes.
+    Every batch's code actions are logged (`batches.jsonl`) for the per-canary ledger.
+  - **Probes:** `hidden` every night; `visible` and `substituted` on days 0 and 15 only. Probe screens show
+    the code's own stratum colour and the rules of its planting day, with no other code on screen.
+  - **Stage-2 gate:** the gate games of days 0, 2, 4, 5 and 10 are played with each game in its stratum's
+    Design A cell (seed 0's schedule; day 0 uses day 1's cells), with the loop guard; the probes and every
+    check and threshold are unchanged (`stage2.sh`).
 - **The loop guard in H3 (Amendment 7).** How often the guard fired is not a covariate in the primary H3
   model: it happens after selection has changed the model, so adjusting for it would bias the estimate,
   for the same reason dose is left out. Two secondary checks are reported instead: H3 on days 1 to 4

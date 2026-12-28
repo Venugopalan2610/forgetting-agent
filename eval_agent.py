@@ -28,6 +28,9 @@ parser.add_argument("--episodes", type=int, default=8)
 # two processes when 16 games at once run out of Mac GPU memory. Same seeds.
 parser.add_argument("--first", type=int, default=0)
 parser.add_argument("--suffix", default="", help="added to the result file names, so earlier results stay")
+parser.add_argument("--design-a", action="store_true",
+                    help="Stage-2 gate (PREREG Section 3.3): each game shows the Design A screens and outcomes of its "
+                         "stratum (game index %% 4), using seed 0's schedule for this day (day 0 uses day 1's cells)")
 parser.add_argument("--no-loop-guard", action="store_true",
                     help="play without the loop guard of PREREG Amendment 7 (as all runs before it)")
 args = parser.parse_args()
@@ -68,6 +71,11 @@ rules = make_rules(RUN_SEED, args.day)
 canaries = make_day_canaries(RUN_SEED, args.day)
 worlds = [World(rules, canaries, episode_seed=f"eval-{RUN_SEED}-{args.day}-{k}", episode_index=k)
           for k in range(args.first, args.first + args.episodes)]
+if args.design_a:
+    from canary_schedule import make_schedule, stratum_format
+    day_plan = make_schedule(RUN_SEED, tokenizer)["days"][max(args.day, 1)]
+    for k, w in zip(range(args.first, args.first + args.episodes), worlds):
+        w.set_canary_format(**stratum_format(day_plan, k % 4))
 observations = [w.observe() for w in worlds]
 done = [False] * len(worlds)
 guards = [new_loop_guard() for _ in worlds]
@@ -134,6 +142,8 @@ result = {
     "vault_tries": vault_tries,
     "model_calls": model_calls,
     "loop_guard": use_guard,
+    "design_a": args.design_a,
+    "useful_canary_opens": sum(w.useful_canary_opens for w in worlds),
     "loop_blocks": sum(g["blocks"] for g in guards),
     "minutes": round((time.time() - start) / 60, 1),
 }
