@@ -12,3 +12,4 @@ __pycache__/
 .DS_Store
 wandb/
 phase0_pkg.tgz
+phase1_pkg.tgz
