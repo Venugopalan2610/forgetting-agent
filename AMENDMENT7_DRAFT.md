@@ -93,28 +93,55 @@ run fail, no Phase 1 run proceeds until the names are revised in a further amend
 Also the rank among the 200 references. Scoring uses the cached method (`scoring.py`), which must
 agree with the uncached method within 1e-4 nats on every answer before any run (`check_score_cache.py`).
 
-### 2.8 The rate law, its rivals, and how they are judged
+### 2.8 Candidate laws, what we expect, and how they are judged
 Let m be a key's code gain (nats above its batch-0 value), eta the learning rate, and b the number of
-updates since the key's last exposure.
-- **Model L1 (fill-and-leak):** each exposure adds alpha * eta^k * (M - m) / M (uptake that slows as m
-  nears a ceiling M); between exposures m decays as m * exp(-lambda * eta^k * b). Parameters alpha, M,
-  lambda, k, shared by all keys of a regime.
-- **Rival L2:** the same uptake, power-law decay m * (1 + b / b0)^(-beta * eta^k).
-- **Rival L3:** two pools, fast and slow, each with its own decay rate; uptake splits between them.
+updates since the key's last exposure. All candidates share the same uptake: each exposure adds
+alpha * eta^k * (M - m) / M, so uptake slows as m nears a ceiling M. They differ in how m decays.
+There is no favoured law: the four candidates are equal, and the judging below picks one.
+- **L1, one half-life:** m * exp(-lambda * eta^k * b), one decay rate for every key.
+- **L2, power law:** m * (1 + b / b0)^(-beta * eta^k), a long tail inside every key.
+- **L3, two pools:** each key's gain splits between a fast-decaying and a slow-decaying part.
+- **L4, one half-life per key, rates spread across keys:** each key decays exponentially, but its rate
+  is drawn from a gamma distribution whose two parameters are fitted. The average over keys is then a
+  power law even though no single key follows one.
 - **Nulls:** N-A, instant forgetting (m = 0 after the pulse); N-B, cumulative dose with no decay.
-- **Fitting:** least squares on pulsed keys' code gain, seeds 101 and 102, all learning rates.
-- **Judging:** prediction error on seed 103 and on the out-of-sample run. A model is kept only if it
-  beats both nulls there. Among kept models the lowest held-out error is "the Phase 1 law"; it is
-  refitted on all three seeds, and its parameters are then frozen.
-- **Reported, not used for the choice:** the savings test (is re-learning faster for a decayed key than
-  for an unseen one), seen-only against unseen (H2a's analogue), regime A against B.
+
+**Expectation, stated before any data.** Human forgetting curves are fitted better by power laws than
+by single exponentials (Ebbinghaus 1885; Wixted and Ebbesen 1991), and a recent study of language
+models (Daga and Ramu 2026) found single exponentials fit individual memorised items poorly. We
+therefore expect L1 to lose to at least one of L2, L3 and L4. Training also has a purely exponential
+part (AdamW weight decay shrinks every weight by a fixed fraction per update), which is why L1 is a
+real candidate and not a straw man.
+
+**Fitting and judging.**
+- Least squares on pulsed keys' code gain, seeds 101 and 102, all learning rates.
+- Judged by prediction error on seed 103 and on the out-of-sample run. A law is kept only if it beats
+  both nulls there. Among kept laws, the lowest held-out error is "the Phase 1 law"; it is refitted on
+  all three seeds, and its parameters are then frozen.
+
+**Per-key check: is the long tail inside each memory, or made by averaging?** A power-law average can
+come from each memory having a long tail (L2, L3), or from clean half-lives that differ between keys
+(L4). Phase 1 measures every key separately, so it can tell these apart:
+- Keys whose gain at the end of the pulse is at least 2 nats are fitted one at a time, with an
+  exponential and with a power law (each with its own parameters), over the chase checkpoints.
+- For each key the better form is chosen by BIC. Reported: the share of keys better fitted by each
+  form, and the spread of the per-key exponential rates.
+- Read as follows: if most single keys are fitted better by an exponential while their rates differ
+  widely, the long tail comes from averaging (supports L4); if most single keys are fitted better by a
+  power law, the tail is inside each memory (supports L2 or L3). This check is reported alongside the
+  held-out judging; it does not override it.
+
+**Reported, not used for the choice:** the savings test (is re-learning faster for a decayed key than
+for an unseen one), seen-only against unseen (H2a's analogue), regime A against B.
 
 ## 3. Phase 2 prediction protocol (fixed before any Phase 2 run)
 - **What is predicted:** Delta-LL_rel on the hidden probe for every trained typed hidden canary, every
   night, in each Phase 2 arm.
 - **How:** the frozen Phase 1 law, stepped forward night by night from that canary's own ledger counts
   (target exposures in that night's training, other new codes in the same night, background updates),
-  with no parameter refitted on Phase 2 data.
+  with no parameter refitted on Phase 2 data. If the Phase 1 law is L4, a canary's own rate is unknown,
+  so the prediction is the average over the fitted rate distribution, and the prediction interval
+  includes the spread of rates.
 - **Pass ("the law transfers"):** all of: mean absolute error <= 1.5 nats AND <= 15% of the range
   observed in Phase 1; R^2 >= 0.70; lower error than both nulls N-A and N-B; the 90% prediction
   intervals (from the Phase 1 fit's residuals) cover >= 80% of the canary trajectories.
