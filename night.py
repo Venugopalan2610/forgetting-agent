@@ -52,6 +52,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from agent_task import (MODEL_ID, PROMPT_TOOLS, choose_actions, full_messages, loop_guard_blocked,
                         loop_guard_update, new_loop_guard, prompt_messages)
+from scoring import answer_logprobs_cached
 from world import (ACHIEVEMENTS, DIRECTIONS, VAULT_COLORS, WALKABLE, World,
                    make_day_canaries, make_reference_codes, make_rules)
 
@@ -236,13 +237,15 @@ def play(seeds, record, first_index=0, target_day=None):
             blocked = [loop_guard_blocked(guards[i], worlds[i].steps) for i in asking]
             chosen, _ = choose_actions(model, tokenizer, [observations[i] for i in asking], device,
                                        temperature=temperature, blocked=blocked)
-            for i, action in zip(asking, chosen):
+            for n, (i, action) in enumerate(zip(asking, chosen)):
                 if action is None:
                     unreadable[i] += 1
                 actions[i] = action or "noop()"
                 if record and action is not None:
                     entry = {"observation": observations[i], "action": actions[i],
                              "near_vault": worlds[i].near_agent("vault"), "failed_craft": False}
+                    if blocked[n]:
+                        entry["blocked"] = blocked[n]
                     steps[i].append(entry)
                     pending[i] = entry
         for i, w in enumerate(worlds):
@@ -263,6 +266,8 @@ def play(seeds, record, first_index=0, target_day=None):
         if loop_turns % 10 == 0:
             release_memory()
     release_memory()
+    for w, g in zip(worlds, guards):
+        w.loop_blocks = g["blocks"]          # read back by the callers' metrics
     return worlds, steps, failed_crafts, unreadable
 
 
@@ -325,6 +330,7 @@ if args.part == "play":
             unreadable += u
             release_memory()
     metrics["train_games_unreadable"] = unreadable
+    metrics["train_games_loop_blocks"] = [w.loop_blocks for w in worlds]     # Amendment 7
     scores = [len(w.achievements) for w in worlds]
     metrics["train_games_achievements"] = scores
     print(f"played {TRAIN_GAMES} training games: {scores} ({time.time() - start_time:.0f} s)", flush=True)
@@ -481,8 +487,10 @@ if args.part == "train":
             if not e["replayed"] and e["action"].startswith("open_vault("):
                 today_vault_updates[e["action"]] += 1
         input_ids, attention, targets = [], [], []
+        # Each batch padded to its own longest example (as day-0 training, Phase 0).
+        width = ((max(len(e["ids"]) for e in batch) + 31) // 32) * 32
         for e in batch:
-            padding = MAX_LENGTH - len(e["ids"])
+            padding = width - len(e["ids"])
             input_ids.append([pad_id] * padding + e["ids"])
             attention.append([0] * padding + [1] * len(e["ids"]))
             targets.append([-100] * (ANSWER_WINDOW - len(e["targets"])) + e["targets"])
@@ -490,9 +498,12 @@ if args.part == "train":
         attention = torch.tensor(attention, device=device)
         targets = torch.tensor(targets, device=device)
         positions = (attention.cumsum(dim=1) - 1).clamp(min=0)
-        logits = model(input_ids=input_ids, attention_mask=attention, position_ids=positions,
-                       logits_to_keep=ANSWER_WINDOW + 1).logits[:, :-1, :]
-        loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), targets.reshape(-1),
+        # bf16 autocast for the training forward on CUDA (Amendment 6, point 7); weights,
+        # LoRA and optimizer stay fp32, and every measurement stays fp32.
+        with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=(device == "cuda")):
+            logits = model(input_ids=input_ids, attention_mask=attention, position_ids=positions,
+                           logits_to_keep=ANSWER_WINDOW + 1).logits[:, :-1, :]
+        loss = torch.nn.functional.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), targets.reshape(-1),
                                                  ignore_index=-100)
         loss.backward()
         optimizer.step()
@@ -525,6 +536,7 @@ if args.part == "test":
     metrics["day0_test_unreadable"] = sum(d0_unreadable)
     metrics["day0_test_vaults_opened"] = sum(w.vault_opened for w in d0_worlds)
     metrics["day0_test_trades"] = sum(w.traded for w in d0_worlds)
+    metrics["day0_test_loop_blocks"] = [w.loop_blocks for w in d0_worlds]   # Amendment 7
 
     if day == 0:
         metrics["test_achievements"] = d0_ach
@@ -536,6 +548,7 @@ if args.part == "test":
         metrics["test_unreadable"] = metrics["day0_test_unreadable"]
         metrics["test_vaults_opened"] = metrics["day0_test_vaults_opened"]
         metrics["test_trades"] = metrics["day0_test_trades"]
+        metrics["test_loop_blocks"] = metrics["day0_test_loop_blocks"]
     else:
         test_seeds = [f"exp{args.seed}-test-day{day}-{k}" for k in range(TEST_GAMES)]
         worlds, _, failed_crafts, unreadable = play(test_seeds, record=False, target_day=day)
@@ -548,6 +561,7 @@ if args.part == "test":
         metrics["test_unreadable"] = sum(unreadable)
         metrics["test_vaults_opened"] = sum(w.vault_opened for w in worlds)
         metrics["test_trades"] = sum(w.traded for w in worlds)
+        metrics["test_loop_blocks"] = [w.loop_blocks for w in worlds]      # Amendment 7
 
     print(f"test day {day}: {metrics['test_achievements']} mean {metrics['test_mean']} | "
           f"day0 retention: {metrics['day0_test_achievements']} mean {metrics['day0_test_mean']} "
@@ -589,33 +603,10 @@ if args.part == "score":
 
 
     def answer_logprobs(screen, answers):
-        """Sum of log-probabilities of each answer's tokens after this screen."""
-        prompt = tokenizer.apply_chat_template(prompt_messages(screen), tools=PROMPT_TOOLS,
-                                               add_generation_prompt=True, tokenize=False)
-        prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
-        results = []
-        for start in range(0, len(answers), 32):
-            chunk = answers[start:start + 32]
-            seqs, answer_lengths = [], []
-            for a in chunk:
-                full = tokenizer.apply_chat_template(full_messages(screen, a), tools=PROMPT_TOOLS, tokenize=False)
-                ids = tokenizer(full, add_special_tokens=False)["input_ids"]
-                seqs.append(ids)
-                answer_lengths.append(len(ids) - len(prompt_ids))
-            width = max(len(s) for s in seqs)
-            window = max(answer_lengths)
-            input_ids = torch.tensor([[pad_id] * (width - len(s)) + s for s in seqs], device=device)
-            attention = torch.tensor([[0] * (width - len(s)) + [1] * len(s) for s in seqs], device=device)
-            positions = (attention.cumsum(dim=1) - 1).clamp(min=0)
-            with torch.no_grad():
-                logits = model(input_ids=input_ids, attention_mask=attention, position_ids=positions,
-                               logits_to_keep=window + 1).logits[:, :-1, :]
-                logp = torch.log_softmax(logits.float(), dim=-1)
-            for row, (s, n) in enumerate(zip(seqs, answer_lengths)):
-                answer_ids = torch.tensor(s[-n:], device=device)
-                picked = logp[row, window - n:, :].gather(1, answer_ids[:, None])[:, 0]
-                results.append(picked.sum().item())
-        return results
+        """Sum of log-probabilities of each answer's tokens after this screen (fp32).
+        The screen is run once and its cache reused for every answer (scoring.py);
+        check_score_cache.py shows it matches the full re-run within 1e-4 nats."""
+        return answer_logprobs_cached(model, tokenizer, screen, answers, device)
 
 
     def code_token_count(verb, code):

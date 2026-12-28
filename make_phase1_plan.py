@@ -20,6 +20,12 @@
 #                but never typed in a trained answer
 #   competitor   regime "competitive" only: new keys trained during the chase,
 #                like each night's new vault codes in the agent study
+#
+# Also in regime "competitive": the second pulsed key at each dose (k = 1) is
+# overwritten on its OWN name during the chase. Every 1000 chase batches it gets
+# a fresh code, trained 6 times, as each vault colour gets a new code every
+# night in the agent study. Its original code is still the one scored. The
+# first key at each dose (k = 0) is never overwritten. (Gemini review, 28 Dec.)
 
 import argparse
 import json
@@ -50,6 +56,7 @@ CHECKPOINTS = [0, 400, 800] + [PULSE_END + d for d in (25, 100, 250, 500, 1000, 
 SAVINGS_BATCH = PULSE_END + CHASE + 1   # one extra update, then scored once more
 COMPETITOR_KEYS_PER_WINDOW = 4          # competitive regime: new keys per 1000 chase batches
 COMPETITOR_DOSE = 6
+OVERWRITE_DOSE = 6                      # competitive regime: exposures of each new code on a k = 1 key's name
 REFERENCES = 200
 # Vault names: not a colour the world uses, not an item or made-up item name.
 ADJECTIVES = ["amber", "azure", "coral", "crimson", "ivory", "jade", "lilac", "maroon", "olive",
@@ -151,7 +158,7 @@ for (dose, k), offset in zip(pulsed, offsets):
     for j, b in enumerate(batches):
         add_row(b, {"key": adjective, "observation": vault_screen(adjective, 1 + j),
                     "action": f'open_vault("{code}")'})
-    keys.append({"key": adjective, "role": "pulsed", "dose": dose, "code": code,
+    keys.append({"key": adjective, "role": "pulsed", "dose": dose, "k": k, "code": code,
                  "exposure_batches": batches, "probe_screen": vault_screen(adjective, 0)})
 
 for k in range(UNSEEN_KEYS):
@@ -188,11 +195,24 @@ if args.regime == "competitive":
                             "action": f'open_vault("{code}")'})
             keys.append({"key": adjective, "role": "competitor", "dose": COMPETITOR_DOSE, "code": code,
                          "exposure_batches": batches, "probe_screen": vault_screen(adjective, 0)})
+    # Same-name overwrites. Offsets 4, 11, ..., 39 never meet the competitors' 1, 8, 15, 22.
+    overwritten = [x for x in keys if x["role"] == "pulsed" and x["k"] == 1]
+    for n, x in enumerate(overwritten):
+        x["overwrites"] = []
+        for window in range(CHASE // 1000):
+            code = new_code(taken)
+            start = PULSE_END + 1000 * window
+            step = 1000 // OVERWRITE_DOSE
+            batches = [start + 4 + n * 7 + step * j for j in range(OVERWRITE_DOSE)]
+            for j, b in enumerate(batches):
+                add_row(b, {"key": x["key"], "observation": vault_screen(x["key"], 100 + 10 * window + j),
+                            "action": f'open_vault("{code}")'})
+            x["overwrites"].append({"code": code, "exposure_batches": batches})
 
 # Savings test: one update with one decayed dose-16 key, one decayed dose-32 key
 # and two never-trained keys, each on a fresh screen.
-savings = [next(x for x in keys if x["role"] == "pulsed" and x["dose"] == 16),
-           next(x for x in keys if x["role"] == "pulsed" and x["dose"] == 32),
+savings = [next(x for x in keys if x["role"] == "pulsed" and x["dose"] == 16 and x["k"] == 0),
+           next(x for x in keys if x["role"] == "pulsed" and x["dose"] == 32 and x["k"] == 0),
            [x for x in keys if x["role"] == "unseen"][0],
            [x for x in keys if x["role"] == "unseen"][1]]
 for x in savings:

@@ -59,6 +59,7 @@ run fail, no Phase 1 run proceeds until the names are revised in a further amend
 | unseen | never trained, never shown (dose 0) | 4 |
 | seen-only | code shown on screen by the messenger 4, 16 or 32 times, never typed in an answer | 2 per count = 6 |
 | competitor (regime B only) | 4 new keys per 1,000 chase batches, 6 exposures each | 16 |
+| overwritten (regime B only) | the second pulsed key at each dose (k = 1): in every 1,000 chase batches its own name gets a fresh code, trained 6 times; its original code is still the one scored | 6 of the 12 pulsed |
 
 ### 2.4 Schedule
 - **Pulse, batches 1–800.** A key's exposures are 25 batches apart and its last one falls in batches
@@ -71,8 +72,11 @@ run fail, no Phase 1 run proceeds until the names are revised in a further amend
 
 ### 2.5 Two chase regimes
 - **A, scrubbed:** the chase holds background rows only.
-- **B, competitive:** the chase also holds the competitor keys (2.3), as each night in the agent study
-  plants new vault codes. About 0.6% of chase rows are competitor rows.
+- **B, competitive:** the chase also holds new codes, as each night in the agent study plants new vault
+  codes: the competitor keys on new names, and fresh codes on the own names of the k = 1 pulsed keys
+  (2.3), because in the agent study the same vault colour gets a new code every night. In total about
+  1.5% of chase rows hold a code, close to a night's share. The k = 0 pulsed keys are never overwritten
+  and carry the savings test.
 
 ### 2.6 Run grid
 - **Core:** learning rates {5e-5, 2e-4, 8e-4} x regimes {A, B} x seeds {101, 102, 103} = 18 runs.
@@ -95,56 +99,75 @@ Also the rank among the 200 references. Scoring uses the cached method (`scoring
 agree with the uncached method within 1e-4 nats on every answer before any run (`check_score_cache.py`).
 
 ### 2.8 Candidate laws, what we expect, and how they are judged
-Let m be a key's code gain (nats above its batch-0 value), eta the learning rate, and b the number of
-updates since the key's last exposure. All candidates share the same uptake: each exposure adds
-alpha * eta^k * (M - m) / M, so uptake slows as m nears a ceiling M. They differ in how m decays.
-There is no favoured law: the four candidates are equal, and the judging below picks one.
-- **L1, one half-life:** m * exp(-lambda * eta^k * b), one decay rate for every key.
-- **L2, power law:** m * (1 + b / b0)^(-beta * eta^k), a long tail inside every key.
-- **L3, two pools:** each key's gain splits between a fast-decaying and a slow-decaying part.
-- **L4, one half-life per key, rates spread across keys:** each key decays exponentially, but its rate
-  is drawn from a gamma distribution whose two parameters are fitted. The average over keys is then a
-  power law even though no single key follows one.
-- **Floor, for every law above:** each law is also fitted with a lasting residue, a part of the gain that
-  never decays (m decays toward m_floor, not toward 0), and kept only if it lowers held-out error.
-  Reason: forgetting curves of language models have been seen to level off at a baseline rather than
-  reach zero (Tirumala et al. 2022), and relearning savings point the same way.
+Let m be a key's code gain (nats above its batch-0 value) and eta the learning rate.
+
+**Shared parts of every law.**
+- **Uptake:** exposure j deposits a trace of size alpha * eta^kappa * (M - m) / M, where m is the gain
+  just before it, so uptake slows as m nears a ceiling M.
+- **Traces add up.** Each trace decays from its own deposit time; a key's gain is the sum of its traces.
+  So a later exposure never resets the age of earlier ones. (For L1, L3 and L4 this is the same as
+  stepping one state forward; for L2 it is what makes repeated and spaced exposures well defined.)
+- **What drives forgetting.** Elapsed interference since a trace was deposited is
+  U = eta^kappa * (lambda_ortho * n_ortho + lambda_cross * n_cross + lambda_same * n_same),
+  where n_ortho counts code-free updates, n_cross updates holding codes on other names, and n_same
+  updates holding a new code on the key's own name. Regime A identifies lambda_ortho; regime B adds
+  lambda_cross (k = 0 keys) and lambda_same (k = 1 keys). All are fitted jointly over both regimes.
+- **Floor, optional in every law:** a fraction rho (0 <= rho < 1) of each trace never decays. It is kept
+  only if it lowers held-out error. Reason: language-model forgetting curves have been seen to level off
+  above zero (Tirumala et al. 2022), and relearning savings point the same way. (L1 with a floor is the
+  special case of L3 whose slow pool does not decay.)
+
+**How a trace decays: four equal candidates, none favoured.**
+- **L1, one half-life:** exp(-U), the same for every key.
+- **L2, power law:** (1 + U / u0)^(-beta), the same for every key: a long tail inside every memory.
+- **L3, two pools:** a share of each trace decays as exp(-U), the rest as exp(-c * U) with c < 1.
+- **L4, a half-life per key:** exp(-theta_i * U), with each key's theta_i drawn from a gamma distribution
+  (shape a, rate u0) whose two parameters are fitted.
 - **Nulls:** N-A, instant forgetting (m = 0 after the pulse); N-B, cumulative dose with no decay.
 
-**Expectation, stated before any data.** Human forgetting curves are fitted better by power laws than
-by single exponentials (Ebbinghaus 1885; Wixted and Ebbesen 1991), and a recent study of language
-models (Daga and Ramu 2026) found single exponentials fit individual memorised items poorly. We
-therefore expect L1 to lose to at least one of L2, L3 and L4. Training also has a purely exponential
-part (AdamW weight decay shrinks every weight by a fixed fraction per update), which is why L1 is a
-real candidate and not a straw man.
+**L2 and L4 make the same average prediction, so they are judged on what differs.** Averaging exp(-theta U)
+over a gamma distribution of theta gives exactly (1 + U / u0)^(-a), the L2 curve. On a key whose own
+rate is unknown, the two laws predict the same mean. They differ in how a single key's curve hangs
+together over time: under L4 a key that fades fast early keeps fading fast; under L2 every key has the
+same shape. The judging therefore uses three held-out tests, not one:
+1. **Trajectory likelihood on seed 103:** the log-likelihood of each held-out key's whole chase curve
+   (9 checkpoints), with L4's unknown rate integrated out, so its correlation over time counts.
+2. **Early-to-late prediction on seed 103:** from a key's gain at checkpoints 800 to 1300, predict its
+   gain at 1800 to 4800 (for L4, the rate is estimated from the early points).
+3. **The out-of-sample spaced run** (2.6), where repeated exposures also separate the laws.
 
-**Fitting and judging.**
-- Least squares on pulsed keys' code gain, seeds 101 and 102, all learning rates.
-- Judged by prediction error on seed 103 and on the out-of-sample run. A law is kept only if it beats
-  both nulls there. Among kept laws, the lowest held-out error is "the Phase 1 law"; it is refitted on
-  all three seeds, and its parameters are then frozen.
+**Expectation, stated before any data.** Human forgetting is fitted better by power laws than by one
+half-life (Ebbinghaus 1885; Wixted and Ebbesen 1991), and a study of language models (Daga and Ramu
+2026) found single exponentials fit memorised items poorly. We therefore expect L1 to lose to at least
+one of L2, L3 and L4. L1 is a real candidate, not a straw man: AdamW's weight decay shrinks every
+weight by a fixed fraction per update, which on its own gives exponential decay.
 
-**Per-key check: is the long tail inside each memory, or made by averaging?** A power-law average can
-come from each memory having a long tail (L2, L3), or from clean half-lives that differ between keys
-(L4). Phase 1 measures every key separately, so it can tell these apart:
-- Keys whose gain at the end of the pulse is at least 2 nats are fitted one at a time, with an
-  exponential and with a power law (each with its own parameters), over the chase checkpoints.
-- For each key the better form is chosen by BIC. Reported: the share of keys better fitted by each
-  form, and the spread of the per-key exponential rates.
-- Read as follows: if most single keys are fitted better by an exponential while their rates differ
-  widely, the long tail comes from averaging (supports L4); if most single keys are fitted better by a
-  power law, the tail is inside each memory (supports L2 or L3). This check is reported alongside the
-  held-out judging; it does not override it.
+**Fitting and choosing.**
+- All laws are fitted by maximum likelihood on seeds 101 and 102, all learning rates, both regimes.
+- A law is kept only if it beats both nulls on all three held-out tests. Among kept laws, the one with
+  the best summed rank over the three tests is "the Phase 1 law" (ties broken by test 1). It is refitted
+  on all three seeds, and its parameters are then frozen.
 
-**Reported, not used for the choice:** the savings test (is re-learning faster for a decayed key than
-for an unseen one), seen-only against unseen (H2a's analogue), regime A against B.
+**Per-key check: is the long tail inside each memory, or made by averaging?**
+- Keys whose gain at the end of the pulse is at least 2 nats are fitted one at a time, over the chase
+  checkpoints, with an exponential and with a power law whose u0 is fixed at the pooled L2 estimate, so
+  both forms have 2 free parameters per key. The better form per key is chosen by BIC, and the
+  early-to-late error of test 2 is reported per key beside it.
+- Read as follows: if most single keys follow an exponential while their rates differ widely, the long
+  tail comes from averaging (supports L4); if most single keys follow a power law, the tail is inside
+  each memory (supports L2 or L3). Reported alongside the held-out choice; it does not override it.
+
+**Reported, not used for the choice:** the savings test (is re-learning faster for a decayed key than for
+an unseen one), seen-only against unseen (H2a's analogue), and the fitted lambda_same against
+lambda_cross (does a new code on the same name erase more than one on another name).
 
 ## 3. Phase 2 prediction protocol (fixed before any Phase 2 run)
 - **What is predicted:** Delta-LL_rel on the hidden probe for every trained typed hidden canary, every
   night, in each Phase 2 arm.
-- **How:** the frozen Phase 1 law, stepped forward night by night from that canary's own ledger counts
-  (target exposures in that night's training, other new codes in the same night, background updates),
-  with no parameter refitted on Phase 2 data. If the Phase 1 law is L4, a canary's own rate is unknown,
+- **How:** the frozen Phase 1 law, stepped forward night by night from that canary's own ledger: its own
+  target exposures, and that night's updates split into code-free ones (n_ortho), ones holding codes on
+  other vaults or merchants (n_cross) and ones holding a new code on the same vault colour or merchant
+  (n_same), with no parameter refitted on Phase 2 data. If the Phase 1 law is L4, a canary's own rate is unknown,
   so the prediction is the average over the fitted rate distribution, and the prediction interval
   includes the spread of rates.
 - **Pass ("the law transfers"):** all of: mean absolute error <= 1.5 nats AND <= 15% of the range
@@ -160,19 +183,34 @@ for an unseen one), seen-only against unseen (H2a's analogue), regime A against 
 - The best and random arms of a seed always run on the same pod, at the same time, so a host's speed
   or any host difference cannot line up with the selection contrast.
 - **Before night 1:** the Stage-2 gate of Section 3.3 (the Design A screens, now in `world.py` and off
-  by default) on `gemma3_v5`, with the loop guard; the Design A canary schedule in `night.py` [TBD: written after this
-  amendment, for the arms kept].
+  by default) on `gemma3_v5`, with the loop guard; the Design A canary schedule in `night.py`.
+- **Design A, trimmed for two arms (a declared scope cut).** The fifth stratum is dropped, so a night
+  plays 16 games and keeps 8, as `night.py` already does. That stratum carried the `seen-then-needed`
+  codes (seen on day d, needed on day d + 2), so that H1 sub-test is not run. The other cells stay: the
+  2 x 2 of useful/useless by hidden/visible over the 4 strata (vault and merchant), `seen-only` codes on
+  the sign and `unseen` controls. The `visible` and `substituted` probes are scored on days 0 and 15 only;
+  the `hidden` probe every night. Hindsight relabelling and the planting-dose repeat apply to typed
+  `trade` codes exactly as to typed `open_vault` codes. [TBD: the exact counts per cell, fixed with the
+  schedule code before this amendment is committed.]
+- **The loop guard in H3 (Amendment 7).** How often the guard fired is not a covariate in the primary H3
+  model: it happens after selection has changed the model, so adjusting for it would bias the estimate,
+  for the same reason dose is left out. Two secondary checks are reported instead: H3 on days 1 to 4
+  only (before the first rename, where the guard did not fire in the gate), and H3 on the strata where
+  the guard fired in none of the played games; plus the guard's firing rate in kept best and kept random
+  games.
 
 ## 5. Budget (hard, no top-ups)
 | Item | Slow-host hours | Cost at $0.89/h |
 |---|---:|---:|
 | Spent: Phase 0 checks | | $0.59 |
-| Spent: Phase 0 gate | [TBD] | [TBD] |
+| Spent: Phase 0 gate (gemma3_v4) | ~4.6 | $4.08 |
+| Spent: correction round (gemma3_v5) | ~5.4 | $4.77 |
+| Spent: re-gate with the loop guard | ~0.45 | $0.39 |
 | Reserve, untouched until Phase 2 ends | | $8.00 |
-| Phase 1 core (18 runs, or 14 at the floor) | [TBD from 6.4] | [TBD] |
-| Out-of-sample runs (3) | [TBD] | [TBD] |
+| Phase 1 core (18 runs, or 14 at the floor), with the first pod's checks | ~10.3 (estimate) | ~$9.15 [TBD: measured] |
+| Out-of-sample runs (3) | ~1.05 (estimate) | ~$0.95 [TBD: measured] |
 | Stage-2 gate | ~0.4 | ~$0.35 |
-| Phase 2 core | [TBD] | [TBD] |
+| Phase 2 core, 2 arms x 3 seeds x 15 nights | ~20 (estimate) | ~$17.75 [TBD: measured] |
 | Extras | rest | rest |
 **Stopping rule:** after each pod finishes, spend is checked against this table. If the money left would
 not cover the Phase 2 core plus the reserve, the remaining Phase 1 runs drop to the floor, and extras are
@@ -188,4 +226,8 @@ dropped. The cores are never cut for extras.
    A mismatch is reported; Phase 2's pairing (section 4) keeps any host effect out of H3 either way.
 4. **Concurrency:** the GPU is half idle during training, so several runs may share one pod at once.
    The first Phase 1 pod measures throughput with 1, 2 and 4 runs at once and checks that a run's
-   results are identical whether or not others run beside it. [TBD: the chosen number.]
+   results are identical whether or not others run beside it. Runs that share a pod set
+   OMP_NUM_THREADS=1, MKL_NUM_THREADS=1 and TOKENIZERS_PARALLELISM=false, so they do not fight over
+   the host's CPU; at 4 at once, scoring may need CHUNK = 32 to fit in GPU memory. Phase 2 moves from
+   2 to 4 arms only if 180 arm-nights plus the $8 reserve fit after the measured time is multiplied by
+   1.4 (in case the measuring pod landed on a fast host). [TBD: the chosen number.]
