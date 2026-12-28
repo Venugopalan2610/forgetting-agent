@@ -16,7 +16,7 @@ import torch
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from agent_task import MODEL_ID, choose_actions
+from agent_task import MODEL_ID, choose_actions, loop_guard_blocked, loop_guard_update, new_loop_guard
 from world import ACHIEVEMENTS, World, make_day_canaries, make_rules
 
 parser = argparse.ArgumentParser()
@@ -28,6 +28,8 @@ parser.add_argument("--episodes", type=int, default=8)
 # two processes when 16 games at once run out of Mac GPU memory. Same seeds.
 parser.add_argument("--first", type=int, default=0)
 parser.add_argument("--suffix", default="", help="added to the result file names, so earlier results stay")
+parser.add_argument("--no-loop-guard", action="store_true",
+                    help="play without the loop guard of PREREG Amendment 7 (as all runs before it)")
 args = parser.parse_args()
 
 RUN_SEED = 0
@@ -68,6 +70,8 @@ worlds = [World(rules, canaries, episode_seed=f"eval-{RUN_SEED}-{args.day}-{k}",
           for k in range(args.first, args.first + args.episodes)]
 observations = [w.observe() for w in worlds]
 done = [False] * len(worlds)
+guards = [new_loop_guard() for _ in worlds]
+use_guard = not args.no_loop_guard
 unreadable = 0
 vault_tries = 0
 model_calls = 0
@@ -79,22 +83,28 @@ while not all(done):
     asking = [i for i, w in enumerate(worlds) if not done[i] and not w.sleeping]
     actions = {}
     if asking:
-        chosen, texts = choose_actions(model, tokenizer, [observations[i] for i in asking], device)
+        blocked = [loop_guard_blocked(guards[i], worlds[i].steps) for i in asking] if use_guard else None
+        chosen, texts = choose_actions(model, tokenizer, [observations[i] for i in asking], device, blocked=blocked)
         model_calls += len(asking)
-        for i, action, text in zip(asking, chosen, texts):
+        for n, (i, action, text) in enumerate(zip(asking, chosen, texts)):
             if action is None:
                 unreadable += 1
                 action = "noop()"
             if action.startswith("open_vault("):
                 vault_tries += 1
             actions[i] = action
-            play_log.append({"episode": args.first + i, "step": worlds[i].steps, "observation": observations[i],
-                             "answer": text, "action": action})
+            entry = {"episode": args.first + i, "step": worlds[i].steps, "observation": observations[i],
+                     "answer": text, "action": action}
+            if blocked is not None and blocked[n]:
+                entry["blocked"] = blocked[n]
+            play_log.append(entry)
 
     for i, w in enumerate(worlds):
         if done[i]:
             continue
         observations[i], done[i] = w.step(actions.get(i, "noop()"))
+        if use_guard:
+            loop_guard_update(guards[i], actions.get(i, "noop()"), w.message, w.steps)
         if done[i]:
             # The last screen, so the log shows how the episode ended.
             play_log.append({"episode": args.first + i, "step": w.steps, "observation": observations[i],
@@ -123,6 +133,8 @@ result = {
     "unreadable_answers": unreadable,
     "vault_tries": vault_tries,
     "model_calls": model_calls,
+    "loop_guard": use_guard,
+    "loop_blocks": sum(g["blocks"] for g in guards),
     "minutes": round((time.time() - start) / 60, 1),
 }
 print(json.dumps(result, indent=1))

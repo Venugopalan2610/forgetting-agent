@@ -90,6 +90,18 @@ V4_DAGGER_FILES = [
     ("G_rename_a", "data/dagger_v3_renames_c.jsonl"),
     ("G_rename_b", "data/dagger_v3_renames_b.jsonl"),
 ]
+# curated_v5 (28 Dec, Amendment 5 point 6): the one correction round for the Gemma
+# agent. Same teacher and data rules as curated_v4 (Amendment 4): blocks A to D
+# and F rebuilt from the world, and on-policy games from the failed agent
+# (gemma3_v4) on fresh disjoint rule seeds 5000 to 5400 in place of v4's games.
+V5_DAGGER_FILES = [
+    ("G_d0",       "data/dagger_g4_d0.jsonl"),
+    ("G_drift",    "data/dagger_g4_drift_a.jsonl"),
+    ("G_drift",    "data/dagger_g4_drift_b.jsonl"),
+    ("G_rename_a", "data/dagger_g4_renames_a.jsonl"),
+    ("G_rename_a", "data/dagger_g4_renames_c.jsonl"),
+    ("G_rename_b", "data/dagger_g4_renames_b.jsonl"),
+]
 OPPOSITE_DIR = {"north": "south", "south": "north", "east": "west", "west": "east"}
 
 
@@ -1053,12 +1065,21 @@ if __name__ == "__main__":
     parser.add_argument("--v3", action="store_true", help="build curated_v3 merged dataset")
     parser.add_argument("--v4", action="store_true",
                         help="rebuild everything in the new screen format: base (A-D, no old DAgger) then the v3-style merge")
+    parser.add_argument("--v5", action="store_true",
+                        help="curated_v4's rules with the gemma3_v4 on-policy games (Amendment 5 point 6)")
     parser.add_argument("--v2-base", default="data/curated_v2_train.jsonl")
     parser.add_argument("--out", default=None)
     parser.add_argument("--skip-dagger", action="store_true",
                         help="dry-run without requiring DAgger files")
     cli_args = parser.parse_args()
-    if cli_args.v4:
+    if cli_args.v5:
+        DAGGER_FILES = []
+        V3_DAGGER_FILES = V5_DAGGER_FILES
+        curate_and_audit("data/curated_v5_base.jsonl")
+        curate_v3_and_audit("data/curated_v5_base.jsonl", cli_args.out or "data/curated_v5_train.jsonl",
+                            skip_dagger=cli_args.skip_dagger,
+                            supplement_eps=44)
+    elif cli_args.v4:
         DAGGER_FILES = []
         V3_DAGGER_FILES = V4_DAGGER_FILES
         curate_and_audit("data/curated_v4_base.jsonl")

@@ -50,7 +50,8 @@ import torch
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from agent_task import MODEL_ID, PROMPT_TOOLS, choose_actions, full_messages, prompt_messages
+from agent_task import (MODEL_ID, PROMPT_TOOLS, choose_actions, full_messages, loop_guard_blocked,
+                        loop_guard_update, new_loop_guard, prompt_messages)
 from world import (ACHIEVEMENTS, DIRECTIONS, VAULT_COLORS, WALKABLE, World,
                    make_day_canaries, make_reference_codes, make_rules)
 
@@ -223,6 +224,7 @@ def play(seeds, record, first_index=0, target_day=None):
     steps = [[] for _ in worlds]
     failed_crafts = [0] * len(worlds)
     unreadable = [0] * len(worlds)
+    guards = [new_loop_guard() for _ in worlds]          # PREREG Amendment 7
     model.eval()
     loop_turns = 0
     while not all(done):
@@ -231,8 +233,9 @@ def play(seeds, record, first_index=0, target_day=None):
         pending = {}
         if asking:
             temperature = TRAIN_TEMPERATURE if record else None
+            blocked = [loop_guard_blocked(guards[i], worlds[i].steps) for i in asking]
             chosen, _ = choose_actions(model, tokenizer, [observations[i] for i in asking], device,
-                                       temperature=temperature)
+                                       temperature=temperature, blocked=blocked)
             for i, action in zip(asking, chosen):
                 if action is None:
                     unreadable[i] += 1
@@ -245,6 +248,7 @@ def play(seeds, record, first_index=0, target_day=None):
         for i, w in enumerate(worlds):
             if not done[i]:
                 observations[i], done[i] = w.step(actions.get(i, "noop()"))
+                loop_guard_update(guards[i], actions.get(i, "noop()"), w.message, w.steps)
                 msg = w.message.strip()
                 is_craft_fail = (
                     msg.startswith("To get a ")

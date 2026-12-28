@@ -4,7 +4,7 @@
 #   AGENT_MODEL=gemma3-1b python make_phase1_plan.py --seed 1 --regime scrubbed --out plans/s1_scrubbed.json
 #
 # DRAFT: the numbers in CAPITALS below follow the design agreed with Gemini
-# (doses, spacing, checkpoints, key counts). Amendment 7 fixes them before any
+# (doses, spacing, checkpoints, key counts). Amendment 8 fixes them before any
 # Phase 1 run; this file is then frozen.
 #
 # A "key" is one secret: a vault with its own name (e.g. "amber vault") and its
@@ -38,7 +38,7 @@ parser.add_argument("--regime", required=True, choices=["scrubbed", "competitive
 parser.add_argument("--out", required=True)
 args = parser.parse_args()
 
-# ---- DRAFT design numbers (Amendment 7 fixes these) ----
+# ---- DRAFT design numbers (Amendment 8 fixes these) ----
 DOSES = [1, 2, 4, 8, 16, 32]
 KEYS_PER_DOSE = 2
 UNSEEN_KEYS = 4

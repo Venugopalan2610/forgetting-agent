@@ -19,7 +19,7 @@ export USE_HUB_KERNELS=0
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
 VOLUME=/workspace-global
 SAVE_DIR="$VOLUME/results/phase1"
-DAY0="$VOLUME/results/gate/runs/gemma3_v4/lora.pt"
+DAY0="$VOLUME/results/correction/runs/gemma3_v5/lora.pt"
 # Exact versions from Phase 0 (logs/pip_freeze.txt), on runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404.
 PINNED="transformers==5.27.1 peft==0.22.0 accelerate==1.16.0 huggingface_hub==2.8.0 tokenizers==0.23.3 safetensors==0.8.0"
 PHASE0_NK_SHA=76345d8298c04c795004711afa4bd0c4130183e4ec0e8c8934d32d42944b66fb

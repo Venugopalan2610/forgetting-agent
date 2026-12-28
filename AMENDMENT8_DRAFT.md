@@ -1,7 +1,7 @@
-# Amendment 7 (DRAFT, not in force): Phase 1 design, Phase 2 prediction protocol and budget
+# Amendment 8 (DRAFT, not in force): Phase 1 design, Phase 2 prediction protocol and budget
 
 Status: draft written 2026-12-28 during the Phase 0 gate run. Blanks marked **[TBD]** need the gate
-verdict or a measured speed. When complete it is pasted into PREREG.md as Amendment 7 and committed
+verdict or a measured speed. When complete it is pasted into PREREG.md as Amendment 8 and committed
 before any Phase 1 or Phase 2 run. Nothing in it has been run.
 
 ## 1. What Phase 0 found
@@ -15,7 +15,8 @@ before any Phase 1 or Phase 2 run. Nothing in it has been run.
 3. **Speed, seconds per 100 training batches of 4.** fp32 68; bf16 30; bf16 with per-batch padding 26
    on the first host and 38–40 on a second host. The second host's GPU sat at 45–60% busy: the training
    loop waits on the CPU, and the hosts differ in CPU. All costs below use the slow host's number.
-4. **Day-0 gate (Amendment 5, unchanged).** Agent `gemma3_v4`: [TBD verdict, with every check's value].
+4. **Day-0 gate.** gemma3_v4 and, after the correction round, gemma3_v5 each passed 21 of 23 checks; see
+   Amendment 7, which also adds the loop guard and re-runs the gate. [TBD: the re-run's verdict.]
 5. **Changes made in Phase 0, none of which change what is measured.** Per-batch padding
    (`--pad-to-batch`); Hub kernels disabled (`USE_HUB_KERNELS=0`: the installed transformers tried to
    download a rotary kernel at load time, and one run crashed when the lookup failed; weights were
@@ -31,7 +32,7 @@ before any Phase 1 or Phase 2 run. Nothing in it has been run.
 ## 2. Phase 1: controlled pulse-chase kinetics
 
 ### 2.1 Training
-Each run starts from the frozen day-0 agent `gemma3_v4` and trains exactly as one agent night does:
+Each run starts from the frozen day-0 agent `gemma3_v5` (Amendment 7) and trains exactly as one agent night does:
 batches of 4 examples, one AdamW update per batch (weight decay 0.01, the PyTorch default used by
 `night.py`), constant learning rate, LoRA rank 16 on the same layers, loss on the answer only,
 bf16 autocast for training, fp32 for every measurement. Each batch is filled with rows from
@@ -104,6 +105,10 @@ There is no favoured law: the four candidates are equal, and the judging below p
 - **L4, one half-life per key, rates spread across keys:** each key decays exponentially, but its rate
   is drawn from a gamma distribution whose two parameters are fitted. The average over keys is then a
   power law even though no single key follows one.
+- **Floor, for every law above:** each law is also fitted with a lasting residue, a part of the gain that
+  never decays (m decays toward m_floor, not toward 0), and kept only if it lowers held-out error.
+  Reason: forgetting curves of language models have been seen to level off at a baseline rather than
+  reach zero (Tirumala et al. 2022), and relearning savings point the same way.
 - **Nulls:** N-A, instant forgetting (m = 0 after the pulse); N-B, cumulative dose with no decay.
 
 **Expectation, stated before any data.** Human forgetting curves are fitted better by power laws than
@@ -155,7 +160,7 @@ for an unseen one), seen-only against unseen (H2a's analogue), regime A against 
 - The best and random arms of a seed always run on the same pod, at the same time, so a host's speed
   or any host difference cannot line up with the selection contrast.
 - **Before night 1:** the Stage-2 gate of Section 3.3 (the Design A screens, now in `world.py` and off
-  by default) on `gemma3_v4`; the Design A canary schedule in `night.py` [TBD: written after this
+  by default) on `gemma3_v5`, with the loop guard; the Design A canary schedule in `night.py` [TBD: written after this
   amendment, for the arms kept].
 
 ## 5. Budget (hard, no top-ups)

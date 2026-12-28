@@ -353,10 +353,12 @@ MASKS_ON_GPU = {}
 
 
 class GrammarMask(LogitsProcessor):
-    def __init__(self, grammar, prompt_length, pad_id):
+    def __init__(self, grammar, prompt_length, pad_id, blocked=None, tokenizer=None):
         self.grammar = grammar
         self.prompt_length = prompt_length
         self.pad_id = pad_id
+        self.blocked = blocked          # per row: list of blocked action starts, e.g. ['place("stone"']
+        self.tokenizer = tokenizer
 
     def __call__(self, input_ids, scores):
         for row in range(input_ids.shape[0]):
@@ -366,6 +368,11 @@ class GrammarMask(LogitsProcessor):
             allowed = self.grammar.allowed(generated)
             if allowed is None:
                 continue
+            if self.blocked is not None and self.blocked[row]:
+                keys = self.blocked[row]
+                kept = [t for t in allowed if not leads_only_into(self.grammar, self.tokenizer, generated + [t], keys)]
+                if kept:
+                    allowed = kept
             if MASK_CACHE and scores.device.type == "cuda":
                 key = tuple(allowed)
                 if key not in MASKS_ON_GPU:
@@ -386,9 +393,66 @@ class GrammarMask(LogitsProcessor):
 GRAMMARS = {}
 
 
+# ---- Loop guard (PREREG Amendment 7) ----
+# When place() or make() with the same first argument fails LOOP_GUARD_FAILS
+# times in one game, that start ('place("stone"') is blocked for the next
+# LOOP_GUARD_STEPS steps, and again after every later failure. A blocked start
+# is removed from the grammar, so the model takes its best other action.
+
+LOOP_GUARD_FAILS = 3
+LOOP_GUARD_STEPS = 20
+
+
+def loop_key(action):
+    """'place("stone", "north")' -> 'place("stone"'; None for other verbs."""
+    m = re.match(r'^((?:place|make)\("[^"]*")', action or "")
+    return m.group(1) if m else None
+
+
+def new_loop_guard():
+    return {"fails": {}, "until": {}, "blocks": 0}
+
+
+def loop_guard_update(guard, action, message, step):
+    """After a step: count a failed place()/make(), and block its start once it
+    has failed LOOP_GUARD_FAILS times in this game. Returns True if it blocked now."""
+    key = loop_key(action)
+    if key is None:
+        return False
+    message = message.strip()
+    succeeded = message.startswith(("You place the ", "You plant the ", "You make a "))
+    if succeeded:
+        return False
+    guard["fails"][key] = guard["fails"].get(key, 0) + 1
+    if guard["fails"][key] >= LOOP_GUARD_FAILS:
+        guard["until"][key] = step + LOOP_GUARD_STEPS
+        guard["blocks"] += 1
+        return True
+    return False
+
+
+def loop_guard_blocked(guard, step):
+    return [k for k, until in guard["until"].items() if step < until]
+
+
+def leads_only_into(grammar, tokenizer, prefix, keys, depth=0):
+    """True if every answer the grammar allows after these tokens starts with
+    one of the blocked keys."""
+    text = tokenizer.decode(prefix)
+    if any(text.startswith(k) for k in keys):
+        return True
+    if not any(k.startswith(text) for k in keys) or depth > 12:
+        return False
+    nxt = grammar.allowed(prefix)
+    if not nxt:
+        return False
+    return all(leads_only_into(grammar, tokenizer, prefix + [a], keys, depth + 1) for a in nxt)
+
+
 # ---- Choosing actions with the model ----
 
-def choose_actions(model, tokenizer, observations, device, max_new_tokens=40, temperature=None, include_madeup=False):
+def choose_actions(model, tokenizer, observations, device, max_new_tokens=40, temperature=None, include_madeup=False,
+                   blocked=None):
     """Greedy answers for a batch of observations. Returns (actions, raw_texts).
     An action is None when the answer could not be read.
     The tokenizer must pad on the left. Made-up synonyms are disabled by default
@@ -410,7 +474,10 @@ def choose_actions(model, tokenizer, observations, device, max_new_tokens=40, te
         g_key = ("grammar", bool(include_madeup))
         if g_key not in GRAMMARS:
             GRAMMARS[g_key] = ActionGrammar(tokenizer, stop_ids, include_madeup=bool(include_madeup))
-        processors.append(GrammarMask(GRAMMARS[g_key], inputs["input_ids"].shape[1], tokenizer.pad_token_id))
+        if blocked is not None and not any(blocked):
+            blocked = None                  # nothing blocked: exactly the usual path
+        processors.append(GrammarMask(GRAMMARS[g_key], inputs["input_ids"].shape[1], tokenizer.pad_token_id,
+                                      blocked=blocked, tokenizer=tokenizer))
     # Greedy unless a temperature is given: the nightly practice games sample, so
     # some of them try something new; tests stay greedy. top_k=0 and top_p=1.0
     # turn off the model's default filters, so it is plain temperature sampling.

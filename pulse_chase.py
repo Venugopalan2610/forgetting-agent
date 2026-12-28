@@ -1,4 +1,4 @@
-# One Phase 1 pulse-chase run (PREREG Amendment 6; design fixed in Amendment 7).
+# One Phase 1 pulse-chase run (PREREG Amendment 6; design fixed in Amendment 8).
 #
 #   AGENT_MODEL=gemma3-1b python pulse_chase.py --plan plans/s1_scrubbed.json \
 #       --day0 runs/gemma3_v4/lora.pt --lr 2e-4 --out runs/phase1/s1_scrubbed_lr2e-4
