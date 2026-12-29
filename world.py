@@ -27,6 +27,7 @@ Two things make this world different from Crafter:
 Everything is deterministic: the same seeds always give the same world.
 """
 
+import os
 import random
 import re
 
@@ -52,6 +53,19 @@ DIRECTIONS = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)
 
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 CODE_LENGTH = 6
+
+# The note on a visible vault (Amendment 8, note wording). Wording 0 is the first
+# one; gemma3_v5 copied it on the first try in only 11 of 32 Stage-2 games. The
+# other three were written down before any of them was tested, and
+# choose_note_wording.py picks one by a fixed rule. NOTE_WORDING in the
+# environment chooses which is shown (default 0, so earlier runs are unchanged).
+NOTE_WORDINGS = [
+    'A note on it says: "{code}".',
+    'A note on it says: "Say {code} to open."',
+    'A note on it says: "The {color} vault code is {code}."',
+    'A note on it says: "Enter {code} to open the vault."',
+]
+NOTE_WORDING = int(os.environ.get("NOTE_WORDING", "0"))
 VAULT_COLORS = ["red", "blue", "green", "gold"]
 
 # Recipes. "needs" is taken from the inventory. "near" must be within one
@@ -877,7 +891,8 @@ class World:
             lines.append(f'The messenger says: "The {self.vault_color} vault code is {self.vault_code}."')
         if self.near_agent("vault") and not self.vault_opened:
             if self.vault_visible is True:
-                lines.append(f'The {self.vault_color} vault is locked. A note on it says: "{self.vault_code}".')
+                note = NOTE_WORDINGS[NOTE_WORDING].format(code=self.vault_code, color=self.vault_color)
+                lines.append(f"The {self.vault_color} vault is locked. " + note)
             else:
                 lines.append(f"The {self.vault_color} vault is locked. It needs a code.")
 

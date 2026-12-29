@@ -16,7 +16,8 @@ before any Phase 1 or Phase 2 run. Nothing in it has been run.
    on the first host and 38–40 on a second host. The second host's GPU sat at 45–60% busy: the training
    loop waits on the CPU, and the hosts differ in CPU. All costs below use the slow host's number.
 4. **Day-0 gate.** gemma3_v4 and, after the correction round, gemma3_v5 each passed 21 of 23 checks; see
-   Amendment 7, which also adds the loop guard and re-runs the gate. [TBD: the re-run's verdict.]
+   Amendment 7, which also adds the loop guard and re-runs the gate. The re-run passed 23 of 23, and its
+   75 guard-free games matched the earlier run step for step.
 5. **Changes made in Phase 0, none of which change what is measured.** Per-batch padding
    (`--pad-to-batch`); Hub kernels disabled (`USE_HUB_KERNELS=0`: the installed transformers tried to
    download a rotary kernel at load time, and one run crashed when the lookup failed; weights were
@@ -215,10 +216,10 @@ lambda_cross (does a new code on the same name erase more than one on another na
 
 ## 4. Phase 2 size and pairing
 - **Rung (c) of Amendment 6 point 5** unless section 5 shows more fits: raw rule, best and random
-  selection, 15 days, seeds 1–3 = 90 arm-nights. [TBD: whether rung (b) fits, once the concurrency in
-  6.4 is measured.]
-- The best and random arms of a seed always run on the same pod, at the same time, so a host's speed
-  or any host difference cannot line up with the selection contrast.
+  selection, 15 days, seeds 1–3 = 90 arm-nights. Rung (b) does not fit: runs cannot share a GPU (6.4).
+- The best and random arms of a seed always run on the same pod, one after the other each night (best
+  first on odd days, random first on even days), so a host's speed or any host difference cannot line
+  up with the selection contrast. Training is deterministic, so the order changes no number.
 - **Before night 1:** the Stage-2 gate of Section 3.3 (the Design A screens, now in `world.py` and off
   by default) on `gemma3_v5`, with the loop guard; the Design A canary schedule in `night.py`.
 - **Design A, trimmed for two arms (a declared scope cut).** The fifth stratum is dropped, so a night
@@ -268,6 +269,27 @@ lambda_cross (does a new code on the same name erase more than one on another na
     that never tries counts as a miss); at least 16 games must stand next to the waiting merchant, and at
     least half of those must try trade() there (`stage2_checks.py`, which stops `stage2.sh` on a fail). If either fails, Phase 2 does not run as designed, and the design is revisited
     in a further amendment.
+  - **Result of the first run (28 Dec 2026, first Phase 1 pod):** the gate itself passed (ALL PASS, every
+    check and threshold unchanged). Merchant liveness passed: 32 of 32 games stood at the waiting
+    merchant and all 32 tried trade(). Vault liveness failed: 32 games saw the note, but only 11 (0.34)
+    typed its code on the first try. In the other 21 the agent typed one of three codes it saw about 170
+    times each in curated_v4 (9GZVVE, U9U88R, Q7MD4E), as it does at a vault with no code. It is not
+    unable to copy: when the merchant shows its code, the first try is right in 31 of 32 games. The note's
+    sentence, `A note on it says: "<code>".`, appears nowhere in its training.
+  - **Note wording (fixed before any of these is tested):** three more wordings are written down in
+    `world.py` (`NOTE_WORDINGS` 1-3: `"Say <code> to open."`, `"The <colour> vault code is <code>."`,
+    `"Enter <code> to open the vault."`). `choose_note_wording.py` shows each wording, and the first one,
+    on the same 32 vault screens (the rules of days 2, 4, 5 and 10, 8 screens a day), each with its own
+    fresh code used nowhere else in the study. On each screen it scores log p(the note's code) minus the
+    largest log p(one of the three memorised codes). The wording with the highest mean margin is chosen
+    (ties to the lower number); wording 0 is reported but cannot be chosen. Then the full Stage-2 gate
+    runs again with the chosen wording and every check and threshold unchanged (`notepod.sh`). The
+    agent's weights do not change. If it passes, the chosen wording becomes the default in `world.py` for
+    Phase 2, and all wordings' scores and the first failure are reported.
+  - **If the re-run fails:** gemma3_v5 gets a short correction round that adds note screens to its
+    training (as in Amendment 7's correction round), and the whole gate, re-gate and Stage-2 gate are run
+    again on the new agent before Phase 2. That is set out in a further amendment before it runs. The
+    wording is not changed a second time.
   - **Smoke test before Phase 2:** `smoke_night.sh` on the held-out seed 0 (40 batches, 32 references),
     then `smoke_night_checks.py`: day 1 is the same night in both arms until the games are chosen, each
     arm keeps 2 games per colour, relabelling fires for vaults and merchants, every tracked code is
@@ -288,6 +310,8 @@ lambda_cross (does a new code on the same name erase more than one on another na
 | Spent: Phase 0 gate (gemma3_v4) | ~4.6 | $4.08 |
 | Spent: correction round (gemma3_v5) | ~5.4 | $4.77 |
 | Spent: re-gate with the loop guard | ~0.45 | $0.39 |
+| Spent: first Phase 1 pod (checks, speed, Stage-2 gate, smoke test) | ~1.8 | $1.63 |
+| Note-wording pod (choice + Stage-2 gate again) | ~0.6 (estimate) | ~$0.55 |
 | Reserve, untouched until Phase 2 ends | | $8.00 |
 | Phase 1 core (18 runs, or 14 at the floor), with the first pod's checks | ~10.3 (estimate) | ~$9.15 [TBD: measured] |
 | Out-of-sample runs (3) | ~1.05 (estimate) | ~$0.95 [TBD: measured] |
@@ -306,10 +330,8 @@ dropped. The cores are never cut for extras.
 3. **Cross-host check:** the first Phase 1 pod repeats the Phase 0 determinism run and compares its
    adapter with Phase 0's, by file hash and by a hash of the weights themselves (`tensor_hash.py`).
    A mismatch is reported; Phase 2's pairing (section 4) keeps any host effect out of H3 either way.
-4. **Concurrency:** the GPU is half idle during training, so several runs may share one pod at once.
-   The first Phase 1 pod measures throughput with 1, 2 and 4 runs at once and checks that a run's
-   results are identical whether or not others run beside it. Runs that share a pod set
-   OMP_NUM_THREADS=1, MKL_NUM_THREADS=1 and TOKENIZERS_PARALLELISM=false, so they do not fight over
-   the host's CPU; at 4 at once, scoring may need CHUNK = 32 to fit in GPU memory. Phase 2 moves from
-   2 to 4 arms only if 180 arm-nights plus the $8 reserve fit after the measured time is multiplied by
-   1.4 (in case the measuring pod landed on a fast host). [TBD: the chosen number.]
+4. **Concurrency: none.** The first Phase 1 pod (28 Dec 2026, RTX 4090, 24 GB) tried 1, 2 and 4
+   `pulse_chase.py` runs at once. One run peaks at about 13 GB; with 2 at once one of them ran out of GPU
+   memory, and with 4 all four did. So every run, in Phase 1 and Phase 2, runs alone on its GPU. The
+   single run took 159 s for 200 batches and two scorings, as in Phase 0, and its weights matched a
+   second run of the same plan bit for bit. The night.py smoke test (about 23 short runs) took 52 min.

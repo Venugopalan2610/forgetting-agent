@@ -37,7 +37,7 @@ for day in [2, 4, 5, 10]:
         for r in steps:
             obs = r["observation"]
             action = r["action"] or ""
-            note = re.search(r'A note on it says: "([A-Z2-9]{6})"', obs)
+            note = re.search(r'A note on it says: "[^"]*?([A-Z2-9]{6})', obs)
             if note:
                 note_seen = True
                 if action.startswith("open_vault(") and first_try_copied is None:

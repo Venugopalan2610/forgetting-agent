@@ -12,8 +12,9 @@ export AGENT_MODEL=gemma3-1b
 export USE_HUB_KERNELS=0
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
 VOLUME=/workspace-global
-SAVE_DIR="$VOLUME/results/stage2"
-NAME=gemma3_v5_stage2
+# Both can be set from outside (notepod.sh re-runs the gate with a new note wording).
+SAVE_DIR="${SAVE_DIR:-$VOLUME/results/stage2}"
+NAME="${NAME:-gemma3_v5_stage2}"
 mkdir -p logs runs/$NAME
 
 if ! { [[ -f "$VOLUME/VOLUME_MOUNTED" ]] && findmnt "$VOLUME" > /dev/null; }; then
@@ -47,6 +48,7 @@ save_and_delete_pod() {
 trap save_and_delete_pod EXIT
 
 git log --oneline -1
+echo "note wording: ${NOTE_WORDING:-0}"
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
 pip freeze > logs/pip_freeze.txt
 cp "$VOLUME/results/correction/runs/gemma3_v5/lora.pt" runs/$NAME/lora.pt
