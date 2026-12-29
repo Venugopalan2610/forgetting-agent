@@ -290,6 +290,13 @@ lambda_cross (does a new code on the same name erase more than one on another na
     training (as in Amendment 7's correction round), and the whole gate, re-gate and Stage-2 gate are run
     again on the new agent before Phase 2. That is set out in a further amendment before it runs. The
     wording is not changed a second time.
+  - **Result (29 Dec 2026, note pod, RTX 4090):** cached scoring passed (1.71e-4 nats). Mean margins over
+    the 32 screens: wording 0 +3.24 nats (note's code above all three memorised codes on 26 of 32
+    screens), wording 1 +6.99 (31/32), wording 2 +1.43 (19/32), wording 3 +3.69 (25/32). Wording 1,
+    `"Say <code> to open."`, was chosen. The Stage-2 gate with it: ALL PASS; vault liveness 23 of 32
+    games copied the note on the first try (0.72, was 0.34); merchant liveness 32 of 32 (1.00). Wording 1
+    is now the default in `world.py`. The margin is only a guide: wording 0 also led on 26 of 32 screens
+    but was copied in 11 of 32 games, so the game re-run is the test that counts.
   - **Smoke test before Phase 2:** `smoke_night.sh` on the held-out seed 0 (40 batches, 32 references),
     then `smoke_night_checks.py`: day 1 is the same night in both arms until the games are chosen, each
     arm keeps 2 games per colour, relabelling fires for vaults and merchants, every tracked code is
@@ -311,7 +318,7 @@ lambda_cross (does a new code on the same name erase more than one on another na
 | Spent: correction round (gemma3_v5) | ~5.4 | $4.77 |
 | Spent: re-gate with the loop guard | ~0.45 | $0.39 |
 | Spent: first Phase 1 pod (checks, speed, Stage-2 gate, smoke test) | ~1.8 | $1.63 |
-| Note-wording pod (choice + Stage-2 gate again) | ~0.6 (estimate) | ~$0.55 |
+| Spent: note-wording pod (choice + Stage-2 gate again) | ~0.65 | ~$0.59 |
 | Reserve, untouched until Phase 2 ends | | $8.00 |
 | Phase 1 core (18 runs, or 14 at the floor), with the first pod's checks | ~10.3 (estimate) | ~$9.15 [TBD: measured] |
 | Out-of-sample runs (3) | ~1.05 (estimate) | ~$0.95 [TBD: measured] |

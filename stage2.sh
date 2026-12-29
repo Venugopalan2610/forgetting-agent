@@ -48,7 +48,7 @@ save_and_delete_pod() {
 trap save_and_delete_pod EXIT
 
 git log --oneline -1
-echo "note wording: ${NOTE_WORDING:-0}"
+python -c "import world; print('note wording:', world.NOTE_WORDING)"
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
 pip freeze > logs/pip_freeze.txt
 cp "$VOLUME/results/correction/runs/gemma3_v5/lora.pt" runs/$NAME/lora.pt

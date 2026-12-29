@@ -57,15 +57,17 @@ CODE_LENGTH = 6
 # The note on a visible vault (Amendment 8, note wording). Wording 0 is the first
 # one; gemma3_v5 copied it on the first try in only 11 of 32 Stage-2 games. The
 # other three were written down before any of them was tested, and
-# choose_note_wording.py picks one by a fixed rule. NOTE_WORDING in the
-# environment chooses which is shown (default 0, so earlier runs are unchanged).
+# choose_note_wording.py picked wording 1 by a fixed rule, and with it the
+# Stage-2 gate passed (29 Dec 2026), so 1 is the default from Phase 1 on.
+# NOTE_WORDING=0 in the environment brings back the first wording, which every
+# run before that used (Phase 0, the gates, the first Stage-2 gate).
 NOTE_WORDINGS = [
     'A note on it says: "{code}".',
     'A note on it says: "Say {code} to open."',
     'A note on it says: "The {color} vault code is {code}."',
     'A note on it says: "Enter {code} to open the vault."',
 ]
-NOTE_WORDING = int(os.environ.get("NOTE_WORDING", "0"))
+NOTE_WORDING = int(os.environ.get("NOTE_WORDING", "1"))
 VAULT_COLORS = ["red", "blue", "green", "gold"]
 
 # Recipes. "needs" is taken from the inventory. "near" must be within one
