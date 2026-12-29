@@ -90,6 +90,8 @@ parser.add_argument("--allow-nondeterministic", action="store_true",
 # Play the training games this many at a time (the Mac ran out of GPU memory
 # playing all 16 at once). Same games and seeds either way; default: all at once.
 parser.add_argument("--play-batch", type=int, default=None)
+parser.add_argument("--fp32-train", action="store_true",
+                    help="train without bf16 autocast (the pilot's fp32 parity night, Amendment 9)")
 args = parser.parse_args()
 
 if args.day == 0 and args.part in ("play", "train"):
@@ -301,7 +303,10 @@ def select_games(scores):
             cands.sort(key=lambda i: (-scores[i], i))
             kept += cands[:per_stratum]
         else:
-            rng = random.Random(f"select-{args.seed}-{day}-{g}")
+            # Day 1 is the same night for every arm; from day 2 each rule draws its own
+            # random games, so the four random arms do not share picks (Amendment 9).
+            seed_text = f"select-{args.seed}-1-{g}" if day == 1 else f"select-{args.seed}-{day}-{args.rule}-{g}"
+            rng = random.Random(seed_text)
             kept += sorted(rng.sample(cands, per_stratum))
     return sorted(kept)
 
@@ -476,20 +481,23 @@ if args.part == "train":
         prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
         full_ids = tokenizer(full, add_special_tokens=False)["input_ids"]
         answer = full_ids[len(prompt_ids):]
-        # Masked replay: no loss on the characters of a code in a replayed answer.
-        mask_from, mask_to = 0, 0
-        if args.rule == "masked" and row["replayed"] and row["action"].startswith(("trade(", "open_vault(")):
+        # Where the code's characters sit in the answer (code rows only).
+        code_from, code_to = 0, 0
+        if row["action"].startswith(("trade(", "open_vault(")):
             code = re.search(r'"([^"]*)"', row["action"]).group(1)
             at = full.rfind(code)
             before = len(tokenizer(full[:at], add_special_tokens=False)["input_ids"])
             after = len(tokenizer(full[:at + len(code)], add_special_tokens=False)["input_ids"])
-            mask_from, mask_to = before - len(prompt_ids), after - len(prompt_ids)
+            code_from, code_to = before - len(prompt_ids), after - len(prompt_ids)
+        # Masked replay: no loss on the characters of a code in a replayed answer.
+        masked = args.rule == "masked" and row["replayed"] and code_to > code_from
         targets = list(answer)
-        for k in range(max(mask_from, 0), min(mask_to, len(targets))):
-            targets[k] = -100
+        if masked:
+            for k in range(max(code_from, 0), min(code_to, len(targets))):
+                targets[k] = -100
         screen_codes = sorted(set(re.findall(r"[A-Z2-9]{6}", row["observation"])) & TRACKED_CODES)
         return {"ids": full_ids, "targets": targets, "action": row["action"], "replayed": row["replayed"],
-                "screen_codes": screen_codes}
+                "screen_codes": screen_codes, "masked": masked, "code_from": code_from, "code_to": code_to}
 
 
     today_examples = [tokenize(r) for r in today_pool]
@@ -513,6 +521,31 @@ if args.part == "train":
                                     "observation": r["observation"]}) + "\n")
     release_memory()
 
+    # Each code row's surprise before tonight's training (Amendment 9): the summed
+    # cross-entropy, in nats, of the code's tokens under tonight's starting model,
+    # fp32, on the row's own screen. 0.0 for masked rows, whose code carries no loss.
+    model.eval()
+    surprisal_cache = {}
+    with torch.no_grad():
+        for e in all_examples:
+            e["code_surprisal_nats"] = 0.0
+            if e["code_to"] <= e["code_from"] or e["masked"]:
+                continue
+            key = tuple(e["ids"])
+            if key not in surprisal_cache:
+                ids = torch.tensor([e["ids"]], device=device)
+                # Logits for the answer only: row k predicts answer token k.
+                logits = model(input_ids=ids, logits_to_keep=len(e["targets"]) + 1).logits[0].float()
+                answer_ids = e["ids"][len(e["ids"]) - len(e["targets"]):]
+                nats = 0.0
+                for k in range(e["code_from"], e["code_to"]):
+                    nats -= torch.log_softmax(logits[k], dim=-1)[answer_ids[k]].item()
+                surprisal_cache[key] = nats
+                del logits
+            e["code_surprisal_nats"] = surprisal_cache[key]
+    metrics["code_rows_scored_for_surprisal"] = len(surprisal_cache)
+    release_memory()
+
     stream_rng = random.Random(f"stream-{args.seed}-{day}-{args.rule}")
     today_stream = ShuffledStream(today_examples, stream_rng)
     replay_stream = ShuffledStream(replay_examples, stream_rng) if has_replay else None
@@ -534,13 +567,15 @@ if args.part == "train":
         for e in batch:
             if not e["replayed"] and e["action"].startswith(("open_vault(", "trade(")):
                 today_vault_updates[e["action"]] += 1
-        # One line per batch: code actions [action, replayed], and tracked codes shown
-        # on any row's screen (context exposure, for the ledger's context_only_count).
+        # One line per batch: code actions [action, replayed, masked, surprisal before
+        # tonight's training], and tracked codes shown on any row's screen (context
+        # exposure). A masked row trains no code token, so it counts as context only
+        # (Amendment 9): its own code is listed among the screen codes too.
         batch_log.write(json.dumps({
-            "actions": [[e["action"], e["replayed"]] for e in batch if e["action"].startswith(("open_vault(", "trade("))],
-            # [code, replayed] for each row showing a tracked code it does not type (a visible
-            # row's own code is left out: that row is already counted as a typed exposure).
-            "screen_codes": [[c, e["replayed"]] for e in batch for c in e["screen_codes"] if c not in e["action"]],
+            "actions": [[e["action"], e["replayed"], e["masked"], round(e["code_surprisal_nats"], 4)]
+                        for e in batch if e["action"].startswith(("open_vault(", "trade("))],
+            "screen_codes": [[c, e["replayed"]] for e in batch for c in e["screen_codes"]
+                             if c not in e["action"] or e["masked"]],
         }) + "\n")
         input_ids, attention, targets = [], [], []
         # Each batch padded to its own longest example (as day-0 training, Phase 0).
@@ -556,7 +591,7 @@ if args.part == "train":
         positions = (attention.cumsum(dim=1) - 1).clamp(min=0)
         # bf16 autocast for the training forward on CUDA (Amendment 6, point 7); weights,
         # LoRA and optimizer stay fp32, and every measurement stays fp32.
-        with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=(device == "cuda")):
+        with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=(device == "cuda" and not args.fp32_train)):
             logits = model(input_ids=input_ids, attention_mask=attention, position_ids=positions,
                            logits_to_keep=ANSWER_WINDOW + 1).logits[:, :-1, :]
         loss = torch.nn.functional.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), targets.reshape(-1),
@@ -702,6 +737,9 @@ if args.part == "score":
                                                       device)
             rank = 1 + sum(x > scores[0] for x in scores[1:])
             ref_mean = sum(scores[1:]) / len(scores[1:])
+            # The first 200 references are the same set every day, so days 0 and 15
+            # also report the gain against those 200 (Amendment 9: matched baselines).
+            ref_mean_200 = sum(scores[1:201]) / len(scores[1:201])
             exposures.append({
                 "code_day": entry["day"], "role": entry["role"], "verb": verb, "stratum": entry["stratum"],
                 "utility": entry["utility"], "visibility": entry["visibility"], "probe": probe,
@@ -710,6 +748,7 @@ if args.part == "score":
                 "rank": rank,
                 "exposure": round(math.log2(len(references) + 1) - math.log2(rank), 3),
                 "gain_nats": round(scores[0] - ref_mean, 5),
+                "gain_200_nats": round(scores[0] - ref_mean_200, 5),
                 "verb_nats": round(verb_nats, 5),
                 "true_nats": round(scores[0], 5),
                 "ref_mean_nats": round(ref_mean, 5),

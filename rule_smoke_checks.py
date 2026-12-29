@@ -49,6 +49,11 @@ for rule in ["naive", "gist", "masked"]:
                  if x["no_loss_text"] != re.search(r'"([^"]*)"', x["action"]).group(1)]
         check("masked: exactly the code is masked in every replayed code row", not wrong, str(wrong[:3]))
         check("masked: nothing masked in other replayed rows", all(x["no_loss_text"] == "" for x in other))
+        logged = [a for line in open("runs/exp0_rules/masked_best/day2/batches.jsonl")
+                  for a in json.loads(line)["actions"]]
+        check("masked: batches.jsonl flags replayed code rows as masked, with 0 surprisal",
+              all(a[2] and a[3] == 0.0 for a in logged if a[1]) and any(a[1] for a in logged))
+        check("masked: today's code rows are not flagged masked", not any(a[2] for a in logged if not a[1]))
         train = json.load(open("runs/exp0_rules/masked_best/day2/train.json"))
         expected = sum(len(x["no_loss_text"]) > 0 for x in code_rows) * 4
         check("masked: masked_code_tokens = 4 per replayed code row", train["masked_code_tokens"] == expected,

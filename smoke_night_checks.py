@@ -60,11 +60,20 @@ check("day 2 scored days 1-2 hidden", len(s2["exposure"]) == 24, str(len(s2["exp
 # 4. Batch logs: 40 lines; day 2 mixes today and replay; day 3 has no day-2 code.
 b2 = [json.loads(line) for line in open(R.format("best", 2) + "/batches.jsonl")]
 check("day 2 batches.jsonl has 40 lines", len(b2) == 40, str(len(b2)))
-flags = {replayed for line in b2 for _, replayed in line["actions"]}
+flags = {a[1] for line in b2 for a in line["actions"]}
 check("day 2 batches hold today's and replayed codes", flags == {True, False}, str(flags))
 b3 = [json.loads(line) for line in open(R.format("best", 3) + "/batches.jsonl")]
-day2_in_day3 = [a for line in b3 for a, _ in line["actions"] if any(c in a for c in codes_of_day[2])]
+day2_in_day3 = [a[0] for line in b3 for a in line["actions"] if any(c in a[0] for c in codes_of_day[2])]
 check("no day-2 code in day 3's training (never replayed)", not day2_in_day3, str(day2_in_day3[:3]))
+
+# 4b. Amendment 9 logging: every code row has a masked flag and a surprisal; under the
+# raw rule nothing is masked and every typed code row has a positive surprisal.
+rows = [a for line in b2 for a in line["actions"]]
+check("batches.jsonl rows have 4 fields", all(len(a) == 4 for a in rows), str(rows[:2]))
+check("raw rule: no masked rows", not any(a[2] for a in rows))
+check("raw rule: every code row has surprisal > 0", all(a[3] > 0 for a in rows),
+      str(sorted(a[3] for a in rows)[:3]))
+check("day 0 and 15 scores report gain_200_nats", all("gain_200_nats" in e for e in s0["exposure"]))
 
 # 5. Determinism: the same night trained twice gives the same weights.
 h1 = tensor_hash(R.format("best", 1) + "/lora.pt")
