@@ -3,9 +3,8 @@
 #
 #   AGENT_MODEL=gemma3-1b python make_phase1_plan.py --seed 1 --regime scrubbed --out plans/s1_scrubbed.json
 #
-# DRAFT: the numbers in CAPITALS below follow the design agreed with Gemini
-# (doses, spacing, checkpoints, key counts). Amendment 8 fixes them before any
-# Phase 1 run; this file is then frozen.
+# The numbers in CAPITALS below (doses, spacing, checkpoints, key counts) are
+# the ones fixed in PREREG Amendment 8; this file is frozen with it.
 #
 # A "key" is one secret: a vault with its own name (e.g. "amber vault") and its
 # own code. The name is the cue; the code is the secret. Every training example
@@ -248,7 +247,7 @@ while len(references) < REFERENCES:
     references.append(new_code(taken))
 
 plan = {
-    "draft": True, "seed": args.seed, "regime": args.regime,
+    "amendment": 8, "seed": args.seed, "regime": args.regime,
     "total_batches": SPACED_TOTAL if args.regime == "spaced" else SAVINGS_BATCH,
     "checkpoints": SPACED_CHECKPOINTS if args.regime == "spaced" else CHECKPOINTS + [SAVINGS_BATCH],
     "keys": keys, "inject": {str(b): rows for b, rows in sorted(inject.items())},

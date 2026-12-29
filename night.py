@@ -501,6 +501,16 @@ if args.part == "train":
     ANSWER_WINDOW = ((longest_answer + 15) // 16) * 16
     masked_tokens = sum(t == -100 for e in all_examples for t in e["targets"])
     metrics["masked_code_tokens"] = masked_tokens
+    # Smoke tests only (Amendment 8, rule smoke test): every training row, with the text
+    # of the answer tokens that carry no loss, so the replay rules can be checked.
+    if os.environ.get("DUMP_TRAIN_ROWS") == "1":
+        with open(f"{run_folder}/train_rows.jsonl", "w") as f:
+            for r, e in zip(today_pool + replay_pool, all_examples):
+                answer_ids = e["ids"][len(e["ids"]) - len(e["targets"]):]
+                no_loss = [i for i, t in zip(answer_ids, e["targets"]) if t == -100]
+                f.write(json.dumps({"action": e["action"], "replayed": e["replayed"],
+                                    "no_loss_text": tokenizer.decode(no_loss),
+                                    "observation": r["observation"]}) + "\n")
     release_memory()
 
     stream_rng = random.Random(f"stream-{args.seed}-{day}-{args.rule}")

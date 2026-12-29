@@ -21,6 +21,7 @@
 
 import argparse
 import json
+import math
 import os
 import random
 import time
@@ -59,7 +60,7 @@ if args.smoke:
     plan["checkpoints"] = [0, args.smoke]
 keys = plan["keys"]
 references = plan["references"]
-run_info = {"plan": args.plan, "seed": plan["seed"], "regime": plan["regime"], "draft_plan": plan["draft"],
+run_info = {"plan": args.plan, "seed": plan["seed"], "regime": plan["regime"], "amendment": plan["amendment"],
             "day0": args.day0, "lr": args.lr, "weight_decay": args.weight_decay,
             "batch_size": BATCH_SIZE, "total_batches": plan["total_batches"]}
 print(json.dumps(run_info), flush=True)
@@ -163,6 +164,15 @@ optimizer = torch.optim.AdamW(trainable, lr=args.lr, weight_decay=args.weight_de
 checkpoints = set(plan["checkpoints"])
 if 0 in checkpoints:
     score_all(0)
+    # Routing check (Amendment 8, 2.2): at batch 0 every key's probe screen must give
+    # P(open_vault(" | screen) >= 0.95. A key below it is reported and left out of the
+    # rate fits; more than 2 such keys stop the run, and phase1.sh stops all runs.
+    with open(os.path.join(args.out, "scores.jsonl")) as f:
+        at_zero = [json.loads(line) for line in f]
+    low = [(s["key"], round(math.exp(s["verb_logp"]), 3)) for s in at_zero if math.exp(s["verb_logp"]) < 0.95]
+    print(f"routing check: {len(low)} of {len(at_zero)} keys below 0.95 {low}", flush=True)
+    if len(low) > 2:
+        raise SystemExit(3)
 model.train()
 loss_sum = torch.zeros((), device=device)
 planted_count = 0
