@@ -286,7 +286,9 @@ def fit(law, floor, data):
     def objective(x):
         try:
             value = -np.sum(key_loglik(law, unpack(law, floor, full(x)), data))
-        except FloatingPointError:
+        except (FloatingPointError, OverflowError, ValueError):
+            # A search step can push a log-parameter so far that exp() overflows
+            # (first real run, 29 Dec 2026): such a point is simply rejected.
             return 1e12
         return value if np.isfinite(value) else 1e12
 
