@@ -1,0 +1,8 @@
+{
+ "gamma_dip": 0.0019983816207827785,
+ "mu_rec": 0.006658162748071244,
+ "neg_loglik": 5025.3920303086925,
+ "neg_loglik_without_dip": 5037.644192288124,
+ "base_law": "phase1_law_no8e4.json",
+ "fitted_on": "the same keys and checkpoints as (i); (i)'s parameters fixed"
+}

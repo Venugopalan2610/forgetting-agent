@@ -623,3 +623,246 @@ lambda_cross (does a new code on the same name erase more than one on another na
    memory, and with 4 all four did. So every run, in Phase 1 and Phase 2, runs alone on its GPU. The
    single run took 159 s for 200 batches and two scorings, as in Phase 0, and its weights matched a
    second run of the same plan bit for bit. The night.py smoke test (about 23 short runs) took 52 min.
+
+## Amendment 9 (pre-pilot, 2026-12-30): Phase 1 results, the frozen law, fixes, the Phase 2 statistics, the pilot and the seed rule
+
+Made after all 21 Phase 1 runs and their preregistered analysis, and before the seed-0 pilot and any
+Phase 2 run. No Phase 2 secret has been trained on or measured. Its statistical parts follow Gemini's
+reviews 4-7 of commit 0027bf8, each checked against the code before it was accepted; where a review
+left a choice open, the choice is fixed here or in the header of the file that makes it. Inside this
+amendment, "section 3" means a part of this amendment and "Section 6.2" a section of the
+preregistration above. Where this amendment and anything above disagree, this amendment wins.
+
+### 1. What Phase 1 found
+
+1. **All 21 runs finished and were checked.** 18 core runs (seeds 101-103 x 2 regimes x 3 learning
+   rates) and 3 spaced runs, on RTX 4090 pods, one run at a time per GPU; every saved file matched its
+   hash list. The rule smoke test of Amendment 8 section 4 passed 15 of 15 checks. Cost about $12.0.
+2. **Routing check (fit_laws.py choice 9).** 8 of 252 pulsed and spaced keys were left out because
+   P(`open_vault("`) at batch 0 was 0.0, not >= 0.95. Every one has a colour-word name (tawny, hazel,
+   ruby, cerise): on those vaults the day-0 agent does not try the vault at all. This was not foreseen,
+   is reported as a finding, and changes nothing below.
+3. **The preregistered verdict (2.8): L4 + floor.** Fitted on seeds 101-102, judged on held-out seed 103
+   (tests 1 and 2) and the spaced runs (test 3). The same numbers came out of two separate runs of
+   `fit_laws.py` at commit 0027bf8 on two machines.
+
+   | | L4 + floor | L3 | L2 + floor | L1 | N-B | N-A |
+   |---|---:|---:|---:|---:|---:|---:|
+   | Test 1, log-lik., seed 103 | **-2441.0** | -2629.0 | -2632.3 | -2609.1 | -2650.4 | -3095.1 |
+   | Test 2, late MSE from early | **164.8** | 200.4 | 200.7 | 165.2 | 180.1 | 745.7 |
+   | Test 3, log-lik., spaced runs | **-2267.5** | -2817.2 | -2824.2 | -3136.3 | -2891.8 | -3379.7 |
+
+   L1 was dropped: it does not beat N-B on test 3. L4 + floor ranked first on all three tests. Its fit
+   on seeds 101-102: alpha 18.46, kappa -0.332, M 54.1, lambda_ortho 8.2e-4, lambda_cross 0.305,
+   lambda_same ~0, sigma 9.20, gamma shape a 0.327, floor rho 0.058.
+4. **The frozen law.** Refitted on all three seeds as 2.8 requires (`phase1_law.json`, SHA-256
+   b0152091...5ef8, in `frozen/` with `phase1_analysis.json`): alpha 20.47, kappa -0.315, M 48.2, lambda_ortho 9.99e-4, lambda_cross 0.256, lambda_same ~0 (1.6e-164), sigma 9.02, gamma shape a 0.295, floor rho 0.062. This is the primary Phase 2 forecast of Amendment 8 section 3,
+   unchanged. Reported with it (2.8, not used for any choice): the per-key check found 195 keys with gain >= 2 nats at batch 800,
+   of which the exponential fitted 91 better and the power law 104, as a spread of per-key rates
+   predicts; savings: at batch 4801 decayed dose-16/32 keys jumped 2.59 nats and never-seen keys 3.07,
+   so no savings over a fresh key; seen-only keys at batch 800 sat at -0.15 nats and unseen at -1.78.
+   P(`open_vault("`) on trained keys' screens was 0.97 at batch 0; by batch 4800 it was 0.99 at 5e-5,
+   0.50 at 2e-4 and 0.00 at 8e-4: with no vault rows in the background, the vault skill fades at
+   Phase 2's own learning rate. Phase 2 nights train on vault and merchant rows every night, so this
+   need not carry over; the pilot's skill gate and test games will show it if it does.
+5. **Reported, not tested (exploratory).** Unseen keys stay near 0 nats. In the scrubbed regime keys
+   barely fade (about 31 to 26 nats over the chase at 2e-4; flat at 5e-5). At 8e-4 they fade strongly and
+   the skill breaks (P(`open_vault("`) on trained keys falls to about 0.02). In the competitive regime
+   gains dip to about 10 nats at batches 825-900 and recover to about 27 by batch 1300, for keys of both
+   k = 0 and k = 1. Prior work already reports such a dip and recovery (Palit et al. 2026,
+   arXiv:2610.08718). Phase 1's competitor rows came in 39-batch bursts (`make_phase1_plan.py`), and
+   checkpoints 825 and 900 fall inside or just after the first burst, which may explain the dip; section 8
+   turns this into a secondary forecast without changing the primary one.
+
+### 2. Fixes before Phase 2 (all in `night.py`; none changes a Phase 1 number)
+
+1. **Masked replay rows were logged as code training** (review 5). Under `masked`, a replayed code
+   row's code tokens have target -100, but `batches.jsonl` listed it as a normal code action, so the law
+   would have counted an uptake deposit. Each action is now `[action, replayed, masked, surprisal]`; a
+   masked row counts as a code-free row for the law (k_free), and its code is listed among that batch's
+   screen codes (context exposure). The masking itself is now done per row from that flag.
+2. **Matched baselines** (review 5). Day 0 averaged 1,000 references and days 1-14 averaged 200, which
+   shifts Delta-LL_rel by a fixed offset of a few tenths of a nat. Every scoring now also records
+   `gain_200_nats` (the same first 200 references every day). Delta-LL_rel on days 1-14 is
+   gain_200(t) - gain_200(day 0); on day 15 it is gain(t) - gain(day 0) with 1,000 references.
+3. **Pre-update surprisal** (review 4). Before each night's first update, with the night's starting
+   weights, in fp32 and without gradients, each unmasked code row's summed code-token cross-entropy is
+   computed once and logged with every use of that row. A masked row logs 0.
+4. **The fp32 parity night** (Section 5.2 point 2) needs `--fp32-train`: the same training with bf16
+   autocast off.
+5. **Random selection from day 2** (review 7). The draw was seeded by (seed, day, stratum) only, so the
+   four random arms kept the same game indices every night even after their models had diverged. From
+   day 2 the seed text also holds the rule; day 1 stays the same night for every rule, as Section 2
+   requires.
+6. **A wrong sentence above.** Section 1 calls the random arm a "dose-matched random-selection
+   baseline". It is not dose-matched: it keeps 2 games per stratum by a seeded draw, and the dose
+   differences that selection causes are part of the total effect H3 measures (Amendment 8 section 4).
+   A separate dose-matched arm is not added (review 4): dose is handled by the secondary models of
+   section 4.
+7. **Gist replay, audited, no change** (review 4). Every line of `world.py` that can show a code was
+   checked against gist's line filter; none gets through, and `screen_codes` in `batches.jsonl` will
+   show any that does.
+
+The checks of the smoke tests were updated to match (`smoke_night_checks.py`: four fields per action,
+nothing masked under raw, positive surprisal, `gain_200_nats` on day 0; `rule_smoke_checks.py`:
+replayed rows flagged masked with surprisal 0 under masked, today's rows never masked).
+
+### 3. Confirmatory hypotheses (replace Section 1's list and Section 6.2 point 5)
+
+The Holm-Bonferroni family is exactly four tests at FWER 0.05: **H3a, H3b, H2a, H2b**. H1 stays
+secondary (Amendment 2 point 4) and is reported with the same estimator. All use the hidden probe and
+raw nats.
+
+- **H3a, selection main effect (primary).** best minus random, over all typed codes (both verbs) and all
+  nights t >= planting day, weighted equally over the 4 rules and the 2 visibilities. Two-sided.
+- **H3b, selection x visibility (co-primary).** (best - random on hidden-typed codes) minus (best -
+  random on visible-typed codes), weighted equally over the 4 rules. Two-sided. The two simple effects
+  are reported beside it. Why both: a hidden code must be recalled, so it is the one whose memorisation
+  selection could change; a visible code is copied from the screen. But in the world, only visible useful
+  codes open locks in play, so best picks them directly. The two paths can push the same way, which
+  would leave the interaction near 0 while both cells move, so H3a stays.
+- **H2a, input-only equivalence.** seen-only minus unseen codes, all 8 arms, nights t >= planting day,
+  weighted equally over the 8 arms; TOST at +/- 1.5 nats (90% CI inside the bounds). Its p value in the
+  Holm family is the TOST p value (the larger of the two one-sided p values).
+- **H2b, replay masking.** masked minus raw on replayable typed hidden codes (planting day not in
+  {2, 5, 8, 11, 14}), nights t > planting day, weighted equally over best and random. Two-sided. Task
+  execution under masking (test means, vault and merchant opens) is reported beside it.
+
+### 4. The estimator (replaces Section 6.2 points 1-3)
+
+1. **Model.** One row per (code, arm, night), night >= planting day:
+   Delta-LL_rel ~ cell + C(days since planting) + C(seed x night), by ordinary least squares, where cell
+   is rule x selection x visibility (H3a, H3b, H2b; for H2a, role x rule x selection). The 16 cells are
+   indicator columns; every hypothesis is a weighted sum of cell coefficients. The outcome stays in raw
+   nats (review 6: it is already a log ratio, and the TOST bounds and Phase 1 are in nats).
+2. **Why not the mixed model of Section 6.2.** Its (1 | canary) + (1 | day) errors treat the up to 15
+   nights of one code in one arm as independent, though one night's selection decides all of them; and
+   its single residual variance cannot hold hidden codes (SD about 9 nats) and visible ones (about 1).
+3. **Standard errors: two-way cluster-robust CR1** (Cameron, Gelbach and Miller 2011) on
+   G1 = (seed, planting day) and G2 = (seed, rule): V = V(G1) + V(G2) - V(G1 and G2), each
+   V(C) = M/(M-1) * (N-1)/(N-p) * (X'X)^-1 [sum over clusters of X_g' e_g e_g' X_g] (X'X)^-1. G1 holds
+   everything planted on one morning in every rule; G2 holds a rule's whole pair of 15-night adapter
+   trajectories, so shocks on one night and their persistence over later nights stay inside a cluster
+   (review 7; clustering on strata alone misses this). V is made positive semi-definite by clipping
+   negative eigenvalues at 0, and each contrast's SE is the largest of its two-way SE and its two one-way
+   SEs. Tests and intervals are two-sided t with df = min(M1, M2) - 1 = 4S - 1 (11 at 3 seeds).
+4. **Backstop (replaces Section 6.2 point 3).** For H3a and H3b: an exact whole-trajectory sign-flip
+   test. In each (seed, rule) block, best and random swap their whole outcome trajectories; all 2^(4S)
+   patterns (4,096 at 3 seeds, smallest possible p 2/4,096). Permuting within planting days would break
+   the trajectory dependence. Reported beside the t test; it does not replace it in the Holm family.
+5. **Scope.** Inference is conditional on the drawn world schedules: the replication unit is the
+   (seed, rule) trajectory, not the seed. With 3-5 seeds, claims about new random schedules are not
+   possible, and none is made. Each seed's own estimates are reported side by side.
+6. **Secondary dose models (exploratory, BH at q = 0.05).** The same estimator with C(canary) fixed
+   effects added. A masked replayed row counts 0 target updates and 0 surprisal, and counts as context.
+   1A: + log(1 + target updates tonight) + log(1 + target updates before tonight) + log(1 + context
+   exposures) + nights since the last target update. 1B: 1A with the two target counts replaced by
+   log(1 + summed pre-update surprisal) tonight and before. 1C: on planting nights only, best minus
+   random within stratum, within each exact number of planting-night target updates (no functional form).
+7. **The loop-guard checks of Amendment 8 section 4 stay**, with this estimator.
+8. **Code, committed with this amendment.** `h3_stats.py` (the estimator; on a test panel its OLS
+   and one-way CR1 match statsmodels to machine precision, and the sign-flip enumerates all 4,096
+   patterns); `h3_analysis.py` (builds the panel and the per-code ledger from the saved runs and runs
+   every test of sections 3-5, the loop-guard checks and the dose models); `predict_phase2.py` (steps a
+   frozen law through `batches.jsonl` and applies Amendment 8 section 3's pass rules; its law stepping
+   matches `fit_laws.py`'s on 12 real Phase 1 keys to 5e-13 nats). The Phase 1 range in those rules is
+   36.85 nats (`phase1_range.py`: the 12 dose-32 pulsed keys at 2e-4, batch 800, seeds 101-103, both
+   regimes), so the 1.5-nat bound is the one that binds. All of them were run end to end on synthetic
+   data in the Phase 2 layout; nothing in them is changed after Phase 2 data exist, except to fix a
+   crash, which would be disclosed.
+
+### 5. Selection manipulation check (reported; changes no decision)
+
+In every best arm, day and stratum: lift = mean selection score of the 2 kept games minus the mean of
+all 4 played (half the kept-minus-dropped gap; the 4 games are played by one model, so this is the
+night's selection advantage). Valid if the mean lift >= 0.75 points and the kept pair beats the dropped
+pair in >= 75% of strata. Game-index overlap between arms is not used (review 6: its expected value is
+the same for any scores). If the pilot falls below the bar, nothing in the design changes. If Phase 2
+falls below it and H3 is null, H3 is reported as "inconclusive (weak selection contrast)", not as
+evidence of no effect.
+
+### 6. The seed-0 pilot (Section 5.2, made exact)
+
+1. **What runs.** One RTX 4090 pod, development seed 0: day 0 once, then 5 nights of naive-best,
+   naive-random, raw-best and raw-random (20 arm-nights), in the rotating order of Amendment 8 section 4,
+   plus the fp32 parity night: raw-best day 1 retrained without bf16, then tested and scored
+   (`agent_runner.sh 0 5 pilot ...` with `RUNNER_FP32_PARITY=1`). Every new pod first repeats the
+   cross-host check (Amendment 8 6.3). Gist and masked are not in the pilot: their row filtering and
+   masking passed the rule smoke test, and they would cost about a third more. The bf16 determinism repeat
+   of Section 5.2 point 1 is covered by the smoke test's train-twice check and every pod's cross-host check.
+2. **Gates** (`pilot_checks.py`). (a) fp32 parity: |train loss over the last 200 batches, bf16 - fp32|
+   <= 0.02, |test mean| difference <= 1.5 achievements, |mean day-1 hidden typed gain| difference
+   <= 0.5 nats. (b) Integrity: every arm-night has 1,000 batch lines and a score for every code planted
+   so far, each code has one role; on each planting night the typed hidden codes' mean gain over day 0 is
+   >= 3 nats above that night's unseen codes, in every arm; every arm's test mean on days 1-5 is >= half
+   the day-0 test mean. If a gate fails, Phase 2 does not start as designed, and the design is revisited
+   in a further amendment. The selection lift (section 5) is reported.
+3. **No pilot number enters a confirmatory test.** The pilot sets only the power simulation's inputs.
+
+### 7. Power simulation and the seed rule
+
+1. **Simulation** (`power_sim.py`, its header lists every step and every choice). From the pilot:
+   planting-night best/random pairs centred to a zero best - random mean within (rule, visibility) and
+   resampled by stratum, keeping a stratum's vault and merchant codes together and matching their
+   visibility pattern; day 1 shared by every rule; the frozen law's per-key rate spread and floor, and
+   each rule's mean single-night interference from the pilot's `batches.jsonl`; raw replay as diluted
+   re-deposits; planting-morning and scoring-night arm drifts as AR(1), persistence floored at 0.5 and
+   capped at 0.9; paired noise (see its choice b). Effect: +1.5 nats on hidden typed codes, 0 on visible,
+   injected at planting and scaled so the mean post-planting effect is exactly 1.5 (H3a 0.75, H3b 1.5).
+   2,000 panels per seed count (3, 4, 5), each analysed with the section 4 estimator; a panel counts as
+   powered when both H3a and H3b have p < 0.0125 (alpha / 4, a conservative Holm bound).
+2. **Red flags, run first:** (1) under no effect at 3 seeds, the rejection rates of H3a and H3b are in
+   [0.037, 0.063] at 0.05 and in [0.006, 0.019] at 0.0125; (2) mean estimates under the effect: H3a in
+   [0.70, 0.80], H3b in [1.45, 1.55]; (3) mean SE / Monte Carlo SD in [0.92, 1.08] for both; (4) the
+   simulated best - random SD at lags 0-4 is within 15% of the pilot's, for naive and raw, hidden and
+   visible. The ratio of two-way to stratum-only SEs is printed.
+   On a synthetic pilot (`make_synthetic_pilot.py`, 2,000 draws), the estimator was calibrated:
+   null rejection 0.047 / 0.011 (H3a) and 0.051 / 0.016 (H3b) at 0.05 / 0.0125, SE ratio 1.00 and
+   0.99, mean estimates under the effect 0.749 and 1.497; two-way SEs were 1.9 times the stratum-only
+   ones. That run first showed a small null bias, fixed by centring every resampling sub-pool
+   (`power_sim.py` choice e), and an inflated noise from unpaired residuals, fixed by using paired ones
+   (choice b). Fidelity failed for one of four cells there (+16%), as it may, because the synthetic
+   pilot does not follow the simulation's model; only the real pilot's checks count.
+3. **Lock 1, the target.** N_target = the smallest of 3, 4, 5 with power >= 0.80; 5 if none. It is
+   written down before seed 1 starts. **If any red flag fails,** the simulation's power is not trusted:
+   N_target = 5, and the failure and every number are reported. The simulation is not rerun with changed
+   settings.
+4. **Lock 2, the wallet.** Seeds 1, 2, 3 run first. With no confirmatory test run on them, seed 4 runs
+   (all 8 arms) if N_target >= 4 and the money left minus the $8 reserve is at least 1.2 times the mean
+   cost of the seed 1-3 pods; after seed 4, seed 5 runs if N_target = 5 and the same holds. The
+   confirmatory analysis runs once, on all completed seeds. If fewer than N_target seeds complete, the
+   simulated 80%-power minimum detectable effect at the completed count is reported beside the result.
+
+### 8. Secondary forecasts (fitted on Phase 1 only, files in `frozen/`, hashed here before night 1)
+
+The primary forecast (the frozen law of 1.4) is unchanged; these are reported beside it under the same
+pass rules and change no decision (`fit_secondary.py`).
+1. **L4 + floor without 8e-4:** refitted on the pulsed keys of the core runs at 5e-5 and 2e-4 only (all
+   three seeds, checkpoints 400-4800): 140 keys; alpha 25.97, kappa -0.040, M 49.6, lambda_ortho 1.33e-4, lambda_cross 0.139, lambda_same 4.41, sigma 7.76, a 0.343, rho 0.100, SHA-256 74c08883...a537 (`frozen/phase1_law_no8e4.json`). Reason: the 8e-4 runs broke
+   the skill and may have pulled the shared parameters; Phase 2 runs at 2e-4. It differs from the
+   primary law mostly in same-key interference (lambda_same 4.41 against ~0) and a higher floor.
+2. **Transient dip (exploratory):** m_eff(t) = m(t) exp(-D(t)),
+   D(t) = sum over batches d <= t of gamma s (k_cross,d + k_same,d) exp(-mu s [N_free(t) - N_free(d)]),
+   with 1's parameters fixed and only gamma and mu fitted on the same data: gamma 0.0020, mu 0.0067 (log-likelihood up 12.2 for 2 parameters), SHA-256
+   4170856e...ca76 (`frozen/phase1_transient.json`). Multiplicative, so it scales with dose and is 0 in the scrubbed regime.
+
+### 9. Phase 2 runs (Amendment 8 section 4, made exact)
+
+`agent_runner.sh <seed> 15 phase2` with the 8 arms in Amendment 8's order; one pod per seed; seeds 1-3
+run at the same time. Each arm-night is written straight to the volume and marked done, with the hashes
+of its adapter, play data and results, only after its score part; a replacement pod skips done
+arm-nights and redoes an unfinished one from its play part. Day 0 runs once per seed (in the raw-best
+folder). The pod deletes itself at the end, never if the volume is missing.
+
+### 10. Budget (Amendment 8 section 5; still hard)
+
+Spent through Phase 1 and its analysis: about $12.3; balance $175.15 on 29 Dec 2026, 22:52 UTC, after the Phase 1 analysis pod (now deleted). Measured cost of one 8-arm,
+15-day seed: about $30 at host speed 1.0 and $45 at 1.5.
+
+| Item | Cost at 1.0 | Cost at 1.5 |
+|---|---:|---:|
+| Pilot: 20 arm-nights, day 0, fp32 night, set-up | $5.4 | $8.1 |
+| Phase 2, seeds 1-3 | $91 | $136 |
+| Reserve, untouched until Phase 2 ends | $8 | $8 |
+
+Seeds 4 and 5 run only by Lock 2. Amendment 8's step-down rule still applies before seed 1.

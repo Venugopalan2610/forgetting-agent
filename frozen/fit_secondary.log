@@ -1,0 +1,6 @@
+21 runs read from /home/claude/phase1_data
+244 pulsed/spaced keys kept; 8 left out by the routing check: [('s101_spaced_lr2e-4_wd0.01', 'ruby', 0.0), ('s102_competitive_lr2e-4_wd0.01', 'hazel', 0.0), ('s102_competitive_lr5e-5_wd0.01', 'hazel', 0.0), ('s102_competitive_lr8e-4_wd0.01', 'hazel', 0.0), ('s102_scrubbed_lr2e-4_wd0.01', 'tawny', 0.0), ('s102_scrubbed_lr5e-5_wd0.01', 'tawny', 0.0), ('s102_scrubbed_lr8e-4_wd0.01', 'tawny', 0.0), ('s103_spaced_lr2e-4_wd0.01', 'cerise', 0.0)]
+fit: 138 keys; test 1/2: 72 keys; test 3: 34 keys
+(i) 140 pulsed keys at 5e-5 and 2e-4 (of 210)
+(i) L4 + floor, no 8e-4: -loglik 5037.6  alpha=25.966, kappa=-0.040311, M=49.596, l_ortho=0.00013345, l_cross=0.13942, l_same=4.4084, sigma=7.7604, a=0.34329, rho=0.10015
+(ii) transient dip: gamma 0.001998, mu 0.006658; -loglik 5025.4 (without the dip 5037.6)
