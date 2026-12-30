@@ -74,6 +74,13 @@ echo "seed $SEED, days 0..$LAST_DAY, arms ${ARMS[*]}, store $STORE"
 test -f "$DAY0" || { echo "FAILED: day-0 agent not found"; exit 1; }
 
 sha256sum "$DAY0"
+echo "=== Rehearsal set (Amendment 11) ==="
+SCRUBBED_SHA=a2c28ca84dfc2b5784dae89a7498d4d00931d6fe568f429f6a58831d0b61e413
+REHEARSAL_SHA=d94e9efe278dd9b09393c640194502419ddcbceff007d3418644eca1c206bcce
+[[ "$(sha256sum data/scrubbed_skill_train.jsonl | cut -d' ' -f1)" == "$SCRUBBED_SHA" ]] || { echo "FAILED: data/scrubbed_skill_train.jsonl is not the registered file"; exit 1; }
+python make_rehearsal.py
+[[ "$(sha256sum data/rehearsal_skill_train.jsonl | cut -d' ' -f1)" == "$REHEARSAL_SHA" ]] || { echo "FAILED: data/rehearsal_skill_train.jsonl is not the registered file"; exit 1; }
+echo "rehearsal set OK"
 echo "=== Cached scoring check (must pass) ==="
 python -u check_score_cache.py "$DAY0" | tee logs/check_score_cache.out
 grep -q "RESULT: PASS" logs/check_score_cache.out || { echo "FAILED: cached scoring check"; exit 1; }
@@ -135,6 +142,18 @@ for DAY in $(seq 1 "$LAST_DAY"); do
         sync
         echo "$ARM day $DAY: done in $(( $(date +%s) - START )) s"
     done
+    if [[ "$DAY" == "1" ]]; then
+        # Day 1 is the same night under every rule (Amendment 11): every arm with
+        # the same selection must hold the same day-1 adapter.
+        for SEL in best random; do
+            HASHES=$(for ARM in "${ARMS[@]}"; do [[ "$ARM" == *_"$SEL" ]] && grep ' lora.pt$' "runs/exp$SEED/$ARM/day1/DONE" | cut -d' ' -f1; done | sort -u)
+            if [[ $(echo "$HASHES" | grep -c .) -gt 1 ]]; then
+                echo "FAILED: day-1 adapters differ across rules for $SEL selection"
+                exit 1
+            fi
+            echo "day-1 adapters identical across rules for $SEL: ${HASHES:0:12}"
+        done
+    fi
     if [[ "$DAY" == "1" && "${RUNNER_FP32_PARITY:-0}" == "1" ]]; then
         P="runs/exp${SEED}_fp32/raw_best/day1"
         if [[ -f "$P/DONE" ]]; then

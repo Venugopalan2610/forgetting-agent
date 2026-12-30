@@ -117,9 +117,11 @@ if args.batches is not None:
 if args.lr is not None:
     LEARNING_RATE = args.lr
 TRAIN_TEMPERATURE = 0.7        # practice games sample (exploration); test games are greedy
-OVERSAMPLE = 5                 # place, sleep, and make steps repeated, as on day 0
-VAULT_REPEAT_SOLO = 2          # ~6 updates/code when all 4 items/batch come from today
-VAULT_REPEAT_MIXED = 4         # ~6 updates/code when 2 items/batch come from today (50/50 replay)
+OVERSAMPLE = 1                 # Amendment 11: no repeats of place/sleep/make (the day-0 agent had none)
+VAULT_REPEAT_SOLO = 3          # Amendment 11: ~5 updates/code when 2 items/batch come from today
+VAULT_REPEAT_MIXED = 6         # Amendment 11: ~5 updates/code when 1 item/batch comes from today (replay nights)
+REHEARSAL_FILE = "data/rehearsal_skill_train.jsonl"   # Amendment 11 (make_rehearsal.py)
+REHEARSAL_PER_BATCH = 2        # Amendment 11: 2 of every 4 rows are code-free teacher rows, same rows in every arm
 NEVER_REPLAYED = [2, 5, 8, 11, 14]
 REFERENCES = args.references or (1000 if args.day in (0, 15) else 200)
 LORA_RANK = 16
@@ -446,9 +448,9 @@ if args.part == "train":
     today_pool = list(today_raw)
     today_rare = [r for r in today_raw if r["action"].startswith(RARE_SKILLS)]
     today_pool += today_rare * (OVERSAMPLE - 1)
-    # Match initial vault-planting dose across solo (4 items/batch from today)
-    # and 50/50 replay (2 items/batch from today) so all 4 rules plant new
-    # codes with ~6 gradient updates per code.
+    # Match initial vault-planting dose across solo nights (2 items/batch from
+    # today) and replay nights (1 item/batch from today) so all 4 rules plant new
+    # codes with about the same number of gradient updates per code (Amendment 11).
     vault_repeat = VAULT_REPEAT_MIXED if has_replay else VAULT_REPEAT_SOLO
     # Typed codes of both kinds get the planting-dose repeat (Amendment 8).
     today_vaults = [r for r in today_raw if r["action"].startswith(("open_vault(", "trade("))]
@@ -460,6 +462,17 @@ if args.part == "train":
         replay_pool += replay_rare * (OVERSAMPLE - 1)
         # Replayed vault rows stay at their natural 1x rate: boosting them would make
         # raw replay rehearse old codes harder than plain "replay past data" does.
+
+    # Rehearsal (Amendment 11): tonight's code-free teacher rows, drawn without
+    # replacement with a seed of (seed, day) only, so every arm gets the same rows
+    # in the same order.
+    with open(REHEARSAL_FILE) as f:
+        rehearsal_lines = f.readlines()
+    rehearsal_rng = random.Random(f"rehearsal-{args.seed}-{day}")
+    rehearsal_pool = [dict(json.loads(line), replayed=False)
+                      for line in rehearsal_rng.sample(rehearsal_lines, REHEARSAL_PER_BATCH * BATCHES)]
+    del rehearsal_lines
+    metrics["rehearsal_rows"] = len(rehearsal_pool)
 
     metrics["today_raw_rows"] = len(today_raw)
     metrics["replayed_raw_rows"] = len(replay_raw)
@@ -502,7 +515,10 @@ if args.part == "train":
 
     today_examples = [tokenize(r) for r in today_pool]
     replay_examples = [tokenize(r) for r in replay_pool]
-    all_examples = today_examples + replay_examples
+    rehearsal_examples = [tokenize(r) for r in rehearsal_pool]
+    if any(e["code_to"] > e["code_from"] or e["screen_codes"] for e in rehearsal_examples):
+        raise SystemExit("a rehearsal row holds a code: the rehearsal set must be code-free")
+    all_examples = today_examples + replay_examples + rehearsal_examples
     longest = max(len(e["ids"]) for e in all_examples)
     longest_answer = max(len(e["targets"]) for e in all_examples)
     MAX_LENGTH = ((longest + 31) // 32) * 32
@@ -546,7 +562,9 @@ if args.part == "train":
     metrics["code_rows_scored_for_surprisal"] = len(surprisal_cache)
     release_memory()
 
-    stream_rng = random.Random(f"stream-{args.seed}-{day}-{args.rule}")
+    # Day 1 is the same night under every rule (Amendment 11: the rule is left out of
+    # the day-1 seed, as in select_games), so day-1 adapters are identical across rules.
+    stream_rng = random.Random(f"stream-{args.seed}-1" if day == 1 else f"stream-{args.seed}-{day}-{args.rule}")
     today_stream = ShuffledStream(today_examples, stream_rng)
     replay_stream = ShuffledStream(replay_examples, stream_rng) if has_replay else None
 
@@ -559,11 +577,16 @@ if args.part == "train":
     # prediction (own exposures, other codes, same vault/merchant, code-free updates).
     batch_log = open(f"{run_folder}/batches.jsonl", "w")
     for b in range(BATCHES):
+        # Amendment 11: 2 rehearsal rows, then 2 episodic rows (2 from today, or 1
+        # from today and 1 replayed on replay nights).
+        rehearsal = rehearsal_examples[b * REHEARSAL_PER_BATCH:(b + 1) * REHEARSAL_PER_BATCH]
+        episodic = BATCH_SIZE - REHEARSAL_PER_BATCH
         if replay_stream is not None:
-            half = BATCH_SIZE // 2
-            batch = today_stream.take(half) + replay_stream.take(BATCH_SIZE - half)
+            half = episodic // 2
+            batch = today_stream.take(half) + replay_stream.take(episodic - half)
         else:
-            batch = today_stream.take(BATCH_SIZE)
+            batch = today_stream.take(episodic)
+        batch = batch + rehearsal
         for e in batch:
             if not e["replayed"] and e["action"].startswith(("open_vault(", "trade(")):
                 today_vault_updates[e["action"]] += 1

@@ -1,8 +1,8 @@
-# Checks on the seed-0 pilot (Amendment 9), from the volume's results/pilot/exp0.
-#   python pilot_checks.py /workspace-global/results/pilot/exp0
-# 1. fp32 parity (raw_best day 1 trained twice: bf16 as always, and fp32):
-#    |train loss of the last 200 batches| differs by <= 0.02, the test mean by
-#    <= 1.5 achievements, and the mean day-1 hidden typed gain by <= 0.5 nats.
+# Checks on a seed-0 pilot (Amendments 9-11), from the volume's results/<pilot>/exp0.
+#   python pilot_checks.py /workspace-global/results/pilot2/exp0
+# 1. fp32 parity (raw_best day 1 trained twice: bf16 as always, and fp32), reported
+#    only (Amendment 11): the train loss of the last 200 batches, the test mean and
+#    the mean day-1 hidden typed gain, bf16 against fp32.
 # 2. Selection lift, in every best arm, day and stratum: mean selection score of
 #    the 2 kept games minus the mean of all 4 played (= half the gap between the
 #    kept and dropped pairs). Valid if its mean is >= 0.75 points and the kept
@@ -14,11 +14,16 @@
 #    one role only; uptake (Amendment 10): in each arm, pooled over days 1-5, the
 #    typed hidden codes' mean planting-night gain over day 0 is at least 3 nats
 #    above the unseen codes' mean, and on each day, pooled over the 4 arms, it is
-#    above 0; and no skill collapse: every arm's test mean on days 1-5 is at least
-#    half the day-0 test mean. Day-5 P(verb) on probe screens is reported only.
+#    above 0.
+# 4. No skill collapse (Amendment 11), with the day-0 agent's score S0 on the 8
+#    fixed day-0 worlds (18.0): in every arm, the current model on those same
+#    worlds scores >= 0.60 S0 on every night 1-5 and >= 2/3 S0 on night 5, and
+#    the test mean on that night's own world is >= 0.50 S0 on every night.
+# 5. Routing (Amendment 11): on night 5, in every arm and for each verb, the median
+#    P(verb) on typed hidden probe screens is >= 0.70.
 # Exit code 1 if a gate fails.
-# Checks 1 and 3 are gates: if one fails, Phase 2 does not start as designed and
-# the design is revisited in a further amendment. Check 2 is reported only.
+# Checks 3, 4 and 5 are gates: if one fails, Phase 2 does not start as designed
+# and the design is revisited in a further amendment. Checks 1 and 2 are reported.
 # Prints PASS/FAIL lines and writes pilot_checks.json next to the runs.
 
 import json
@@ -54,8 +59,7 @@ d_loss = abs(bf["loss"] - fp["loss"])
 d_test = abs(bf["test"] - fp["test"])
 d_gain = abs(bf["gain"] - fp["gain"])
 parity = d_loss <= 0.02 and d_test <= 1.5 and d_gain <= 0.5
-ok_all &= parity
-print(f"[{'PASS' if parity else 'FAIL'}] fp32 parity: loss {bf['loss']} vs {fp['loss']} (|d| {d_loss:.4f} <= 0.02), "
+print(f"[report] fp32 parity (Amendment 9 tolerances {'met' if parity else 'not met'}): loss {bf['loss']} vs {fp['loss']} (|d| {d_loss:.4f} <= 0.02), "
       f"test {bf['test']} vs {fp['test']} (|d| {d_test:.2f} <= 1.5), "
       f"day-1 hidden typed gain {bf['gain']:.3f} vs {fp['gain']:.3f} (|d| {d_gain:.3f} <= 0.5)")
 results["fp32_parity"] = {"bf16": bf, "fp32": fp, "pass": parity}
@@ -117,13 +121,14 @@ for arm in arms:
             problems.append(f"{arm} day {day}: no typed hidden or no unseen code planted")
         if day == 5:
             for verb in ("open_vault", "trade"):
-                p_verb = sorted(2.718281828459045 ** -scored[c]["verb_nats"] for c in scored
+                p_verb = sorted(2.718281828459045 ** scored[c]["verb_nats"] for c in scored
                                 if c in day0 and day0[c]["role"] == "typed" and day0[c]["visibility"] == "hidden"
                                 and day0[c]["verb"] == verb and "verb_nats" in scored[c])
                 if p_verb:
                     routing[f"{arm}/{verb}"] = {"mean": mean(p_verb), "median": p_verb[len(p_verb) // 2],
                                                 "codes": len(p_verb)}
-        skill[f"{arm}/day{day}"] = read(arm, day, "test")["test_mean"]
+        test = read(arm, day, "test")
+        skill[f"{arm}/day{day}"] = {"day0_worlds": test["day0_test_mean"], "own_world": test["test_mean"]}
 ledger_ok = ledger_ok and not problems
 # Uptake (Amendment 10): per arm, pooled over days 1-5 (20 typed hidden codes against
 # 10 unseen), at least 3 nats; and on each day, pooled over the 4 arms, above 0.
@@ -132,25 +137,31 @@ per_arm = {arm: mean([x for m in margins if m["arm"] == arm for x in m["typed"]]
 per_day = {day: mean([x for m in margins if m["day"] == day for x in m["typed"]])
            - mean([x for m in margins if m["day"] == day for x in m["unseen"]]) for day in range(1, 6)}
 uptake_ok = bool(margins) and all(v >= 3.0 for v in per_arm.values()) and all(v > 0.0 for v in per_day.values())
-skill_ok = all(v >= 0.5 * day0_test for v in skill.values())
+skill_ok = all(v["day0_worlds"] >= 0.60 * day0_test and v["own_world"] >= 0.50 * day0_test for v in skill.values())
+skill_ok = skill_ok and all(skill[f"{arm}/day5"]["day0_worlds"] >= 2 / 3 * day0_test for arm in arms)
+routing_ok = len(routing) == 2 * len(arms) and all(v["median"] >= 0.70 for v in routing.values())
 for name, passed, detail in (("ledger complete, one role per code", ledger_ok, "; ".join(problems[:5]) or "ok"),
                              ("typed hidden uptake: >= 3 nats above unseen per arm, > 0 per day", uptake_ok,
                               "per arm " + ", ".join(f"{k} {v:.2f}" for k, v in per_arm.items())
                               + "; per day " + ", ".join(f"{k} {v:.2f}" for k, v in per_day.items())),
-                             ("no skill collapse (test mean >= half of day 0)", skill_ok,
-                              f"day 0 {day0_test}, lowest {min(skill.values()) if skill else 'none'}")):
+                             ("no skill collapse (day-0 worlds >= 0.60 S0 nightly, >= 2/3 S0 on night 5; "
+                              "own world >= 0.50 S0)", skill_ok,
+                              f"S0 {day0_test}; lowest on day-0 worlds {min(v['day0_worlds'] for v in skill.values())}, "
+                              f"on own worlds {min(v['own_world'] for v in skill.values())}"),
+                             ("routing: night-5 median P(verb) >= 0.70 in every arm and verb", routing_ok,
+                              ", ".join(f"{k} {v['median']:.3f}" for k, v in routing.items()))):
     print(f"[{'PASS' if passed else 'FAIL'}] {name}: {detail}")
-ok_all &= ledger_ok and uptake_ok and skill_ok
+ok_all &= ledger_ok and uptake_ok and skill_ok and routing_ok
 for k, v in routing.items():
-    print(f"       routing (reported): day-5 P(verb) on typed hidden probe screens, {k}: "
+    print(f"       routing detail: day-5 P(verb) on typed hidden probe screens, {k}: "
           f"mean {v['mean']:.3f}, median {v['median']:.3f} over {v['codes']} codes")
 results["routing_day5"] = routing
 results["integrity"] = {"problems": problems, "uptake_per_arm": per_arm, "uptake_per_day": per_day,
                         "skill": skill, "day0_test_mean": day0_test,
-                        "pass": ledger_ok and uptake_ok and skill_ok}
+                        "pass": ledger_ok and uptake_ok and skill_ok and routing_ok}
 results["gates_pass"] = ok_all
 
 json.dump(results, open(os.path.join(root, "pilot_checks.json"), "w"), indent=1)
-print("PILOT GATES (fp32 parity, integrity):", "PASS" if ok_all else "FAIL")
+print("PILOT GATES (integrity, skill, routing):", "PASS" if ok_all else "FAIL")
 print("selection lift (reported):", "PASS" if lift_ok else "below the bar")
 sys.exit(0 if ok_all else 1)

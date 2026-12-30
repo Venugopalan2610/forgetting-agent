@@ -919,3 +919,96 @@ rules were judged sound and stay unchanged.
 7. **Dose models 1A and 1B (exploratory).** For a code not trained so far, nights since its last target
    update is now 0, and a new indicator, ever trained, is added. This keeps a never-trained code's flat
    trajectory off the slope of decay after training.
+
+## Amendment 11 (after pilot 1, before pilot 2, 2026-12-30): nightly skill rehearsal and fixes
+
+The seed-0 pilot (commit 26dc2ae; pod 43jp5px1iotekv, about $5.30) ran to the end: 20 arm-nights,
+day 0 and the fp32 parity night, every one marked done, and the cross-host check gave an identical
+file. Two gates failed, so by Amendment 9 section 6.2 Phase 2 did not start. This amendment fixes the
+causes, after Gemini's ninth review, each point checked against the code and data. No Phase 2 secret
+has been trained on or measured. Pilot 1's numbers enter no confirmatory test.
+
+### 1. What pilot 1 showed
+
+1. **The agent lost its play skill within a few nights.** On the 8 fixed day-0 worlds (day-0 agent:
+   18.0), nights 1-5 gave naive-best 13.6, 10.5, 6.4, 1.0, 0.5; naive-random 7.3, 1.6, 2.3, 1.3, 0.6;
+   raw-best 19.5, 12.6, 8.8, 5.4, 6.0; raw-random 16.6, 9.4, 6.1, 6.5, 5.4. Most test games ended in death
+   by nights 3-4. Median P(`open_vault("`) on typed hidden probe screens on night 5: about 1e-4 in
+   naive-best and 0.33 in naive-random, 0.99 in both raw arms; trade stayed at 0.5-1.0. The smoke run of
+   28 Dec (code before Amendment 9) showed the same decline (raw-best 18.0, 12.0, 6.1), so it does not
+   come from Amendments 9-10.
+2. **What worked.** The ledger was complete; typed hidden codes gained 25.7-27.4 nats over unseen codes
+   in every arm, and every night was positive; selection lift was 2.16 points in best arms (kept pair
+   above the dropped pair in 90% of strata), 0.28 in random arms.
+3. **fp32 parity** (raw-best night 1): train loss over the last 200 batches 0.0619 (bf16) against
+   0.0383 (fp32); test mean 17.5 against 18.5; mean day-1 hidden typed gain 36.11 against 37.95 nats.
+   Two bf16 nights that differed only in batch order differed by 0.31 nats and 0.005 in loss.
+4. A reporting bug: `pilot_checks.py` printed P(verb) as exp(-verb_nats); `verb_nats` is a
+   log-probability, so the values above 1 it printed were inverted. Fixed (section 4).
+
+### 2. Causes found in the code and data
+
+1. **Oversampling the day-0 agent never had.** `night.py` repeated place, sleep and make rows 5 times
+   ("as on day 0"), but the day-0 agent (`correction.sh`, `train_bc.py` default) was trained with no
+   repeats. Each night moved the agent toward a different action mix from the one it learned.
+2. **Narrow, self-generated training.** Each night trained 1,000 batches of 4 at a constant 2e-4 only
+   on rows from the agent's own 8 kept games. On night 1, two arms trained on the same 8 games with
+   only the batch order changed ended 13.6 and 19.5 on the day-0 worlds. Eight games do not hold the
+   survival and recovery situations the day-0 agent learned from 81,497 rows, and errors build up
+   from night to night.
+3. **Day 1 was not the same night under every rule.** `night.py` states that day 1 is identical
+   under all rules (no replay exists yet), and game selection follows that, but the training order's
+   seed included the rule, so day-1 adapters differed between rules.
+4. **The code-free skill set leans against opening vaults.** In `data/scrubbed_skill_train.jsonl`,
+   2,738 of 62,494 rows have a vault next to the agent and none of them opens it: scrubbing removed
+   every open_vault row and every locked-vault screen, leaving only rows after the vault was opened.
+   Each row is correct, but together they teach "next to a vault, do not open it". This also explains
+   Phase 1's fall in P(`open_vault("`) at 2e-4 (Amendment 9, section 1.4) while trade held; Phase 1's
+   results are unchanged.
+
+### 3. The fix (replaces the nightly training of Amendment 8 section 4 and `night.py`)
+
+1. **Rehearsal.** Every batch is 2 rehearsal rows and 2 episodic rows (2 from today on nights without
+   replay; 1 from today and 1 replayed on replay nights, keeping the 50/50 ratio). Still 1,000
+   batches of 4 at a constant 2e-4. The rehearsal rows are 2,000 rows drawn each night without
+   replacement from `data/rehearsal_skill_train.jsonl`, seeded by (seed, night) only, so every arm on
+   a night trains on the same rehearsal rows in the same positions. The rehearsal set is
+   `scrubbed_skill_train.jsonl` without the 2,738 vault-adjacent rows (`make_rehearsal.py`; 59,756 rows,
+   SHA-256 d94e9efe...bcce; the source's SHA-256 a2c28ca8...e413, both checked on every pod).
+   Rehearsal rows are code-free, so the batch log counts them as code-free rows (the law's k_free).
+   The learning rate stays at 2e-4: the frozen law's uptake scale (lr / 2e-4)^kappa is exactly 1
+   there.
+2. **No oversampling** (OVERSAMPLE = 1).
+3. **Code dose.** With half of each batch now rehearsal and no oversampling, typed codes are repeated
+   3 times on nights without replay and 6 times on replay nights (was 2 and 4), for about 5 target
+   updates per code on its planting night, close to pilot 1. Pilot 2 reports the measured counts.
+4. **Day 1 identical under every rule.** The training order on day 1 is seeded by (seed, day) only.
+   `agent_runner.sh` checks that every arm with the same selection holds the same day-1 adapter, and
+   stops if not.
+5. **Not done:** dropping the steps of kept games that lead to a death or a loop block. Random arms
+   die more, so dropping those steps would make random a partly filtered arm and confound H3. Lowering
+   the learning rate: it moves the run away from where the frozen law was fitted.
+
+### 4. Pilot 2 and its gates (replace Amendment 9 section 6.2 and Amendment 10 points 1-2)
+
+Pilot 2 runs exactly as pilot 1 (Amendment 9 section 6.1), under this commit, into
+`results/pilot2`. `pilot_checks.py` gates, with S0 the day-0 agent's score on the 8 fixed day-0 worlds:
+1. **Integrity**, as Amendment 10 point 2 (ledger complete; uptake per arm >= 3 nats above unseen;
+   every day above 0).
+2. **No skill collapse:** in every arm, the score on the 8 fixed day-0 worlds is >= 0.60 S0 on every
+   night 1-5 and >= 2/3 S0 on night 5, and the test mean on that night's own world is >= 0.50 S0 on
+   every night.
+3. **Routing:** on night 5, in every arm and for each verb, the median P(verb) on typed hidden probe
+   screens is >= 0.70. A median is used because pilot 1 showed real collapse moves the median, while a
+   few odd screens move only the mean (Amendment 10 point 4, which this replaces).
+4. **fp32 parity is reported only.** Phase 1's law and the day-0 agent were fitted and trained in
+   bf16, and every arm trains in bf16, so a bf16-against-fp32 offset is shared by all arms; switching to
+   fp32 would move Phase 2 away from the law's conditions and cost about 15% more. The gap is reported.
+If a gate fails, Phase 2 does not start, and the design is revisited in a further amendment.
+`power_sim.py` runs on pilot 2 only after its gates pass, unchanged.
+
+### 5. Budget
+
+Balance after pilot 1 and its analysis pod: about $169.8. Pilot 2: about $6. Phase 2, seeds 1-3:
+$91-102 at host speed 1.0, $136-148 at 1.5, plus the $8 reserve. That leaves room for about one more
+pilot before 3 seeds can no longer be covered at speed 1.5.
