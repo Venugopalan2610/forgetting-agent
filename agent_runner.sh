@@ -146,8 +146,10 @@ for DAY in $(seq 1 "$LAST_DAY"); do
         # Day 1 is the same night under every rule (Amendment 11): every arm with
         # the same selection must hold the same day-1 adapter.
         for SEL in best random; do
+            MATCHING=$(for ARM in "${ARMS[@]}"; do [[ "$ARM" == *_"$SEL" ]] && echo "$ARM"; done | wc -l)
+            [[ "$MATCHING" -eq 0 ]] && continue
             HASHES=$(for ARM in "${ARMS[@]}"; do [[ "$ARM" == *_"$SEL" ]] && grep ' lora.pt$' "runs/exp$SEED/$ARM/day1/DONE" | cut -d' ' -f1; done | sort -u)
-            if [[ $(echo "$HASHES" | grep -c .) -gt 1 ]]; then
+            if [[ $(echo "$HASHES" | grep -c .) -ne 1 ]]; then
                 echo "FAILED: day-1 adapters differ across rules for $SEL selection"
                 exit 1
             fi

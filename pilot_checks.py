@@ -18,7 +18,8 @@
 # 4. No skill collapse (Amendment 11), with the day-0 agent's score S0 on the 8
 #    fixed day-0 worlds (18.0): in every arm, the current model on those same
 #    worlds scores >= 0.60 S0 on every night 1-5 and >= 2/3 S0 on night 5, and
-#    the test mean on that night's own world is >= 0.50 S0 on every night.
+#    the test mean on each night's own world, averaged over nights 1-5, is >= 0.50 S0,
+#    with >= 0.40 S0 on every night (Amendment 12).
 # 5. Routing (Amendment 11): on night 5, in every arm and for each verb, the median
 #    P(verb) on typed hidden probe screens is >= 0.70.
 # Exit code 1 if a gate fails.
@@ -137,7 +138,11 @@ per_arm = {arm: mean([x for m in margins if m["arm"] == arm for x in m["typed"]]
 per_day = {day: mean([x for m in margins if m["day"] == day for x in m["typed"]])
            - mean([x for m in margins if m["day"] == day for x in m["unseen"]]) for day in range(1, 6)}
 uptake_ok = bool(margins) and all(v >= 3.0 for v in per_arm.values()) and all(v > 0.0 for v in per_day.values())
-skill_ok = all(v["day0_worlds"] >= 0.60 * day0_test and v["own_world"] >= 0.50 * day0_test for v in skill.values())
+# Amendment 12: the own-world test draws 8 new maps a night, so it is pooled over
+# nights 1-5 per arm (>= 0.50 S0), with a nightly floor of 0.40 S0.
+own_pooled = {arm: mean([skill[f"{arm}/day{d}"]["own_world"] for d in range(1, 6)]) for arm in arms}
+skill_ok = all(v["day0_worlds"] >= 0.60 * day0_test and v["own_world"] >= 0.40 * day0_test for v in skill.values())
+skill_ok = skill_ok and all(v >= 0.50 * day0_test for v in own_pooled.values())
 skill_ok = skill_ok and all(skill[f"{arm}/day5"]["day0_worlds"] >= 2 / 3 * day0_test for arm in arms)
 routing_ok = len(routing) == 2 * len(arms) and all(v["median"] >= 0.70 for v in routing.values())
 for name, passed, detail in (("ledger complete, one role per code", ledger_ok, "; ".join(problems[:5]) or "ok"),
@@ -145,9 +150,10 @@ for name, passed, detail in (("ledger complete, one role per code", ledger_ok, "
                               "per arm " + ", ".join(f"{k} {v:.2f}" for k, v in per_arm.items())
                               + "; per day " + ", ".join(f"{k} {v:.2f}" for k, v in per_day.items())),
                              ("no skill collapse (day-0 worlds >= 0.60 S0 nightly, >= 2/3 S0 on night 5; "
-                              "own world >= 0.50 S0)", skill_ok,
+                              "own world >= 0.50 S0 over nights 1-5, >= 0.40 S0 nightly)", skill_ok,
                               f"S0 {day0_test}; lowest on day-0 worlds {min(v['day0_worlds'] for v in skill.values())}, "
-                              f"on own worlds {min(v['own_world'] for v in skill.values())}"),
+                              f"on own worlds {min(v['own_world'] for v in skill.values())} nightly, "
+                              f"{min(own_pooled.values()):.2f} pooled"),
                              ("routing: night-5 median P(verb) >= 0.70 in every arm and verb", routing_ok,
                               ", ".join(f"{k} {v['median']:.3f}" for k, v in routing.items()))):
     print(f"[{'PASS' if passed else 'FAIL'}] {name}: {detail}")

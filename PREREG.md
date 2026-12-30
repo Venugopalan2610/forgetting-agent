@@ -1012,3 +1012,32 @@ If a gate fails, Phase 2 does not start, and the design is revisited in a furthe
 Balance after pilot 1 and its analysis pod: about $169.8. Pilot 2: about $6. Phase 2, seeds 1-3:
 $91-102 at host speed 1.0, $136-148 at 1.5, plus the $8 reserve. That leaves room for about one more
 pilot before 3 seeds can no longer be covered at speed 1.5.
+
+## Amendment 12 (before pilot 2, 2026-12-30): changes from Gemini review 10
+
+Gemini's tenth review read commit c97fcba (Amendment 11). Each point was checked against the code before
+it was accepted. Nothing has run since pilot 1. Amendment 11's training changes, rehearsal set and dose
+were judged sound and stay unchanged.
+
+1. **Raw replay's re-deposit in the power simulation (blocking, fixed).** `power_sim.py` added, on each
+   raw replay night t, a re-deposit of 1/n(t) of the planting deposit (n(t) = replayable days before t),
+   as review 6 specified. But a replayed code gets far fewer updates than on its planting night: 1 replay
+   row per batch, drawn from a sample of every replayable earlier day, against 3 or 6 copies of each
+   typed row on the planting night. By `night.py`'s numbers that is about 1/(6 n(t)) of the planting
+   dose, and the old formula let simulated raw-replay gains grow above their planting value, which
+   would also have inflated the raw arms' simulated noise against the pilot's. The re-deposit is now
+   K / n(t) of the planting deposit, with K measured from the pilot's own raw arms before anything else
+   is simulated: the mean, over (typed code, night t after its planting day), of n(t) times the code's
+   replay updates on night t over its planting-night updates. K is reported. This is fixed before
+   pilot 2 exists; nothing else in the simulation changes.
+2. **Own-world skill gate pooled (replaces part of Amendment 11 section 4 point 2).** Each night's
+   own-world test draws 8 new maps, and on day 5 (renames and recipe changes) a healthy agent's 8-game
+   mean varies enough to fail a nightly bar by chance. Now: in every arm, the own-world test mean
+   averaged over nights 1-5 is >= 0.50 S0, and every arm-night is >= 0.40 S0. The gates on the 8 fixed
+   day-0 worlds (>= 0.60 S0 every night, >= 2/3 S0 on night 5) stay: those worlds are the same every
+   night, so they carry no map-draw noise.
+3. **The day-1 adapter check cannot pass on nothing.** `agent_runner.sh` now stops if, for a selection
+   that has arms, the number of distinct day-1 adapter hashes is anything but exactly 1 (it used to
+   pass when it found none).
+4. A comment in `night.py` now gives the true order within a batch (episodic rows, then rehearsal
+   rows); the order does not change the loss.

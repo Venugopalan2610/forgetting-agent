@@ -577,8 +577,8 @@ if args.part == "train":
     # prediction (own exposures, other codes, same vault/merchant, code-free updates).
     batch_log = open(f"{run_folder}/batches.jsonl", "w")
     for b in range(BATCHES):
-        # Amendment 11: 2 rehearsal rows, then 2 episodic rows (2 from today, or 1
-        # from today and 1 replayed on replay nights).
+        # Amendment 11: 2 episodic rows (2 from today, or 1 from today and 1
+        # replayed on replay nights), then 2 rehearsal rows.
         rehearsal = rehearsal_examples[b * REHEARSAL_PER_BATCH:(b + 1) * REHEARSAL_PER_BATCH]
         episodic = BATCH_SIZE - REHEARSAL_PER_BATCH
         if replay_stream is not None:

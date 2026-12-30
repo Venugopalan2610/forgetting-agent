@@ -190,6 +190,35 @@ for r, source, replay_free in ((0, "naive", False), (1, "raw", False), (2, "raw"
     U1[r] = float(np.mean(values))
 log("one night's mean interference U1: " + ", ".join(f"{RULE_NAMES[r]} {U1[r]:.3f}" for r in range(4)))
 
+# Size of a raw replay re-deposit (Amendment 12, Gemini review 10): on a replay
+# night t, a replayed code gets far fewer updates than on its planting night (1
+# replay row per batch, spread over every replayable earlier day). Measured from
+# the pilot's raw arms: K = mean over (code, night t > its planting day) of
+# n(t) * (replay updates of the code on night t) / (its planting-night updates),
+# with n(t) = replayable days before t. A re-deposit on night t is then K / n(t)
+# of the planting deposit.
+ratios = []
+for sel in ("best", "random"):
+    arm = f"raw_{sel}"
+    counts = {}
+    for t in range(1, PILOT_DAYS + 1):
+        for line in open(os.path.join(PILOT, "runs", "exp0", arm, f"day{t}", "batches.jsonl")):
+            for action, replayed, masked, _ in json.loads(line)["actions"]:
+                m = CODE.search(action)
+                if m is None or masked:
+                    continue
+                key = (m.group(1), t, bool(replayed))
+                counts[key] = counts.get(key, 0) + 1
+    for c in typed:
+        d = info[c]["code_day"]
+        planted = counts.get((c, d, False), 0)
+        if d in NEVER_REPLAYED or planted == 0:
+            continue
+        for t in range(d + 1, PILOT_DAYS + 1):
+            ratios.append(replayable_before(t) * counts.get((c, t, True), 0) / planted)
+REPLAY_K = float(np.mean(ratios)) if ratios else 0.0
+log(f"raw replay re-deposit: K = {REPLAY_K:.4f} of the planting deposit x 1/n(t), from {len(ratios)} (code, night) pairs")
+
 
 def base(theta, u, lag):
     return RHO + (1 - RHO) * np.exp(-theta * u * lag)
@@ -200,7 +229,7 @@ def omega(theta, rule, d, lag):
     w = base(theta, U1[rule], lag)
     if rule == 1 and d not in NEVER_REPLAYED:
         for j in range(1, lag + 1):
-            w = w + base(theta, U1[rule], lag - j) / replayable_before(d + j)
+            w = w + REPLAY_K * base(theta, U1[rule], lag - j) / replayable_before(d + j)
     return w
 
 
@@ -383,7 +412,7 @@ def simulate(rows, seeds, effect):
         add = rows["raw_replay"] & (lag >= j)
         if add.any():
             later = rows["d"][add] + j
-            w[add] = w[add] + base(theta[add], rows["u1"][add], lag[add] - j) / REPLAYABLE_BEFORE[later]
+            w[add] = w[add] + REPLAY_K * base(theta[add], rows["u1"][add], lag[add] - j) / REPLAYABLE_BEFORE[later]
     # Amplitudes per (seed, rule, day, stratum, verb, selection).
     amp = np.zeros((seeds, 4, DAYS + 1, 4, 2, 2))
     for s in range(seeds):
@@ -443,6 +472,7 @@ def analyse(rows, y):
 # ---------------------------------------------------------------- runs ----
 
 results = {"inputs": {"U1": {RULE_NAMES[r]: U1[r] for r in range(4)}, "omega_bar_hidden": omega_bar_hidden,
+                      "replay_k": REPLAY_K,
                       "lag0_centring": {f"{RULE_NAMES[r]}/{v}": s for (r, v), s in centre.items()},
                       "sigma2_plant": sigma2_plant, "phi_plant": [phi_plant_raw, phi_plant],
                       "sigma2_night": sigma2_night, "phi_night": [phi_night_raw, phi_night],
