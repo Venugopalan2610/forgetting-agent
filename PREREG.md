@@ -1041,3 +1041,68 @@ were judged sound and stay unchanged.
    pass when it found none).
 4. A comment in `night.py` now gives the true order within a batch (episodic rows, then rehearsal
    rows); the order does not change the loss.
+
+## Amendment 13 (after pilot 2, 2026-12-30): a skill-collapse diagnostic, before any further design change
+
+Pilot 2 (commit 48f35a8; pod e7mx9l6utbvy8q) was stopped by hand after night 2, having failed its skill
+gate on night 1; about $3.20. Its mechanics passed: rehearsal set hash, cross-host check, day-1
+adapters byte-identical across rules (one hash per selection), 3-6 updates per code on its planting
+night. Scores on the 8 fixed day-0 worlds (day-0 agent 18.0), nights 1 and 2: naive-best 12.25, 6.38;
+naive-random 10.25, 7.38; raw-best 12.25, 2.62; raw-random 10.25, 11.25. The fp32 parity night (raw-best
+night 1, only the precision changed) scored 17.5; in pilot 1 the same comparison gave 19.5 (bf16)
+against 18.9 (fp32), and two night-1 batch orders of the same 8 games gave 13.6 against 19.5. This
+amendment follows Gemini's eleventh review, checked against the code. It changes no part of the
+Phase 2 design; it registers a diagnostic, run on development seed 0 only, whose result decides the
+next amendment. No number from it enters a confirmatory test.
+
+### 1. The working explanation
+
+Half-batch rehearsal did not stop the decline, and one night lands anywhere from about 10 to 19.5 under
+tiny changes. The day-0 agent was trained (`train_bc.py --cosine`) with batches of 4 accumulated to 8,
+a 3% warm-up and a cosine decay to 5% of 2.5e-4. Each night instead starts a fresh AdamW at a constant
+2e-4 with batches of 4, no warm-up, for 1,000 steps, and keeps the last step's weights. The working
+explanation is that each night pushes too hard, not mainly that it trains on the wrong rows.
+Phase 1 agrees: on code-free rows alone, P(`open_vault("`) held at 0.99 over 4,800 batches at 5e-5 and
+fell to 0.50 at 2e-4.
+
+### 2. The diagnostic (`diag_collapse.sh`, new opt-in flags in `night.py`)
+
+Each setting starts from the day-0 agent and runs naive-best and naive-random for 3 nights (play,
+train, then the test on the 8 fixed day-0 worlds only; no score part), plus a second batch order of
+naive-best's night 1 on the same games. Naive is the hardest case: no replay.
+- **S3:** pilot 2's mix with 250 batches a night at a constant 2e-4, typed-code repeats 12 and 24 (about
+  the same 5 updates per code).
+- **S1:** rehearsal rows only (4 per batch, no game rows), 1,000 batches at 2e-4; one arm, and its
+  replicate is the same rows in another order. A mechanism test: if S1 collapses, the step size alone
+  is enough to break the skill.
+- **S2:** pilot 2's mix, 1,000 batches at a constant 5e-5.
+The flags (`--rehearsal-per-batch`, `--vault-repeats`, `--lr-schedule`, `--warmup-frac`,
+`--stream-seed-suffix`, `--day0-worlds-only`) all default to training exactly as at 48f35a8. One RTX
+4090 at $0.89/hr, about 3.5 hours, about $3.10 at host speed 1.0 and $4.70 at 1.5. A warm-up plus cosine
+setting is not run now: a learning rate that changes within a night leaves the conditions under which
+the frozen law was fitted (constant rates), so it is the last resort.
+
+### 3. Pass bar and decision rule (fixed before any diagnostic number exists)
+
+A setting passes if, on the 8 fixed day-0 worlds, naive-best's night 1 and its replicate both score
+>= 15.5 and differ by <= 2.5, and night 3 scores >= 13.5 (0.75 of 18.0) in naive-best and, for S3 and
+S2, in naive-random.
+- If S3 passes, the next amendment adopts it: it keeps 2e-4, where the frozen law's learning-rate scale
+  is exactly 1, keeps 15 x 250 = 3,750 batches inside Phase 1's 4,800-batch range, and is the cheapest.
+- Else, if S2 passes, the next amendment adopts 5e-5. 5e-5 is one of Phase 1's fitted rates, so both
+  frozen laws apply through their (lr / 2e-4)^kappa scale. The primary law (kappa -0.315, fitted with the
+  8e-4 runs) and secondary forecast 1 (kappa -0.040, fitted without them) are both reported, unchanged.
+- If neither passes, no Phase 2 design is adopted; the results and S1 are reported and the design is
+  rethought, with warm-up and decay settings as the next candidates.
+S1 informs the explanation only; it cannot be adopted, since it trains no codes.
+Whatever is adopted must then pass a full pilot (Amendment 11 section 4 and Amendment 12 gates) before
+Phase 2 starts.
+
+### 4. Budget, corrected
+
+Balance $166.63. A healthy agent's games last longer, so pilot 2's arm-nights took about 20 minutes
+against pilot 1's 16, and Phase 2's cost rises with that. Estimates for 3 seeds: with S3 (250 batches),
+about 15.5 minutes an arm-night, about $92 at host speed 1.0 and $138 at 1.5; with S2 (1,000 batches),
+about $116 and $174. After the diagnostic (about $4) and one more full pilot (about $5-6), 3 seeds fit
+at speed 1.5 only with S3. With S2 they fit at speed 1.0 but not at 1.5: Lock 2's wallet gate and
+Amendment 8's step-down rule then decide.

@@ -92,6 +92,19 @@ parser.add_argument("--allow-nondeterministic", action="store_true",
 parser.add_argument("--play-batch", type=int, default=None)
 parser.add_argument("--fp32-train", action="store_true",
                     help="train without bf16 autocast (the pilot's fp32 parity night, Amendment 9)")
+# Collapse diagnostic only (Amendment 13, diag_collapse.sh). Every default leaves
+# training exactly as at commit 48f35a8.
+parser.add_argument("--rehearsal-per-batch", type=int, default=2,
+                    help="rehearsal rows per batch of 4; 4 = rehearsal only, no game rows")
+parser.add_argument("--vault-repeats", type=int, nargs=2, default=None, metavar=("SOLO", "MIXED"),
+                    help="typed-code repeats on nights without and with replay")
+parser.add_argument("--lr-schedule", choices=["constant", "cosine"], default="constant",
+                    help="cosine: linear warm-up over --warmup-frac of the night, then cosine to 5%% of lr")
+parser.add_argument("--warmup-frac", type=float, default=0.0)
+parser.add_argument("--stream-seed-suffix", default="",
+                    help="added to the training-order seed (a batch-order replicate)")
+parser.add_argument("--day0-worlds-only", action="store_true",
+                    help="test part: play only the 8 fixed day-0 worlds, not the night's own world")
 args = parser.parse_args()
 
 if args.day == 0 and args.part in ("play", "train"):
@@ -121,7 +134,9 @@ OVERSAMPLE = 1                 # Amendment 11: no repeats of place/sleep/make (t
 VAULT_REPEAT_SOLO = 3          # Amendment 11: ~5 updates/code when 2 items/batch come from today
 VAULT_REPEAT_MIXED = 6         # Amendment 11: ~5 updates/code when 1 item/batch comes from today (replay nights)
 REHEARSAL_FILE = "data/rehearsal_skill_train.jsonl"   # Amendment 11 (make_rehearsal.py)
-REHEARSAL_PER_BATCH = 2        # Amendment 11: 2 of every 4 rows are code-free teacher rows, same rows in every arm
+REHEARSAL_PER_BATCH = args.rehearsal_per_batch   # Amendment 11: 2 of every 4 rows are code-free teacher rows
+if args.vault_repeats is not None:
+    VAULT_REPEAT_SOLO, VAULT_REPEAT_MIXED = args.vault_repeats
 NEVER_REPLAYED = [2, 5, 8, 11, 14]
 REFERENCES = args.references or (1000 if args.day in (0, 15) else 200)
 LORA_RANK = 16
@@ -420,11 +435,15 @@ if args.part == "play":
 if args.part == "train":
     # ---- 3. Tonight's training set ----
 
-    with open(data_file_for(day)) as f:
-        today_raw = [dict(json.loads(line), replayed=False) for line in f]
+    rehearsal_only = REHEARSAL_PER_BATCH >= BATCH_SIZE
+    if rehearsal_only:
+        today_raw = []                 # diagnostic: no game rows, so no play part is needed
+    else:
+        with open(data_file_for(day)) as f:
+            today_raw = [dict(json.loads(line), replayed=False) for line in f]
 
     replay_raw = []
-    if args.rule != "naive" and day > 1:
+    if args.rule != "naive" and day > 1 and not rehearsal_only:
         earlier = []
         for d in range(1, day):
             if d in NEVER_REPLAYED:
@@ -472,6 +491,9 @@ if args.part == "train":
     rehearsal_pool = [dict(json.loads(line), replayed=False)
                       for line in rehearsal_rng.sample(rehearsal_lines, REHEARSAL_PER_BATCH * BATCHES)]
     del rehearsal_lines
+    if args.stream_seed_suffix:
+        # Diagnostic batch-order replicate: the same rehearsal rows in another order.
+        random.Random(f"rehearsal-order{args.stream_seed_suffix}").shuffle(rehearsal_pool)
     metrics["rehearsal_rows"] = len(rehearsal_pool)
 
     metrics["today_raw_rows"] = len(today_raw)
@@ -564,7 +586,8 @@ if args.part == "train":
 
     # Day 1 is the same night under every rule (Amendment 11: the rule is left out of
     # the day-1 seed, as in select_games), so day-1 adapters are identical across rules.
-    stream_rng = random.Random(f"stream-{args.seed}-1" if day == 1 else f"stream-{args.seed}-{day}-{args.rule}")
+    stream_rng = random.Random((f"stream-{args.seed}-1" if day == 1 else f"stream-{args.seed}-{day}-{args.rule}")
+                               + args.stream_seed_suffix)
     today_stream = ShuffledStream(today_examples, stream_rng)
     replay_stream = ShuffledStream(replay_examples, stream_rng) if has_replay else None
 
@@ -576,12 +599,28 @@ if args.part == "train":
     # Every code action in every batch, for the per-canary ledger and the Phase 2
     # prediction (own exposures, other codes, same vault/merchant, code-free updates).
     batch_log = open(f"{run_folder}/batches.jsonl", "w")
+    scheduled = args.lr_schedule != "constant" or args.warmup_frac > 0
+    warmup_batches = int(args.warmup_frac * BATCHES)
     for b in range(BATCHES):
+        if scheduled:
+            # Diagnostic only: linear warm-up, then cosine decay to 5% of the base lr
+            # (as train_bc.py --cosine); constant after warm-up if --lr-schedule constant.
+            if b < warmup_batches:
+                lr_now = LEARNING_RATE * (b + 1) / warmup_batches
+            elif args.lr_schedule == "cosine":
+                progress = (b - warmup_batches) / max(1, BATCHES - warmup_batches)
+                lr_now = LEARNING_RATE * (0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * progress)))
+            else:
+                lr_now = LEARNING_RATE
+            for group in optimizer.param_groups:
+                group["lr"] = lr_now
         # Amendment 11: 2 episodic rows (2 from today, or 1 from today and 1
         # replayed on replay nights), then 2 rehearsal rows.
         rehearsal = rehearsal_examples[b * REHEARSAL_PER_BATCH:(b + 1) * REHEARSAL_PER_BATCH]
         episodic = BATCH_SIZE - REHEARSAL_PER_BATCH
-        if replay_stream is not None:
+        if episodic == 0:
+            batch = []
+        elif replay_stream is not None:
             half = episodic // 2
             batch = today_stream.take(half) + replay_stream.take(episodic - half)
         else:
@@ -664,6 +703,9 @@ if args.part == "test":
         metrics["test_vaults_opened"] = metrics["day0_test_vaults_opened"]
         metrics["test_trades"] = metrics["day0_test_trades"]
         metrics["test_loop_blocks"] = metrics["day0_test_loop_blocks"]
+    elif args.day0_worlds_only:
+        metrics["test_achievements"] = []
+        metrics["test_mean"] = None
     else:
         test_seeds = [f"exp{args.seed}-test-day{day}-{k}" for k in range(TEST_GAMES)]
         worlds, _, failed_crafts, unreadable = play(test_seeds, record=False, target_day=day)
