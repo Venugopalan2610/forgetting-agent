@@ -8,7 +8,9 @@
 #
 # <law json>: phase1_law.json (primary) or phase1_law_no8e4.json (secondary).
 # [transient json]: phase1_transient.json, for the exploratory dip forecast.
-# <phase1_analysis.json>: for N-B's parameters and the Phase 1 range.
+# <phase1_analysis.json>: for N-B's parameters (Amendment 10: N-B is the shared
+# uptake model with every lambda = 0, its own parameters fitted on seeds 101-102 in
+# Phase 1 and frozen there; the same N-B for every forecast).
 #
 # Units per batch for code c (as fit_laws.py): self = unmasked rows typing c,
 # same = unmasked rows typing another code of c's key, cross = unmasked rows of
@@ -221,6 +223,19 @@ def evaluate(traces, label):
                 cohort.setdefault(k, []).append((st["obs"][j], mean[j]))
         if not obs:
             continue
+        # Share kept 3 nights after planting (Amendment 10, the same-key diagnostic):
+        # mean gain at lag 3 over mean gain at lag 0, measured and forecast, over the
+        # codes scored at both, pooled over arms.
+        lag0 = {(k[0], k[1]): v for k, v in cohort.items() if k[2] == 0}
+        lag3 = {(k[0], k[1]): v for k, v in cohort.items() if k[2] == 3}
+        both = [k for k in lag3 if k in lag0]
+        share = None
+        if both:
+            o0 = np.mean([x for k in both for x, _ in lag0[k]])
+            p0 = np.mean([y for k in both for _, y in lag0[k]])
+            o3 = np.mean([x for k in both for x, _ in lag3[k]])
+            p3 = np.mean([y for k in both for _, y in lag3[k]])
+            share = {"measured": float(o3 / o0), "forecast": float(p3 / p0)}
         obs, pred, null_b = np.array(obs), np.array(pred), np.array(null_b)
         groups = list(cohort.values())
         weights = np.array([len(g) for g in groups], dtype=float)
@@ -237,7 +252,8 @@ def evaluate(traces, label):
             "sse_null_a": float(np.sum(obs ** 2)),
             "sse_null_b": float(np.sum((obs - null_b) ** 2)),
             "coverage_90": float(np.mean(cover)),
-            "observations": int(len(obs))}
+            "observations": int(len(obs)),
+            "share_kept_lag3": share}
     log(f"{label}: " + json.dumps(result))
     return result
 

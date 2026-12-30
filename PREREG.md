@@ -866,3 +866,56 @@ Spent through Phase 1 and its analysis: about $12.3; balance $175.15 on 29 Dec 2
 | Reserve, untouched until Phase 2 ends | $8 | $8 |
 
 Seeds 4 and 5 run only by Lock 2. Amendment 8's step-down rule still applies before seed 1.
+
+## Amendment 10 (pre-pilot, 2026-12-30): changes from Gemini review 8
+
+Gemini's eighth review read commit fd5b801 (Amendment 9 and its code). Each point below was checked
+against the code before it was accepted. Nothing has run on a GPU since Amendment 9. Amendment 9's
+departures from the reviewed simulation recipe (`power_sim.py` choices a, b and e) and its three added
+rules were judged sound and stay unchanged.
+
+1. **Bug in the fp32 parity gate (blocking, fixed).** `pilot_checks.py` averaged all day-1 typed codes
+   on the hidden probe, visible and hidden alike, though Amendment 9 section 6.2 says hidden typed codes.
+   Visible codes barely move on the hidden probe, so the check was diluted about twice. It now keeps
+   codes with visibility hidden only. `pilot_checks.py` also now exits with code 1 when a gate fails, and
+   reads the four pilot arms from a fixed list, so a stray file in the folder cannot break it.
+2. **The uptake gate is pooled (replaces Amendment 9 section 6.2(b)'s uptake rule).** Checked on every
+   arm-night, the rule was 20 separate minimum tests on 4 typed hidden codes and 2 unseen codes each. A
+   random arm can skip a code's errand on one night, so a healthy pilot could fail it by chance. Now: in
+   each arm, pooled over days 1-5 (20 typed hidden codes against 10 unseen), the typed hidden codes' mean
+   planting-night gain over day 0 is at least 3 nats above the unseen codes' mean; and on each day,
+   pooled over the 4 arms, it is above 0. The ledger and skill parts of the gate are unchanged.
+3. **The cross-host check can no longer fail silently.** `agent_runner.sh` stops, keeping the log, if
+   that check's training does not produce an adapter (a missing data file, say), instead of reporting
+   "DIFFERS" and carrying on into a long run. A different hash from a run that did finish is still only
+   reported (Amendment 8 6.3).
+4. **Vault and merchant routing is reported, not gated.** Phase 1's fall in P(`open_vault("`) at 2e-4
+   came from 4,000 batches with no vault rows in the loss; every Phase 2 rule trains vault and merchant
+   rows every night. A mean gate would also be fragile: Phase 1 showed single screens near 0 even at
+   batch 0. And the verb's own probability cancels out of Delta-LL_rel, since a code and its references
+   are scored after the same verb prefix. `pilot_checks.py` reports the mean and median P(verb) on day 5
+   by arm and verb, on typed hidden probe screens.
+5. **What N-B means, in both phases.** Amendment 8 2.8 calls N-B "the tested law's own uptake with
+   every lambda set to 0". Phase 1 (`fit_laws.py`) used one N-B for every law: the uptake model that all
+   four laws share (alpha, kappa, M, sigma), with every lambda fixed at 0 and its own parameters fitted on
+   seeds 101-102. Those frozen parameters (in `frozen/phase1_analysis.json`) are N-B for every Phase 2
+   forecast (`predict_phase2.py`). This matches what was run; it is stated so the text and the code say
+   the same thing.
+6. **A declared diagnostic for same-key interference (Amendment 9 section 8.1; changes no forecast).**
+   Vault codes are keyed by stratum colour, so on any night the other vault codes are mostly of other
+   keys; all merchant codes share one key, so every other merchant row is same-key. The two laws
+   therefore disagree in a direction Phase 2 can see:
+   - the primary law (lambda_same ~0, lambda_cross 0.256) counts no interference from other merchant
+     rows, so a merchant code fades only from vault rows, while a vault code fades from merchant rows and
+     other colours' vault rows: merchant codes should keep at least as large a share of their
+     planting-night gain as vault codes;
+   - secondary forecast 1 (lambda_same 4.41, lambda_cross 0.139) counts every other merchant row
+     heavily: merchant codes should keep a clearly smaller share than vault codes.
+   Gemini's review said the primary law predicts similar interference from the two verbs; the
+   direction above, which follows from the keys' definitions, is the one declared. Reported: each verb's
+   measured share kept 3 nights after planting (mean gain at lag 3 over mean gain at lag 0, over codes
+   scored at both, pooled over arms), beside each forecast's own value for the same codes
+   (`predict_phase2.py`, `share_kept_lag3`).
+7. **Dose models 1A and 1B (exploratory).** For a code not trained so far, nights since its last target
+   update is now 0, and a new indicator, ever trained, is added. This keeps a never-trained code's flat
+   trajectory off the slope of decay after training.

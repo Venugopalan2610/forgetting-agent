@@ -82,7 +82,8 @@ echo "=== Same weights on this host as on the Phase 0 host (reported, Amendment 
 PHASE0_NK_SHA=76345d8298c04c795004711afa4bd0c4130183e4ec0e8c8934d32d42944b66fb
 rm -rf runs/p0_nk_here
 python -u train_bc.py --run-name p0_nk_here --data data/scrubbed_skill_train.jsonl \
-    --limit 2000 --validation-limit 32 --lr 2.5e-4 --cosine --bf16 --pad-to-batch > logs/cross_host.log 2>&1
+    --limit 2000 --validation-limit 32 --lr 2.5e-4 --cosine --bf16 --pad-to-batch > logs/cross_host.log 2>&1 \
+    && test -f runs/p0_nk_here/lora.pt || { echo "FAILED: the cross-host training did not run (log kept)"; cp logs/cross_host.log "$POD_LOGS/"; exit 1; }
 HERE=$(sha256sum runs/p0_nk_here/lora.pt | cut -d' ' -f1)
 python tensor_hash.py runs/p0_nk_here/lora.pt
 if [[ "$HERE" == "$PHASE0_NK_SHA" ]]; then echo "CROSS-HOST: PASS (identical file)"; else echo "CROSS-HOST: DIFFERS ($HERE)"; fi

@@ -237,21 +237,26 @@ for r in typed:
     r["s_prior"] = sum(b[1] for b in before)
     r["n_context"] = tonight[2] + sum(b[2] for b in before)
     last = [t for t in range(1, r["night"] + 1) if ledger.get((r["seed"], r["arm"], r["code"], t), [0])[0] > 0]
-    # Never trained so far: counted from the night before planting.
-    r["since_last"] = r["night"] - last[-1] if last else r["night"] - r["planted"] + 1
+    # Never trained so far (Amendment 10): 0 nights, with ever_trained = 0.
+    r["since_last"] = r["night"] - last[-1] if last else 0
+    r["ever_trained"] = 1 if last else 0
 codes = column(typed, "code")
 canary = np.array([f"{r['seed']}-{c}" for r, c in zip(typed, codes)])
 extra_1a = np.column_stack([np.log1p(column(typed, "n_today")), np.log1p(column(typed, "n_prior")),
-                            np.log1p(column(typed, "n_context")), column(typed, "since_last")])
+                            np.log1p(column(typed, "n_context")), column(typed, "since_last"),
+                            column(typed, "ever_trained")])
 extra_1b = np.column_stack([np.log1p(column(typed, "s_today")), np.log1p(column(typed, "s_prior")),
-                            np.log1p(column(typed, "n_context")), column(typed, "since_last")])
+                            np.log1p(column(typed, "n_context")), column(typed, "since_last"),
+                            column(typed, "ever_trained")])
 dose = {}
-for name, extra, labels in (("1A", extra_1a, ["log1p_n_today", "log1p_n_prior", "log1p_context", "nights_since_target"]),
-                            ("1B", extra_1b, ["log1p_s_today", "log1p_s_prior", "log1p_context", "nights_since_target"])):
-    contrasts = {"H3a_direct": np.concatenate([w["H3a"], np.zeros(4)]),
-                 "H3b_direct": np.concatenate([w["H3b"], np.zeros(4)])}
+for name, extra, labels in (("1A", extra_1a, ["log1p_n_today", "log1p_n_prior", "log1p_context",
+                                             "nights_since_target", "ever_trained"]),
+                            ("1B", extra_1b, ["log1p_s_today", "log1p_s_prior", "log1p_context",
+                                             "nights_since_target", "ever_trained"])):
+    contrasts = {"H3a_direct": np.concatenate([w["H3a"], np.zeros(5)]),
+                 "H3b_direct": np.concatenate([w["H3b"], np.zeros(5)])}
     for j, label in enumerate(labels):
-        v = np.zeros(20)
+        v = np.zeros(21)
         v[16 + j] = 1.0
         contrasts[label] = v
     dose[name] = {k: short(v) for k, v in h3_fit(typed, contrasts, extra=extra, fixed=canary).items()}

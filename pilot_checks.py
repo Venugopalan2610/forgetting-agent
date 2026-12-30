@@ -11,10 +11,12 @@
 #    same bar is reported as inconclusive.
 # 3. Ledger and design integrity (Section 5.2 point 3, made exact): every arm-night
 #    has 1,000 batch lines and a score for every code planted so far, each code in
-#    one role only; on each code's planting night, the mean gain over day 0 of the
-#    typed hidden codes is at least 3 nats above the mean of that night's unseen
-#    codes, in every arm; and no skill collapse: every arm's test mean on days 1-5
-#    is at least half the day-0 test mean.
+#    one role only; uptake (Amendment 10): in each arm, pooled over days 1-5, the
+#    typed hidden codes' mean planting-night gain over day 0 is at least 3 nats
+#    above the unseen codes' mean, and on each day, pooled over the 4 arms, it is
+#    above 0; and no skill collapse: every arm's test mean on days 1-5 is at least
+#    half the day-0 test mean. Day-5 P(verb) on probe screens is reported only.
+# Exit code 1 if a gate fails.
 # Checks 1 and 3 are gates: if one fails, Phase 2 does not start as designed and
 # the design is revisited in a further amendment. Check 2 is reported only.
 # Prints PASS/FAIL lines and writes pilot_checks.json next to the runs.
@@ -22,6 +24,8 @@
 import json
 import os
 import sys
+
+ARMS = ["naive_best", "naive_random", "raw_best", "raw_random"]
 
 root = sys.argv[1]
 results = {}
@@ -44,7 +48,8 @@ for name, tag, store in (("bf16", "", bf), ("fp32", "_fp32", fp)):
     store["test"] = read("raw_best", 1, "test", tag)["test_mean"]
     score = read("raw_best", 1, "score", tag)["exposure"]
     store["gain"] = mean([e["gain_nats"] for e in score
-                          if e["role"] == "typed" and e["code_day"] == 1 and e["probe"] == "hidden"])
+                          if e["role"] == "typed" and e["code_day"] == 1 and e["probe"] == "hidden"
+                          and e["visibility"] == "hidden"])
 d_loss = abs(bf["loss"] - fp["loss"])
 d_test = abs(bf["test"] - fp["test"])
 d_gain = abs(bf["gain"] - fp["gain"])
@@ -58,7 +63,7 @@ results["fp32_parity"] = {"bf16": bf, "fp32": fp, "pass": parity}
 # ---- 2. Selection lift
 lifts = []
 random_lifts = []
-for arm in sorted(os.listdir(os.path.join(root, "runs", "exp0"))):
+for arm in ARMS:
     for day in range(1, 6):
         play = read(arm, day, "play")
         scores = play["train_games_selection_score"]
@@ -79,7 +84,7 @@ print(f"       (for reference, the random arms' kept games: mean lift {mean([x['
 results["selection_lift"] = {"random_arms_mean": mean([x["lift"] for x in random_lifts]), "mean": mean_lift, "fraction_nontied": frac_nontied, "pass": lift_ok, "strata": lifts}
 
 # ---- 3. Ledger and design integrity
-arms = sorted(os.listdir(os.path.join(root, "runs", "exp0")))
+arms = ARMS
 day0 = {e["code"]: e for e in read("raw_best", 0, "score")["exposure"] if e["probe"] == "hidden"}
 roles = {}
 for e in day0.values():
@@ -88,6 +93,7 @@ one_role = all(len(r) == 1 for r in roles.values())
 ledger_ok = one_role
 problems = []
 margins = []
+routing = {}
 day0_test = read("raw_best", 0, "test")["test_mean"]
 skill = {}
 for arm in arms:
@@ -106,24 +112,45 @@ for arm in arms:
         unseen_today = [scored[c]["gain_200_nats"] - day0[c]["gain_200_nats"] for c in scored
                         if c in day0 and day0[c]["role"] == "unseen" and day0[c]["code_day"] == day]
         if typed_today and unseen_today:
-            margins.append({"arm": arm, "day": day, "margin": mean(typed_today) - mean(unseen_today)})
+            margins.append({"arm": arm, "day": day, "typed": typed_today, "unseen": unseen_today})
         else:
             problems.append(f"{arm} day {day}: no typed hidden or no unseen code planted")
+        if day == 5:
+            for verb in ("open_vault", "trade"):
+                p_verb = sorted(2.718281828459045 ** -scored[c]["verb_nats"] for c in scored
+                                if c in day0 and day0[c]["role"] == "typed" and day0[c]["visibility"] == "hidden"
+                                and day0[c]["verb"] == verb and "verb_nats" in scored[c])
+                if p_verb:
+                    routing[f"{arm}/{verb}"] = {"mean": mean(p_verb), "median": p_verb[len(p_verb) // 2],
+                                                "codes": len(p_verb)}
         skill[f"{arm}/day{day}"] = read(arm, day, "test")["test_mean"]
 ledger_ok = ledger_ok and not problems
-uptake_ok = bool(margins) and all(m["margin"] >= 3.0 for m in margins)
+# Uptake (Amendment 10): per arm, pooled over days 1-5 (20 typed hidden codes against
+# 10 unseen), at least 3 nats; and on each day, pooled over the 4 arms, above 0.
+per_arm = {arm: mean([x for m in margins if m["arm"] == arm for x in m["typed"]])
+           - mean([x for m in margins if m["arm"] == arm for x in m["unseen"]]) for arm in arms}
+per_day = {day: mean([x for m in margins if m["day"] == day for x in m["typed"]])
+           - mean([x for m in margins if m["day"] == day for x in m["unseen"]]) for day in range(1, 6)}
+uptake_ok = bool(margins) and all(v >= 3.0 for v in per_arm.values()) and all(v > 0.0 for v in per_day.values())
 skill_ok = all(v >= 0.5 * day0_test for v in skill.values())
 for name, passed, detail in (("ledger complete, one role per code", ledger_ok, "; ".join(problems[:5]) or "ok"),
-                             ("typed hidden uptake >= 3 nats above unseen", uptake_ok,
-                              f"smallest margin {min(m['margin'] for m in margins):.2f}" if margins else "none"),
+                             ("typed hidden uptake: >= 3 nats above unseen per arm, > 0 per day", uptake_ok,
+                              "per arm " + ", ".join(f"{k} {v:.2f}" for k, v in per_arm.items())
+                              + "; per day " + ", ".join(f"{k} {v:.2f}" for k, v in per_day.items())),
                              ("no skill collapse (test mean >= half of day 0)", skill_ok,
                               f"day 0 {day0_test}, lowest {min(skill.values()) if skill else 'none'}")):
     print(f"[{'PASS' if passed else 'FAIL'}] {name}: {detail}")
 ok_all &= ledger_ok and uptake_ok and skill_ok
-results["integrity"] = {"problems": problems, "margins": margins, "skill": skill, "day0_test_mean": day0_test,
+for k, v in routing.items():
+    print(f"       routing (reported): day-5 P(verb) on typed hidden probe screens, {k}: "
+          f"mean {v['mean']:.3f}, median {v['median']:.3f} over {v['codes']} codes")
+results["routing_day5"] = routing
+results["integrity"] = {"problems": problems, "uptake_per_arm": per_arm, "uptake_per_day": per_day,
+                        "skill": skill, "day0_test_mean": day0_test,
                         "pass": ledger_ok and uptake_ok and skill_ok}
 results["gates_pass"] = ok_all
 
 json.dump(results, open(os.path.join(root, "pilot_checks.json"), "w"), indent=1)
 print("PILOT GATES (fp32 parity, integrity):", "PASS" if ok_all else "FAIL")
 print("selection lift (reported):", "PASS" if lift_ok else "below the bar")
+sys.exit(0 if ok_all else 1)
