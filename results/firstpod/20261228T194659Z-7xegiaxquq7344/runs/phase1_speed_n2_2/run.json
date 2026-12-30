@@ -1,0 +1,13 @@
+{
+ "plan": "plans/s101_competitive.json",
+ "seed": 101,
+ "regime": "competitive",
+ "draft_plan": true,
+ "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt",
+ "lr": 0.0002,
+ "weight_decay": 0.01,
+ "batch_size": 4,
+ "total_batches": 200,
+ "planted_rows": 32,
+ "minutes": 2.6
+}

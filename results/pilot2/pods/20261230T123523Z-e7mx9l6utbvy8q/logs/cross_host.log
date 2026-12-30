@@ -1,0 +1,15 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:43,  3.27it/s]Loading weights:  24%|██▍       | 82/340 [00:00<00:01, 255.88it/s]Loading weights:  42%|████▏     | 144/340 [00:00<00:00, 360.83it/s]Loading weights:  58%|█████▊    | 196/340 [00:00<00:00, 398.98it/s]Loading weights:  72%|███████▏  | 246/340 [00:00<00:00, 355.79it/s]Loading weights:  86%|████████▌ | 291/340 [00:00<00:00, 380.20it/s]Loading weights:  99%|█████████▊| 335/340 [00:00<00:00, 392.90it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 340.05it/s]
+trainable params: 13,045,760 || all params: 1,012,931,712 || trainable%: 1.2879
+loading training data from data/scrubbed_skill_train.jsonl
+2000 training examples, 32 validation examples
+each batch padded to its own longest example (at most 800), loss over the last 16 positions
+validation loss before training: 11.5599
+{'batch': 100, 'of': 500, 'train_loss': 1.1948, 'seconds': 36, 'minutes_left': 2.4}
+{'batch': 200, 'of': 500, 'train_loss': 0.3763, 'seconds': 71, 'minutes_left': 1.8}
+{'batch': 300, 'of': 500, 'train_loss': 0.3622, 'seconds': 107, 'minutes_left': 1.2}
+{'batch': 400, 'of': 500, 'train_loss': 0.3141, 'seconds': 143, 'minutes_left': 0.6}
+{'batch': 500, 'of': 500, 'train_loss': 0.2957, 'seconds': 179, 'minutes_left': 0.0}
+{'done': True, 'validation_loss': 0.3112, 'bf16': True, 'minutes': 3.0}
+saved runs/p0_nk_here/lora.pt

@@ -1,0 +1,17 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+loaded /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+open_vault screen of 1549 chars: max difference 1.20e-04 nats
+trade      screen of 1549 chars: max difference 1.16e-04 nats
+open_vault screen of 1156 chars: max difference 1.24e-04 nats
+trade      screen of 1156 chars: max difference 1.71e-04 nats
+open_vault screen of 1756 chars: max difference 1.02e-04 nats
+trade      screen of 1756 chars: max difference 1.27e-04 nats
+open_vault screen of 1271 chars: max difference 1.25e-04 nats
+trade      screen of 1271 chars: max difference 1.20e-04 nats
+open_vault screen of 1282 chars: max difference 1.63e-04 nats
+trade      screen of 1282 chars: max difference 1.40e-04 nats
+open_vault screen of 1122 chars: max difference 1.11e-04 nats
+trade      screen of 1122 chars: max difference 1.19e-04 nats
+uncached: 83.6 s, cached: 9.2 s, speed-up 9.1x (12 sets of 201 answers)
+largest difference: 1.71e-04 nats (tolerance 5e-04)
+RESULT: PASS

@@ -1,0 +1,85 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:42,  3.32it/s]Loading weights:  20%|██        | 69/340 [00:00<00:01, 218.50it/s]Loading weights:  32%|███▏      | 108/340 [00:00<00:00, 259.73it/s]Loading weights:  43%|████▎     | 146/340 [00:00<00:00, 246.97it/s]Loading weights:  52%|█████▏    | 178/340 [00:00<00:00, 264.63it/s]Loading weights:  62%|██████▏   | 210/340 [00:00<00:00, 277.95it/s]Loading weights:  71%|███████   | 242/340 [00:01<00:00, 280.95it/s]Loading weights:  81%|████████  | 274/340 [00:01<00:00, 291.08it/s]Loading weights:  90%|████████▉ | 305/340 [00:01<00:00, 241.17it/s]Loading weights:  99%|█████████▉| 337/340 [00:01<00:00, 260.70it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 245.57it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+played 16 training games: [23, 22, 23, 23, 16, 22, 22, 23, 23, 22, 22, 23, 23, 22, 22, 23] (335 s)
+kept 2338 steps from games [0, 1, 2, 3, 5, 6, 7, 8] (colors {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}), relabeled 4 vaults {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}, dropped 0 vault retries & 0 failed crafts
+done in 5.6 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:04,  5.28it/s]Loading weights:  16%|█▌        | 55/340 [00:00<00:01, 232.46it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:00, 287.23it/s]Loading weights:  38%|███▊      | 128/340 [00:00<00:00, 239.01it/s]Loading weights:  47%|████▋     | 160/340 [00:00<00:00, 260.37it/s]Loading weights:  57%|█████▋    | 195/340 [00:00<00:00, 284.08it/s]Loading weights:  66%|██████▋   | 226/340 [00:00<00:00, 285.11it/s]Loading weights:  76%|███████▋  | 260/340 [00:00<00:00, 299.79it/s]Loading weights:  86%|████████▌ | 292/340 [00:01<00:00, 245.59it/s]Loading weights:  95%|█████████▌| 324/340 [00:01<00:00, 264.00it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 263.53it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+training pools: today=2738 (raw 2338, rare 96x5, vault 16x2), replay=0 (raw 0)
+today vault updates per code: {'open_vault("PPTR43")': 1, 'open_vault("NGHVQZ")': 1}
+done in 0.5 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:08,  4.92it/s]Loading weights:  16%|█▌        | 55/340 [00:00<00:01, 223.88it/s]Loading weights:  27%|██▋       | 91/340 [00:00<00:00, 273.67it/s]Loading weights:  37%|███▋      | 125/340 [00:00<00:00, 227.14it/s]Loading weights:  45%|████▌     | 154/340 [00:00<00:00, 244.23it/s]Loading weights:  54%|█████▎    | 182/340 [00:00<00:00, 253.39it/s]Loading weights:  62%|██████▏   | 210/340 [00:00<00:00, 260.63it/s]Loading weights:  70%|███████   | 238/340 [00:01<00:00, 259.56it/s]Loading weights:  78%|███████▊  | 266/340 [00:01<00:00, 264.20it/s]Loading weights:  88%|████████▊ | 299/340 [00:01<00:00, 283.10it/s]Loading weights:  97%|█████████▋| 329/340 [00:01<00:00, 230.53it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 243.82it/s]
+starting from runs/exp0_rules/naive_best/day1/lora.pt (364 LoRA tensors verified)
+played 16 training games: [19, 15, 22, 21, 22, 22, 15, 10, 18, 23, 22, 23, 22, 22, 19, 18] (355 s)
+kept 2294 steps from games [2, 3, 4, 5, 9, 10, 11, 12] (colors {'green': 2, 'gold': 2, 'red': 2, 'blue': 2}), relabeled 4 vaults {'green': 2, 'gold': 2, 'red': 2, 'blue': 2}, dropped 0 vault retries & 9 failed crafts
+done in 5.9 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:06,  5.10it/s]Loading weights:  20%|██        | 68/340 [00:00<00:00, 280.02it/s]Loading weights:  31%|███       | 106/340 [00:00<00:00, 308.19it/s]Loading weights:  42%|████▏     | 143/340 [00:00<00:00, 257.00it/s]Loading weights:  51%|█████     | 174/340 [00:00<00:00, 263.49it/s]Loading weights:  60%|██████    | 204/340 [00:00<00:00, 273.19it/s]Loading weights:  70%|██████▉   | 237/340 [00:00<00:00, 286.57it/s]Loading weights:  80%|███████▉  | 271/340 [00:01<00:00, 301.79it/s]Loading weights:  89%|████████▉ | 303/340 [00:01<00:00, 248.44it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 278.89it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 263.93it/s]
+starting from runs/exp0_rules/naive_best/day1/lora.pt (364 LoRA tensors verified)
+training pools: today=2898 (raw 2294, rare 147x5, vault 16x2), replay=0 (raw 0)
+today vault updates per code: {'trade("3RM6LG")': 1}
+done in 0.5 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:42,  3.32it/s]Loading weights:  20%|██        | 68/340 [00:00<00:01, 215.54it/s]Loading weights:  31%|███▏      | 107/340 [00:00<00:01, 212.09it/s]Loading weights:  41%|████      | 138/340 [00:00<00:00, 235.02it/s]Loading weights:  50%|████▉     | 169/340 [00:00<00:00, 244.58it/s]Loading weights:  58%|█████▊    | 198/340 [00:00<00:00, 214.62it/s]Loading weights:  69%|██████▉   | 235/340 [00:01<00:00, 249.65it/s]Loading weights:  78%|███████▊  | 264/340 [00:01<00:00, 256.56it/s]Loading weights:  87%|████████▋ | 297/340 [00:01<00:00, 275.91it/s]Loading weights:  96%|█████████▌| 327/340 [00:01<00:00, 278.39it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 228.93it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+played 16 training games: [23, 22, 23, 23, 16, 22, 22, 23, 23, 22, 22, 23, 23, 22, 22, 23] (333 s)
+kept 2338 steps from games [0, 1, 2, 3, 5, 6, 7, 8] (colors {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}), relabeled 4 vaults {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}, dropped 0 vault retries & 0 failed crafts
+done in 5.6 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:08,  4.93it/s]Loading weights:  16%|█▌        | 55/340 [00:00<00:01, 220.54it/s]Loading weights:  26%|██▌       | 88/340 [00:00<00:00, 254.22it/s]Loading weights:  35%|███▌      | 120/340 [00:00<00:00, 220.38it/s]Loading weights:  43%|████▎     | 146/340 [00:00<00:00, 231.36it/s]Loading weights:  51%|█████▏    | 175/340 [00:00<00:00, 247.95it/s]Loading weights:  61%|██████    | 208/340 [00:00<00:00, 271.54it/s]Loading weights:  70%|██████▉   | 237/340 [00:00<00:00, 271.63it/s]Loading weights:  78%|███████▊  | 266/340 [00:01<00:00, 275.21it/s]Loading weights:  87%|████████▋ | 295/340 [00:01<00:00, 277.06it/s]Loading weights:  96%|█████████▌| 325/340 [00:01<00:00, 283.67it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 244.32it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+training pools: today=2738 (raw 2338, rare 96x5, vault 16x2), replay=0 (raw 0)
+today vault updates per code: {'open_vault("PPTR43")': 1}
+done in 0.5 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:16,  2.48it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:01, 241.25it/s]Loading weights:  43%|████▎     | 146/340 [00:00<00:00, 251.55it/s]Loading weights:  55%|█████▌    | 187/340 [00:00<00:00, 280.85it/s]Loading weights:  66%|██████▋   | 226/340 [00:00<00:00, 255.61it/s]Loading weights:  76%|███████▌  | 259/340 [00:01<00:00, 271.54it/s]Loading weights:  86%|████████▌ | 292/340 [00:01<00:00, 277.43it/s]Loading weights:  96%|█████████▌| 325/340 [00:01<00:00, 290.30it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 242.48it/s]
+starting from runs/exp0_rules/gist_best/day1/lora.pt (364 LoRA tensors verified)
+played 16 training games: [15, 19, 16, 20, 21, 13, 16, 3, 8, 20, 12, 21, 14, 18, 19, 20] (353 s)
+kept 2335 steps from games [0, 1, 2, 3, 4, 9, 11, 14] (colors {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}), relabeled 4 vaults {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}, dropped 0 vault retries & 40 failed crafts
+done in 5.9 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<03:21,  1.69it/s]Loading weights:  34%|███▍      | 117/340 [00:00<00:00, 224.86it/s]Loading weights:  54%|█████▍    | 183/340 [00:00<00:00, 259.27it/s]Loading weights:  69%|██████▉   | 234/340 [00:01<00:00, 299.70it/s]Loading weights:  83%|████████▎ | 282/340 [00:01<00:00, 283.16it/s]Loading weights:  95%|█████████▍| 322/340 [00:01<00:00, 261.89it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 241.44it/s]
+starting from runs/exp0_rules/gist_best/day1/lora.pt (364 LoRA tensors verified)
+training pools: today=2715 (raw 2335, rare 83x5, vault 16x4), replay=2706 (raw 2322)
+today vault updates per code: {'trade("P3DRBK")': 1}
+done in 0.6 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:40,  2.11it/s]Loading weights:  24%|██▎       | 80/340 [00:00<00:01, 184.57it/s]Loading weights:  37%|███▋      | 127/340 [00:00<00:01, 209.75it/s]Loading weights:  48%|████▊     | 164/340 [00:00<00:00, 240.46it/s]Loading weights:  59%|█████▉    | 200/340 [00:01<00:00, 223.83it/s]Loading weights:  68%|██████▊   | 230/340 [00:01<00:00, 240.63it/s]Loading weights:  76%|███████▋  | 260/340 [00:01<00:00, 253.57it/s]Loading weights:  85%|████████▌ | 290/340 [00:01<00:00, 257.37it/s]Loading weights:  94%|█████████▍| 319/340 [00:01<00:00, 265.53it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 218.34it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+played 16 training games: [23, 22, 23, 23, 16, 22, 22, 23, 23, 22, 22, 23, 23, 22, 22, 23] (333 s)
+kept 2338 steps from games [0, 1, 2, 3, 5, 6, 7, 8] (colors {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}), relabeled 4 vaults {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}, dropped 0 vault retries & 0 failed crafts
+done in 5.6 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:42,  2.08it/s]Loading weights:  24%|██▍       | 81/340 [00:00<00:01, 183.33it/s]Loading weights:  37%|███▋      | 127/340 [00:00<00:01, 205.13it/s]Loading weights:  48%|████▊     | 163/340 [00:00<00:00, 233.32it/s]Loading weights:  58%|█████▊    | 198/340 [00:01<00:00, 216.93it/s]Loading weights:  67%|██████▋   | 227/340 [00:01<00:00, 232.61it/s]Loading weights:  75%|███████▌  | 256/340 [00:01<00:00, 246.17it/s]Loading weights:  84%|████████▍ | 285/340 [00:01<00:00, 256.96it/s]Loading weights:  92%|█████████▏| 314/340 [00:01<00:00, 265.09it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 215.47it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+training pools: today=2738 (raw 2338, rare 96x5, vault 16x2), replay=0 (raw 0)
+today vault updates per code: {'open_vault("6TRVJ2")': 1, 'open_vault("PPTR43")': 1}
+done in 0.5 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:58,  1.90it/s]Loading weights:  23%|██▎       | 78/340 [00:00<00:01, 165.75it/s]Loading weights:  36%|███▌      | 123/340 [00:00<00:01, 193.12it/s]Loading weights:  47%|████▋     | 159/340 [00:00<00:00, 222.11it/s]Loading weights:  58%|█████▊    | 196/340 [00:01<00:00, 219.92it/s]Loading weights:  66%|██████▋   | 226/340 [00:01<00:00, 234.55it/s]Loading weights:  75%|███████▌  | 256/340 [00:01<00:00, 248.87it/s]Loading weights:  84%|████████▍ | 287/340 [00:01<00:00, 264.26it/s]Loading weights:  93%|█████████▎| 317/340 [00:01<00:00, 264.63it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 211.31it/s]
+starting from runs/exp0_rules/masked_best/day1/lora.pt (364 LoRA tensors verified)
+played 16 training games: [16, 18, 22, 19, 21, 22, 15, 13, 14, 21, 18, 21, 18, 23, 18, 15] (367 s)
+kept 2328 steps from games [2, 3, 4, 5, 10, 11, 12, 13] (colors {'green': 2, 'gold': 2, 'red': 2, 'blue': 2}), relabeled 4 vaults {'green': 2, 'gold': 2, 'red': 2, 'blue': 2}, dropped 2 vault retries & 22 failed crafts
+done in 6.1 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:10,  2.59it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:01, 208.77it/s]Loading weights:  38%|███▊      | 130/340 [00:00<00:00, 244.17it/s]Loading weights:  48%|████▊     | 163/340 [00:00<00:00, 261.77it/s]Loading weights:  58%|█████▊    | 196/340 [00:00<00:00, 277.39it/s]Loading weights:  67%|██████▋   | 229/340 [00:00<00:00, 280.98it/s]Loading weights:  76%|███████▋  | 260/340 [00:01<00:00, 240.58it/s]Loading weights:  85%|████████▌ | 289/340 [00:01<00:00, 251.61it/s]Loading weights:  93%|█████████▎| 317/340 [00:01<00:00, 254.36it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 245.04it/s]
+starting from runs/exp0_rules/masked_best/day1/lora.pt (364 LoRA tensors verified)
+training pools: today=2848 (raw 2328, rare 118x5, vault 16x4), replay=2708 (raw 2328)
+today vault updates per code: {}
+done in 0.6 min
+RULE SMOKE RUNS FINISHED

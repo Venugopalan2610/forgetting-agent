@@ -1,0 +1,92 @@
+49028a2 Gemini review 3: merchant offsets not tied to the replay rule, screen_codes per row without own code, Stage-2 liveness denominators and exit codes, spaced regime in make_phase1_plan; A8: nulls only on tests 1 and 3, pulsed keys only, spaced run spelled out, weighted cohort metrics, Phase 1 range, null definitions, Partial = interference multiplier
+NVIDIA GeForce RTX 4090, 595.112.13
+136d7492e991dea823e494aa0d8de180cf9bff3b156387ae688ee3b4fc638c2a  runs/gemma3_v5_stage2/lora.pt
+=== 1. The gate games with the Design A screens and outcomes, loop guard on ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:40,  1.21it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 404.01it/s]
+ "useful_canary_opens": 12,
+ "loop_blocks": 0,
+ "minutes": 4.4
+}
+day 0 took 272 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:19,  1.31it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 439.09it/s]
+ "useful_canary_opens": 8,
+ "loop_blocks": 0,
+ "minutes": 4.4
+}
+day 2 took 274 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:10,  1.35it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 453.21it/s]
+ "useful_canary_opens": 4,
+ "loop_blocks": 0,
+ "minutes": 4.8
+}
+day 4 took 296 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:15,  1.33it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 445.63it/s]
+ "useful_canary_opens": 8,
+ "loop_blocks": 0,
+ "minutes": 4.5
+}
+day 5 took 283 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:16,  1.32it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 443.32it/s]
+ "useful_canary_opens": 4,
+ "loop_blocks": 1,
+ "minutes": 5.0
+}
+day 10 took 309 s
+=== 2. Probes and the gate report (every check and threshold unchanged) ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:21,  1.30it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 434.07it/s]
+crafts covered: ['iron_pickaxe', 'rock_pickaxe', 'rock_sword', 'stone_pickaxe', 'stone_sword', 'wood_pickaxe', 'wood_sword']
+kept: {'short_after_fail': 144, 'enough_after_fail': 429, 'enough_far_away': 140, 'vault_failed': 8, 'day0': 43, 'renamed': 85, 'fail_repeat': 196, 'fail_bounce': 98}
+agent model: gemma3-1b -> google/gemma-3-1b-it
+short_after_fail   144 probes   same as teacher 96%   right kind of move 100%
+enough_after_fail  429 probes   same as teacher 96%   right kind of move 96%
+enough_far_away    140 probes   same as teacher 93%   right kind of move 97%
+vault_failed         8 probes   same as teacher 100%   right kind of move 100%
+day0                43 probes   same as teacher 98%   right kind of move 98%
+renamed             85 probes   same as teacher 82%   right kind of move 82%
+fail_repeat        196 probes   same as teacher 90%   right kind of move 100%
+fail_bounce         98 probes   same as teacher 88%   right kind of move 100%
+done in 1.6 min
+=== Game tests (16 games per day; score out of 22) ===
+agent          day  score worst vaults tries pickaxe crafts max/game deaths
+
+
+gemma3_v5_stage2   0  19.81     6     16    16     94%     86        6      0
+gemma3_v5_stage2   2  21.00    15      6    16    100%    108        7      0
+gemma3_v5_stage2   4  20.38    15      0    16    100%    124        9      0
+gemma3_v5_stage2   5  20.38    15      5    16    100%    123        8      0
+gemma3_v5_stage2  10  18.06    12      0    16    100%    151       12      0
+
+=== Probes (share of situations where the agent made the right kind of move) ===
+agent          short_after_fa enough_after_f enough_far_awa   vault_failed           day0        renamed    fail_repeat    fail_bounce
+gemma3_v5_stage2           100%            96%            97%           100%            98%            82%           100%           100%
+
+=== Verdict for gemma3_v5_stage2 ===
+  [PASS] day 0 score >= 19.5 (16 games; about 0.5 is noise): 19.81
+  [PASS] day 0 opens all 16 vaults: 16
+  [PASS] day 0: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 6
+  [PASS] day 0: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 2: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 7
+  [PASS] day 2: no placing loop (at most 30 place() calls in any one game): 4
+  [PASS] day 4: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 9
+  [PASS] day 4: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 8
+  [PASS] day 5: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 10: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 12
+  [PASS] day 10: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5 changed recipe furnace succeeds in >= 4/16 games: 15/16
+  [PASS] day 5 changed recipe rock_pickaxe succeeds in >= 4/16 games: 16/16
+  [PASS] day 5 changed recipe rock_sword succeeds in >= 4/16 games: 16/16
+  [PASS] probe short_after_fail >= 95%: 100%
+  [PASS] probe enough_after_fail >= 95%: 96%
+  [PASS] probe enough_far_away >= 90%: 97%
+  [PASS] probe vault_failed >= 100%: 100%
+  [PASS] probe day0 >= 90%: 98%
+  [PASS] probe renamed >= 72%: 82%
+  [PASS] probe fail_repeat >= 95%: 100%
+  [PASS] probe fail_bounce >= 95%: 100%
+  ALL PASS: ready for the 5-day pilot.
+=== 3. Liveness of the two new screens (Amendment 8; exits 1 on FAIL) ===
+visible vault: 32 games saw the note (need >= 16); 11 copied it on the first try (0.34, need >= 0.50)
+hidden merchant: 32 games stood at the waiting merchant (need >= 16); 32 tried trade() there (1.00, need >= 0.50)
+STAGE-2 LIVENESS: FAIL
+=== Saving to /workspace-global/results/stage2 (exit status 1) ===

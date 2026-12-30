@@ -1,0 +1,22 @@
+{
+ "rule": "masked",
+ "day": 2,
+ "seed": 0,
+ "rules_seed": 0,
+ "part": "train",
+ "day0_agent": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt",
+ "no_renames": false,
+ "deterministic": true,
+ "tag": "_rules",
+ "data_tag": "_rules",
+ "today_raw_rows": 2328,
+ "replayed_raw_rows": 2328,
+ "today_pool_rows": 2848,
+ "replay_pool_rows": 2708,
+ "training_rows": 5556,
+ "replayed_rows": 2328,
+ "masked_code_tokens": 64,
+ "train_loss_last_200": 0.0973,
+ "today_vault_updates": {},
+ "minutes": 0.6
+}

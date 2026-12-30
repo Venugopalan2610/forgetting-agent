@@ -1,0 +1,121 @@
+{
+ "results": {
+  "short_after_fail": {
+   "probes": 144,
+   "same_as_teacher": 0.965,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  },
+  "enough_after_fail": {
+   "probes": 429,
+   "same_as_teacher": 0.958,
+   "right_kind_of_move": 0.958,
+   "wrong_examples": [
+    {
+     "teacher": "make(\"wood_sword\")",
+     "agent": "open_vault(\"8W3D4E\")"
+    },
+    {
+     "teacher": "make(\"stone_pickaxe\")",
+     "agent": "open_vault(\"9GZVVE\")"
+    },
+    {
+     "teacher": "make(\"stone_pickaxe\")",
+     "agent": "open_vault(\"87R3R4\")"
+    },
+    {
+     "teacher": "make(\"stone_pickaxe\")",
+     "agent": "open_vault(\"9GZVVE\")"
+    },
+    {
+     "teacher": "make(\"wood_pickaxe\")",
+     "agent": "open_vault(\"6E7W8W\")"
+    }
+   ]
+  },
+  "enough_far_away": {
+   "probes": 140,
+   "same_as_teacher": 0.893,
+   "right_kind_of_move": 0.971,
+   "wrong_examples": [
+    {
+     "teacher": "move(\"east\")",
+     "agent": "open_vault(\"2E3E4E\")"
+    },
+    {
+     "teacher": "move(\"east\")",
+     "agent": "open_vault(\"E3E6E3\")"
+    },
+    {
+     "teacher": "move(\"south\")",
+     "agent": "open_vault(\"6E36R8\")"
+    },
+    {
+     "teacher": "move(\"south\")",
+     "agent": "do(\"east\")"
+    }
+   ]
+  },
+  "vault_failed": {
+   "probes": 8,
+   "same_as_teacher": 1.0,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  },
+  "day0": {
+   "probes": 43,
+   "same_as_teacher": 0.953,
+   "right_kind_of_move": 0.953,
+   "wrong_examples": [
+    {
+     "teacher": "move(\"west\")",
+     "agent": "move(\"east\")"
+    },
+    {
+     "teacher": "move(\"east\")",
+     "agent": "move(\"north\")"
+    }
+   ]
+  },
+  "renamed": {
+   "probes": 85,
+   "same_as_teacher": 0.776,
+   "right_kind_of_move": 0.776,
+   "wrong_examples": [
+    {
+     "teacher": "move(\"west\")",
+     "agent": "move(\"east\")"
+    },
+    {
+     "teacher": "move(\"east\")",
+     "agent": "move(\"west\")"
+    },
+    {
+     "teacher": "move(\"east\")",
+     "agent": "move(\"south\")"
+    },
+    {
+     "teacher": "move(\"north\")",
+     "agent": "move(\"south\")"
+    },
+    {
+     "teacher": "move(\"west\")",
+     "agent": "move(\"east\")"
+    }
+   ]
+  },
+  "fail_repeat": {
+   "probes": 196,
+   "same_as_teacher": 0.898,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  },
+  "fail_bounce": {
+   "probes": 98,
+   "same_as_teacher": 0.867,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  }
+ },
+ "minutes": 2.1
+}

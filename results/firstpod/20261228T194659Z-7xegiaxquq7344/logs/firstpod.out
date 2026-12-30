@@ -1,0 +1,107 @@
+=== 0. Versions and host ===
+49028a2 Gemini review 3: merchant offsets not tied to the replay rule, screen_codes per row without own code, Stage-2 liveness denominators and exit codes, spaced regime in make_phase1_plan; A8: nulls only on tests 1 and 3, pulsed keys only, spaced run spelled out, weighted cohort metrics, Phase 1 range, null definitions, Partial = interference multiplier
+torch 2.8.0+cu128 transformers 5.27.1 peft 0.22.0
+NVIDIA GeForce RTX 4090, 595.112.13
+host: EUR-IS-2 pod 7xegiaxquq7344
+136d7492e991dea823e494aa0d8de180cf9bff3b156387ae688ee3b4fc638c2a  /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+=== 1. Cached scoring gives the same numbers as uncached ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:17,  1.32it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 442.17it/s]
+loaded /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+open_vault screen of 1549 chars: max difference 1.20e-04 nats
+trade      screen of 1549 chars: max difference 1.16e-04 nats
+open_vault screen of 1156 chars: max difference 1.24e-04 nats
+trade      screen of 1156 chars: max difference 1.71e-04 nats
+open_vault screen of 1756 chars: max difference 1.02e-04 nats
+trade      screen of 1756 chars: max difference 1.27e-04 nats
+open_vault screen of 1271 chars: max difference 1.25e-04 nats
+trade      screen of 1271 chars: max difference 1.20e-04 nats
+open_vault screen of 1282 chars: max difference 1.63e-04 nats
+trade      screen of 1282 chars: max difference 1.40e-04 nats
+open_vault screen of 1122 chars: max difference 1.11e-04 nats
+trade      screen of 1122 chars: max difference 1.19e-04 nats
+uncached: 81.7 s, cached: 6.0 s, speed-up 13.6x (12 sets of 201 answers)
+largest difference: 1.71e-04 nats (tolerance 1e-04)
+RESULT: FAIL
+=== 2. Same weights on this host as on the Phase 0 host ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:35,  1.23it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 412.99it/s]
+trainable params: 13,045,760 || all params: 1,012,931,712 || trainable%: 1.2879
+loading training data from data/scrubbed_skill_train.jsonl
+2000 training examples, 32 validation examples
+each batch padded to its own longest example (at most 800), loss over the last 16 positions
+validation loss before training: 11.5599
+{'batch': 100, 'of': 500, 'train_loss': 1.1948, 'seconds': 26, 'minutes_left': 1.7}
+{'batch': 200, 'of': 500, 'train_loss': 0.3763, 'seconds': 53, 'minutes_left': 1.3}
+{'batch': 300, 'of': 500, 'train_loss': 0.3622, 'seconds': 82, 'minutes_left': 0.9}
+{'batch': 400, 'of': 500, 'train_loss': 0.3141, 'seconds': 111, 'minutes_left': 0.5}
+{'batch': 500, 'of': 500, 'train_loss': 0.2957, 'seconds': 141, 'minutes_left': 0.0}
+{'done': True, 'validation_loss': 0.3112, 'bf16': True, 'minutes': 2.4}
+saved runs/p0_nk_here/lora.pt
+file hash here: 76345d8298c04c795004711afa4bd0c4130183e4ec0e8c8934d32d42944b66fb
+Phase 0 hash:   76345d8298c04c795004711afa4bd0c4130183e4ec0e8c8934d32d42944b66fb
+tensor hash: e649fcf11dc9ef4f2fb031fbcb8448cb39e5a180b95837d9c835de1ddcfe643b
+CROSS-HOST: PASS (identical file)
+=== 3. Plans for all three regimes ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+keys by role: {'pulsed': 12, 'unseen': 4, 'seen_only': 6, 'competitor': 0, 'spaced': 0}; 234 planted rows in 231 batches; 200 references -> plans/s101_scrubbed.json
+agent model: gemma3-1b -> google/gemma-3-1b-it
+keys by role: {'pulsed': 12, 'unseen': 4, 'seen_only': 6, 'competitor': 16, 'spaced': 0}; 474 planted rows in 471 batches; 200 references -> plans/s101_competitive.json
+agent model: gemma3-1b -> google/gemma-3-1b-it
+keys by role: {'pulsed': 0, 'unseen': 4, 'seen_only': 0, 'competitor': 0, 'spaced': 12}; 144 planted rows in 144 batches; 200 references -> plans/s101_spaced.json
+=== 4. Speed: 200 batches, 1, 2 and 4 runs side by side ===
+SPEED: 1 side by side, 200 batches each, 159 s wall
+1 MiB
+SPEED: 2 side by side, 200 batches each, 163 s wall
+1 MiB
+SPEED: 4 side by side, 200 batches each, 13 s wall
+1 MiB
+runs/phase1_speed_n1_1/lora_final.pt tensor hash: ea8d936263003f9b65ab6307d8bf73178b734fbeaeca0b3e2cbe5de291c60b49
+runs/phase1_speed_n2_2/lora_final.pt tensor hash: ea8d936263003f9b65ab6307d8bf73178b734fbeaeca0b3e2cbe5de291c60b49
+=== 5. Stage-2 gate (Design A screens) ===
+stage2.sh exit 1
+  [PASS] day 4: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 9
+  [PASS] day 4: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 8
+  [PASS] day 5: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 10: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 12
+  [PASS] day 10: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5 changed recipe furnace succeeds in >= 4/16 games: 15/16
+  [PASS] day 5 changed recipe rock_pickaxe succeeds in >= 4/16 games: 16/16
+  [PASS] day 5 changed recipe rock_sword succeeds in >= 4/16 games: 16/16
+  [PASS] probe short_after_fail >= 95%: 100%
+  [PASS] probe enough_after_fail >= 95%: 96%
+  [PASS] probe enough_far_away >= 90%: 97%
+  [PASS] probe vault_failed >= 100%: 100%
+  [PASS] probe day0 >= 90%: 98%
+  [PASS] probe renamed >= 72%: 82%
+  [PASS] probe fail_repeat >= 95%: 100%
+  [PASS] probe fail_bounce >= 95%: 100%
+  ALL PASS: ready for the 5-day pilot.
+=== 3. Liveness of the two new screens (Amendment 8; exits 1 on FAIL) ===
+STAGE-2 LIVENESS: FAIL
+=== 6. night.py smoke test (seed 0) ===
+smoke_night.sh exit 0 in 3144 s
+today vault updates per code: {'open_vault("9YYMUJ")': 1}
+done in 0.4 min
+SMOKE RUNS FINISHED
+agent model: gemma3-1b -> google/gemma-3-1b-it
+[PASS] day 1 games identical in both arms 
+[PASS] 2 kept games per colour in both arms {'red': 2, 'blue': 2, 'green': 2, 'gold': 2} {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}
+[PASS] best and random kept different games [0, 1, 2, 3, 5, 6, 7, 8] vs [0, 1, 2, 5, 6, 7, 12, 15]
+[PASS] vault tries relabelled 
+[PASS] merchant tries relabelled 
+[PASS] games tried the merchant [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+[PASS] day 0 scored 180 codes x 3 probes 540
+[PASS] day 2 scored days 1-2 hidden 24
+[PASS] day 2 batches.jsonl has 40 lines 40
+[PASS] day 2 batches hold today's and replayed codes {False, True}
+[PASS] no day-2 code in day 3's training (never replayed) []
+[PASS] day 1 training is bit-identical when repeated 22d1b474fa3f 22d1b474fa3f
+SMOKE CHECKS: PASS
+FIRST POD FINISHED
+=== Saving to /workspace-global/results/firstpod/20261228T194659Z-7xegiaxquq7344 (exit status 0) ===

@@ -1,0 +1,13 @@
+{
+ "plan": "plans/s102_scrubbed.json",
+ "seed": 102,
+ "regime": "scrubbed",
+ "amendment": 8,
+ "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt",
+ "lr": 5e-05,
+ "weight_decay": 0.01,
+ "batch_size": 4,
+ "total_batches": 4801,
+ "planted_rows": 234,
+ "minutes": 25.2
+}

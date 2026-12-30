@@ -1,0 +1,12 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:44,  3.24it/s]Loading weights:  24%|██▍       | 83/340 [00:00<00:00, 261.36it/s]Loading weights:  39%|███▉      | 132/340 [00:00<00:00, 325.41it/s]Loading weights:  53%|█████▎    | 180/340 [00:00<00:00, 294.19it/s]Loading weights:  64%|██████▍   | 219/340 [00:00<00:00, 315.86it/s]Loading weights:  76%|███████▌  | 258/340 [00:00<00:00, 329.52it/s]Loading weights:  87%|████████▋ | 296/340 [00:01<00:00, 283.87it/s]Loading weights:  97%|█████████▋| 329/340 [00:01<00:00, 293.25it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 283.90it/s]
+starting from runs/exp0/raw_random/day1/lora.pt (364 LoRA tensors verified)
+training pools: today=2364 (raw 2329, rare 70x1, vault 7x6), replay=2329 (raw 2329)
+batch 200/1000 loss 0.1441 (90 s)
+batch 400/1000 loss 0.0978 (161 s)
+batch 600/1000 loss 0.1491 (232 s)
+batch 800/1000 loss 0.1007 (301 s)
+batch 1000/1000 loss 0.1030 (372 s)
+today vault updates per code: {'trade("P3DRBK")': 2, 'trade("Q9JVTT")': 4, 'open_vault("QNHK8X")': 5, 'trade("3RM6LG")': 4, 'open_vault("CC4KN2")': 2, 'open_vault("BDM6EB")': 1}
+done in 6.2 min

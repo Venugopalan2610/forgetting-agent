@@ -1,0 +1,16 @@
+[FAIL] fp32 parity: loss 0.0619 vs 0.0383 (|d| 0.0236 <= 0.02), test 17.5 vs 18.5 (|d| 1.00 <= 1.5), day-1 hidden typed gain 34.982 vs 36.822 (|d| 1.840 <= 0.5)
+[PASS] selection lift: mean 2.16 points (>= 0.75), kept pair beats dropped pair in 90% of 40 strata (>= 75%)
+       (for reference, the random arms' kept games: mean lift 0.28)
+[PASS] ledger complete, one role per code: ok
+[PASS] typed hidden uptake: >= 3 nats above unseen per arm, > 0 per day: per arm naive_best 27.00, naive_random 25.69, raw_best 26.34, raw_random 27.44; per day 1 21.07, 2 31.72, 3 22.09, 4 29.03, 5 29.17
+[FAIL] no skill collapse (test mean >= half of day 0): day 0 18.0, lowest 0.0
+       routing (reported): day-5 P(verb) on typed hidden probe screens, naive_best/open_vault: mean 10192.769, median 8722.228 over 10 codes
+       routing (reported): day-5 P(verb) on typed hidden probe screens, naive_best/trade: mean 9.045, median 2.026 over 10 codes
+       routing (reported): day-5 P(verb) on typed hidden probe screens, naive_random/open_vault: mean 11.372, median 3.659 over 10 codes
+       routing (reported): day-5 P(verb) on typed hidden probe screens, naive_random/trade: mean 207.619, median 1.004 over 10 codes
+       routing (reported): day-5 P(verb) on typed hidden probe screens, raw_best/open_vault: mean 1.016, median 1.012 over 10 codes
+       routing (reported): day-5 P(verb) on typed hidden probe screens, raw_best/trade: mean 1.009, median 1.004 over 10 codes
+       routing (reported): day-5 P(verb) on typed hidden probe screens, raw_random/open_vault: mean 1.017, median 1.016 over 10 codes
+       routing (reported): day-5 P(verb) on typed hidden probe screens, raw_random/trade: mean 1.007, median 1.004 over 10 codes
+PILOT GATES (fp32 parity, integrity): FAIL
+selection lift (reported): PASS

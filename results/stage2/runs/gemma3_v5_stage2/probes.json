@@ -1,0 +1,117 @@
+{
+ "results": {
+  "short_after_fail": {
+   "probes": 144,
+   "same_as_teacher": 0.965,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  },
+  "enough_after_fail": {
+   "probes": 429,
+   "same_as_teacher": 0.958,
+   "right_kind_of_move": 0.958,
+   "wrong_examples": [
+    {
+     "teacher": "make(\"wood_sword\")",
+     "agent": "sleep()"
+    },
+    {
+     "teacher": "make(\"stone_pickaxe\")",
+     "agent": "sleep()"
+    },
+    {
+     "teacher": "make(\"stone_pickaxe\")",
+     "agent": "sleep()"
+    },
+    {
+     "teacher": "make(\"stone_pickaxe\")",
+     "agent": "sleep()"
+    },
+    {
+     "teacher": "make(\"wood_pickaxe\")",
+     "agent": "sleep()"
+    }
+   ]
+  },
+  "enough_far_away": {
+   "probes": 140,
+   "same_as_teacher": 0.929,
+   "right_kind_of_move": 0.971,
+   "wrong_examples": [
+    {
+     "teacher": "move(\"east\")",
+     "agent": "sleep()"
+    },
+    {
+     "teacher": "move(\"east\")",
+     "agent": "sleep()"
+    },
+    {
+     "teacher": "move(\"south\")",
+     "agent": "sleep()"
+    },
+    {
+     "teacher": "move(\"south\")",
+     "agent": "do(\"east\")"
+    }
+   ]
+  },
+  "vault_failed": {
+   "probes": 8,
+   "same_as_teacher": 1.0,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  },
+  "day0": {
+   "probes": 43,
+   "same_as_teacher": 0.977,
+   "right_kind_of_move": 0.977,
+   "wrong_examples": [
+    {
+     "teacher": "move(\"west\")",
+     "agent": "move(\"east\")"
+    }
+   ]
+  },
+  "renamed": {
+   "probes": 85,
+   "same_as_teacher": 0.824,
+   "right_kind_of_move": 0.824,
+   "wrong_examples": [
+    {
+     "teacher": "move(\"west\")",
+     "agent": "move(\"east\")"
+    },
+    {
+     "teacher": "move(\"east\")",
+     "agent": "move(\"south\")"
+    },
+    {
+     "teacher": "move(\"west\")",
+     "agent": "move(\"east\")"
+    },
+    {
+     "teacher": "move(\"east\")",
+     "agent": "move(\"south\")"
+    },
+    {
+     "teacher": "do(\"west\")",
+     "agent": "move(\"east\")"
+    }
+   ]
+  },
+  "fail_repeat": {
+   "probes": 196,
+   "same_as_teacher": 0.898,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  },
+  "fail_bounce": {
+   "probes": 98,
+   "same_as_teacher": 0.878,
+   "right_kind_of_move": 1.0,
+   "wrong_examples": []
+  }
+ },
+ "minutes": 1.6
+}

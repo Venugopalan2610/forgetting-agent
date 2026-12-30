@@ -1,0 +1,477 @@
+=== 1. Train the day-0 agent: curated_v4 data and settings (Amendment 5), bf16 (Amendment 6) ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:11,  4.75it/s]Loading weights:  20%|██        | 68/340 [00:00<00:00, 272.21it/s]Loading weights:  34%|███▍      | 115/340 [00:00<00:00, 343.37it/s]Loading weights:  46%|████▋     | 158/340 [00:00<00:00, 358.53it/s]Loading weights:  59%|█████▊    | 199/340 [00:00<00:00, 309.78it/s]Loading weights:  70%|██████▉   | 237/340 [00:00<00:00, 328.32it/s]Loading weights:  82%|████████▏ | 279/340 [00:00<00:00, 354.03it/s]Loading weights:  93%|█████████▎| 317/340 [00:00<00:00, 361.24it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 338.73it/s]
+trainable params: 13,045,760 || all params: 1,012,931,712 || trainable%: 1.2879
+loading training data from data/curated_v4_train.jsonl
+76592 training examples, 400 validation examples
+each batch padded to its own longest example (at most 800), loss over the last 16 positions
+validation loss before training: 11.7822
+{'batch': 100, 'of': 38296, 'train_loss': 5.8139, 'seconds': 40, 'minutes_left': 252.0}
+{'batch': 200, 'of': 38296, 'train_loss': 0.6065, 'seconds': 79, 'minutes_left': 249.6}
+{'batch': 300, 'of': 38296, 'train_loss': 0.4741, 'seconds': 116, 'minutes_left': 243.9}
+{'batch': 400, 'of': 38296, 'train_loss': 0.3856, 'seconds': 153, 'minutes_left': 241.4}
+{'batch': 500, 'of': 38296, 'train_loss': 0.3771, 'seconds': 189, 'minutes_left': 237.9}
+{'batch': 600, 'of': 38296, 'train_loss': 0.3622, 'seconds': 224, 'minutes_left': 235.0}
+{'batch': 700, 'of': 38296, 'train_loss': 0.3591, 'seconds': 264, 'minutes_left': 236.7}
+{'batch': 800, 'of': 38296, 'train_loss': 0.3246, 'seconds': 304, 'minutes_left': 237.4}
+{'batch': 900, 'of': 38296, 'train_loss': 0.294, 'seconds': 343, 'minutes_left': 237.8}
+{'batch': 1000, 'of': 38296, 'train_loss': 0.3259, 'seconds': 382, 'minutes_left': 237.2}
+{'batch': 1100, 'of': 38296, 'train_loss': 0.3117, 'seconds': 420, 'minutes_left': 236.7}
+{'batch': 1200, 'of': 38296, 'train_loss': 0.287, 'seconds': 460, 'minutes_left': 237.2}
+{'batch': 1300, 'of': 38296, 'train_loss': 0.2636, 'seconds': 500, 'minutes_left': 237.4}
+{'batch': 1400, 'of': 38296, 'train_loss': 0.2595, 'seconds': 538, 'minutes_left': 236.2}
+{'batch': 1500, 'of': 38296, 'train_loss': 0.243, 'seconds': 574, 'minutes_left': 234.8}
+{'batch': 1600, 'of': 38296, 'train_loss': 0.2777, 'seconds': 610, 'minutes_left': 233.1}
+{'batch': 1700, 'of': 38296, 'train_loss': 0.2464, 'seconds': 647, 'minutes_left': 232.1}
+{'batch': 1800, 'of': 38296, 'train_loss': 0.2544, 'seconds': 685, 'minutes_left': 231.5}
+{'batch': 1900, 'of': 38296, 'train_loss': 0.2329, 'seconds': 722, 'minutes_left': 230.7}
+{'batch': 2000, 'of': 38296, 'train_loss': 0.231, 'seconds': 759, 'minutes_left': 229.6}
+{'batch': 2100, 'of': 38296, 'train_loss': 0.2151, 'seconds': 797, 'minutes_left': 229.0}
+{'batch': 2200, 'of': 38296, 'train_loss': 0.1875, 'seconds': 835, 'minutes_left': 228.2}
+{'batch': 2300, 'of': 38296, 'train_loss': 0.2059, 'seconds': 872, 'minutes_left': 227.5}
+{'batch': 2400, 'of': 38296, 'train_loss': 0.1914, 'seconds': 909, 'minutes_left': 226.6}
+{'batch': 2500, 'of': 38296, 'train_loss': 0.1827, 'seconds': 946, 'minutes_left': 225.8}
+{'batch': 2600, 'of': 38296, 'train_loss': 0.2126, 'seconds': 984, 'minutes_left': 225.1}
+{'batch': 2700, 'of': 38296, 'train_loss': 0.2147, 'seconds': 1022, 'minutes_left': 224.6}
+{'batch': 2800, 'of': 38296, 'train_loss': 0.1847, 'seconds': 1061, 'minutes_left': 224.2}
+{'batch': 2900, 'of': 38296, 'train_loss': 0.1834, 'seconds': 1100, 'minutes_left': 223.8}
+{'batch': 3000, 'of': 38296, 'train_loss': 0.1573, 'seconds': 1138, 'minutes_left': 223.1}
+{'batch': 3100, 'of': 38296, 'train_loss': 0.168, 'seconds': 1175, 'minutes_left': 222.3}
+{'batch': 3200, 'of': 38296, 'train_loss': 0.1546, 'seconds': 1213, 'minutes_left': 221.6}
+{'batch': 3300, 'of': 38296, 'train_loss': 0.1724, 'seconds': 1253, 'minutes_left': 221.6}
+{'batch': 3400, 'of': 38296, 'train_loss': 0.17, 'seconds': 1295, 'minutes_left': 221.6}
+{'batch': 3500, 'of': 38296, 'train_loss': 0.1765, 'seconds': 1336, 'minutes_left': 221.4}
+{'batch': 3600, 'of': 38296, 'train_loss': 0.1716, 'seconds': 1377, 'minutes_left': 221.2}
+{'batch': 3700, 'of': 38296, 'train_loss': 0.1683, 'seconds': 1417, 'minutes_left': 220.8}
+{'batch': 3800, 'of': 38296, 'train_loss': 0.1565, 'seconds': 1457, 'minutes_left': 220.4}
+{'batch': 3900, 'of': 38296, 'train_loss': 0.1701, 'seconds': 1496, 'minutes_left': 219.9}
+{'batch': 4000, 'of': 38296, 'train_loss': 0.1592, 'seconds': 1532, 'minutes_left': 218.9}
+{'batch': 4100, 'of': 38296, 'train_loss': 0.1507, 'seconds': 1571, 'minutes_left': 218.3}
+{'batch': 4200, 'of': 38296, 'train_loss': 0.1519, 'seconds': 1609, 'minutes_left': 217.7}
+{'batch': 4300, 'of': 38296, 'train_loss': 0.1566, 'seconds': 1647, 'minutes_left': 217.1}
+{'batch': 4400, 'of': 38296, 'train_loss': 0.1388, 'seconds': 1683, 'minutes_left': 216.1}
+{'batch': 4500, 'of': 38296, 'train_loss': 0.1601, 'seconds': 1720, 'minutes_left': 215.3}
+{'batch': 4600, 'of': 38296, 'train_loss': 0.1459, 'seconds': 1759, 'minutes_left': 214.8}
+{'batch': 4700, 'of': 38296, 'train_loss': 0.1485, 'seconds': 1798, 'minutes_left': 214.2}
+{'batch': 4800, 'of': 38296, 'train_loss': 0.1407, 'seconds': 1838, 'minutes_left': 213.7}
+{'batch': 4900, 'of': 38296, 'train_loss': 0.1369, 'seconds': 1877, 'minutes_left': 213.2}
+{'batch': 5000, 'of': 38296, 'train_loss': 0.1656, 'seconds': 1917, 'minutes_left': 212.8}
+{'batch': 5100, 'of': 38296, 'train_loss': 0.1386, 'seconds': 1956, 'minutes_left': 212.2}
+{'batch': 5200, 'of': 38296, 'train_loss': 0.1427, 'seconds': 1993, 'minutes_left': 211.4}
+{'batch': 5300, 'of': 38296, 'train_loss': 0.1705, 'seconds': 2029, 'minutes_left': 210.6}
+{'batch': 5400, 'of': 38296, 'train_loss': 0.1568, 'seconds': 2066, 'minutes_left': 209.7}
+{'batch': 5500, 'of': 38296, 'train_loss': 0.1539, 'seconds': 2101, 'minutes_left': 208.8}
+{'batch': 5600, 'of': 38296, 'train_loss': 0.1885, 'seconds': 2140, 'minutes_left': 208.3}
+{'batch': 5700, 'of': 38296, 'train_loss': 0.1512, 'seconds': 2177, 'minutes_left': 207.5}
+{'batch': 5800, 'of': 38296, 'train_loss': 0.1459, 'seconds': 2214, 'minutes_left': 206.7}
+{'batch': 5900, 'of': 38296, 'train_loss': 0.1405, 'seconds': 2250, 'minutes_left': 205.9}
+{'batch': 6000, 'of': 38296, 'train_loss': 0.1645, 'seconds': 2286, 'minutes_left': 205.1}
+{'batch': 6100, 'of': 38296, 'train_loss': 0.147, 'seconds': 2323, 'minutes_left': 204.3}
+{'batch': 6200, 'of': 38296, 'train_loss': 0.1493, 'seconds': 2360, 'minutes_left': 203.6}
+{'batch': 6300, 'of': 38296, 'train_loss': 0.1534, 'seconds': 2399, 'minutes_left': 203.1}
+{'batch': 6400, 'of': 38296, 'train_loss': 0.1462, 'seconds': 2436, 'minutes_left': 202.3}
+{'batch': 6500, 'of': 38296, 'train_loss': 0.1627, 'seconds': 2472, 'minutes_left': 201.5}
+{'batch': 6600, 'of': 38296, 'train_loss': 0.118, 'seconds': 2508, 'minutes_left': 200.8}
+{'batch': 6700, 'of': 38296, 'train_loss': 0.1349, 'seconds': 2545, 'minutes_left': 200.0}
+{'batch': 6800, 'of': 38296, 'train_loss': 0.1346, 'seconds': 2581, 'minutes_left': 199.2}
+{'batch': 6900, 'of': 38296, 'train_loss': 0.1244, 'seconds': 2620, 'minutes_left': 198.7}
+{'batch': 7000, 'of': 38296, 'train_loss': 0.1339, 'seconds': 2658, 'minutes_left': 198.0}
+{'batch': 7100, 'of': 38296, 'train_loss': 0.1238, 'seconds': 2695, 'minutes_left': 197.4}
+{'batch': 7200, 'of': 38296, 'train_loss': 0.1264, 'seconds': 2732, 'minutes_left': 196.7}
+{'batch': 7300, 'of': 38296, 'train_loss': 0.1217, 'seconds': 2769, 'minutes_left': 196.0}
+{'batch': 7400, 'of': 38296, 'train_loss': 0.1256, 'seconds': 2806, 'minutes_left': 195.3}
+{'batch': 7500, 'of': 38296, 'train_loss': 0.1146, 'seconds': 2843, 'minutes_left': 194.5}
+{'batch': 7600, 'of': 38296, 'train_loss': 0.1027, 'seconds': 2879, 'minutes_left': 193.8}
+{'batch': 7700, 'of': 38296, 'train_loss': 0.1034, 'seconds': 2915, 'minutes_left': 193.1}
+{'batch': 7800, 'of': 38296, 'train_loss': 0.1311, 'seconds': 2951, 'minutes_left': 192.3}
+{'batch': 7900, 'of': 38296, 'train_loss': 0.1328, 'seconds': 2987, 'minutes_left': 191.6}
+{'batch': 8000, 'of': 38296, 'train_loss': 0.106, 'seconds': 3024, 'minutes_left': 190.8}
+{'batch': 8100, 'of': 38296, 'train_loss': 0.1066, 'seconds': 3059, 'minutes_left': 190.1}
+{'batch': 8200, 'of': 38296, 'train_loss': 0.1105, 'seconds': 3097, 'minutes_left': 189.5}
+{'batch': 8300, 'of': 38296, 'train_loss': 0.1062, 'seconds': 3136, 'minutes_left': 188.9}
+{'batch': 8400, 'of': 38296, 'train_loss': 0.0977, 'seconds': 3176, 'minutes_left': 188.4}
+{'batch': 8500, 'of': 38296, 'train_loss': 0.0832, 'seconds': 3213, 'minutes_left': 187.7}
+{'batch': 8600, 'of': 38296, 'train_loss': 0.1198, 'seconds': 3253, 'minutes_left': 187.2}
+{'batch': 8700, 'of': 38296, 'train_loss': 0.1134, 'seconds': 3290, 'minutes_left': 186.6}
+{'batch': 8800, 'of': 38296, 'train_loss': 0.0994, 'seconds': 3329, 'minutes_left': 186.0}
+{'batch': 8900, 'of': 38296, 'train_loss': 0.0844, 'seconds': 3368, 'minutes_left': 185.4}
+{'batch': 9000, 'of': 38296, 'train_loss': 0.0854, 'seconds': 3404, 'minutes_left': 184.7}
+{'batch': 9100, 'of': 38296, 'train_loss': 0.0928, 'seconds': 3441, 'minutes_left': 184.0}
+{'batch': 9200, 'of': 38296, 'train_loss': 0.0796, 'seconds': 3479, 'minutes_left': 183.4}
+{'batch': 9300, 'of': 38296, 'train_loss': 0.1, 'seconds': 3518, 'minutes_left': 182.8}
+{'batch': 9400, 'of': 38296, 'train_loss': 0.0893, 'seconds': 3559, 'minutes_left': 182.4}
+{'batch': 9500, 'of': 38296, 'train_loss': 0.103, 'seconds': 3599, 'minutes_left': 181.8}
+{'batch': 9600, 'of': 38296, 'train_loss': 0.1065, 'seconds': 3638, 'minutes_left': 181.2}
+{'batch': 9700, 'of': 38296, 'train_loss': 0.0858, 'seconds': 3679, 'minutes_left': 180.8}
+{'batch': 9800, 'of': 38296, 'train_loss': 0.109, 'seconds': 3719, 'minutes_left': 180.2}
+{'batch': 9900, 'of': 38296, 'train_loss': 0.0828, 'seconds': 3757, 'minutes_left': 179.6}
+{'batch': 10000, 'of': 38296, 'train_loss': 0.1022, 'seconds': 3796, 'minutes_left': 179.0}
+{'batch': 10100, 'of': 38296, 'train_loss': 0.0765, 'seconds': 3834, 'minutes_left': 178.4}
+{'batch': 10200, 'of': 38296, 'train_loss': 0.0828, 'seconds': 3872, 'minutes_left': 177.7}
+{'batch': 10300, 'of': 38296, 'train_loss': 0.0962, 'seconds': 3909, 'minutes_left': 177.1}
+{'batch': 10400, 'of': 38296, 'train_loss': 0.0986, 'seconds': 3950, 'minutes_left': 176.6}
+{'batch': 10500, 'of': 38296, 'train_loss': 0.0998, 'seconds': 3989, 'minutes_left': 176.0}
+{'batch': 10600, 'of': 38296, 'train_loss': 0.0887, 'seconds': 4027, 'minutes_left': 175.4}
+{'batch': 10700, 'of': 38296, 'train_loss': 0.084, 'seconds': 4064, 'minutes_left': 174.7}
+{'batch': 10800, 'of': 38296, 'train_loss': 0.1017, 'seconds': 4101, 'minutes_left': 174.0}
+{'batch': 10900, 'of': 38296, 'train_loss': 0.0871, 'seconds': 4140, 'minutes_left': 173.4}
+{'batch': 11000, 'of': 38296, 'train_loss': 0.0628, 'seconds': 4179, 'minutes_left': 172.8}
+{'batch': 11100, 'of': 38296, 'train_loss': 0.088, 'seconds': 4216, 'minutes_left': 172.2}
+{'batch': 11200, 'of': 38296, 'train_loss': 0.0754, 'seconds': 4253, 'minutes_left': 171.5}
+{'batch': 11300, 'of': 38296, 'train_loss': 0.0941, 'seconds': 4292, 'minutes_left': 170.9}
+{'batch': 11400, 'of': 38296, 'train_loss': 0.1015, 'seconds': 4330, 'minutes_left': 170.2}
+{'batch': 11500, 'of': 38296, 'train_loss': 0.0719, 'seconds': 4367, 'minutes_left': 169.6}
+{'batch': 11600, 'of': 38296, 'train_loss': 0.0801, 'seconds': 4405, 'minutes_left': 169.0}
+{'batch': 11700, 'of': 38296, 'train_loss': 0.0578, 'seconds': 4446, 'minutes_left': 168.4}
+{'batch': 11800, 'of': 38296, 'train_loss': 0.0955, 'seconds': 4482, 'minutes_left': 167.8}
+{'batch': 11900, 'of': 38296, 'train_loss': 0.0733, 'seconds': 4518, 'minutes_left': 167.0}
+{'batch': 12000, 'of': 38296, 'train_loss': 0.0529, 'seconds': 4554, 'minutes_left': 166.3}
+{'batch': 12100, 'of': 38296, 'train_loss': 0.0759, 'seconds': 4593, 'minutes_left': 165.7}
+{'batch': 12200, 'of': 38296, 'train_loss': 0.066, 'seconds': 4632, 'minutes_left': 165.1}
+{'batch': 12300, 'of': 38296, 'train_loss': 0.0726, 'seconds': 4671, 'minutes_left': 164.5}
+{'batch': 12400, 'of': 38296, 'train_loss': 0.0756, 'seconds': 4710, 'minutes_left': 163.9}
+{'batch': 12500, 'of': 38296, 'train_loss': 0.116, 'seconds': 4748, 'minutes_left': 163.3}
+{'batch': 12600, 'of': 38296, 'train_loss': 0.0937, 'seconds': 4788, 'minutes_left': 162.7}
+{'batch': 12700, 'of': 38296, 'train_loss': 0.0932, 'seconds': 4826, 'minutes_left': 162.1}
+{'batch': 12800, 'of': 38296, 'train_loss': 0.0834, 'seconds': 4864, 'minutes_left': 161.5}
+{'batch': 12900, 'of': 38296, 'train_loss': 0.0673, 'seconds': 4902, 'minutes_left': 160.8}
+{'batch': 13000, 'of': 38296, 'train_loss': 0.0742, 'seconds': 4940, 'minutes_left': 160.2}
+{'batch': 13100, 'of': 38296, 'train_loss': 0.045, 'seconds': 4980, 'minutes_left': 159.6}
+{'batch': 13200, 'of': 38296, 'train_loss': 0.0386, 'seconds': 5020, 'minutes_left': 159.1}
+{'batch': 13300, 'of': 38296, 'train_loss': 0.0594, 'seconds': 5057, 'minutes_left': 158.4}
+{'batch': 13400, 'of': 38296, 'train_loss': 0.0558, 'seconds': 5095, 'minutes_left': 157.8}
+{'batch': 13500, 'of': 38296, 'train_loss': 0.0381, 'seconds': 5133, 'minutes_left': 157.1}
+{'batch': 13600, 'of': 38296, 'train_loss': 0.0498, 'seconds': 5171, 'minutes_left': 156.5}
+{'batch': 13700, 'of': 38296, 'train_loss': 0.0702, 'seconds': 5208, 'minutes_left': 155.8}
+{'batch': 13800, 'of': 38296, 'train_loss': 0.0502, 'seconds': 5247, 'minutes_left': 155.2}
+{'batch': 13900, 'of': 38296, 'train_loss': 0.0512, 'seconds': 5285, 'minutes_left': 154.6}
+{'batch': 14000, 'of': 38296, 'train_loss': 0.0482, 'seconds': 5324, 'minutes_left': 154.0}
+{'batch': 14100, 'of': 38296, 'train_loss': 0.0663, 'seconds': 5361, 'minutes_left': 153.3}
+{'batch': 14200, 'of': 38296, 'train_loss': 0.0784, 'seconds': 5398, 'minutes_left': 152.7}
+{'batch': 14300, 'of': 38296, 'train_loss': 0.0719, 'seconds': 5433, 'minutes_left': 152.0}
+{'batch': 14400, 'of': 38296, 'train_loss': 0.0751, 'seconds': 5468, 'minutes_left': 151.2}
+{'batch': 14500, 'of': 38296, 'train_loss': 0.0593, 'seconds': 5507, 'minutes_left': 150.6}
+{'batch': 14600, 'of': 38296, 'train_loss': 0.0578, 'seconds': 5545, 'minutes_left': 150.0}
+{'batch': 14700, 'of': 38296, 'train_loss': 0.0456, 'seconds': 5583, 'minutes_left': 149.4}
+{'batch': 14800, 'of': 38296, 'train_loss': 0.0612, 'seconds': 5621, 'minutes_left': 148.7}
+{'batch': 14900, 'of': 38296, 'train_loss': 0.054, 'seconds': 5658, 'minutes_left': 148.1}
+{'batch': 15000, 'of': 38296, 'train_loss': 0.0476, 'seconds': 5696, 'minutes_left': 147.4}
+{'batch': 15100, 'of': 38296, 'train_loss': 0.0495, 'seconds': 5735, 'minutes_left': 146.8}
+{'batch': 15200, 'of': 38296, 'train_loss': 0.0424, 'seconds': 5774, 'minutes_left': 146.2}
+{'batch': 15300, 'of': 38296, 'train_loss': 0.0448, 'seconds': 5812, 'minutes_left': 145.6}
+{'batch': 15400, 'of': 38296, 'train_loss': 0.0602, 'seconds': 5850, 'minutes_left': 145.0}
+{'batch': 15500, 'of': 38296, 'train_loss': 0.0469, 'seconds': 5888, 'minutes_left': 144.3}
+{'batch': 15600, 'of': 38296, 'train_loss': 0.0381, 'seconds': 5928, 'minutes_left': 143.7}
+{'batch': 15700, 'of': 38296, 'train_loss': 0.0453, 'seconds': 5967, 'minutes_left': 143.1}
+{'batch': 15800, 'of': 38296, 'train_loss': 0.0503, 'seconds': 6005, 'minutes_left': 142.5}
+{'batch': 15900, 'of': 38296, 'train_loss': 0.0404, 'seconds': 6044, 'minutes_left': 141.9}
+{'batch': 16000, 'of': 38296, 'train_loss': 0.046, 'seconds': 6084, 'minutes_left': 141.3}
+{'batch': 16100, 'of': 38296, 'train_loss': 0.0345, 'seconds': 6120, 'minutes_left': 140.6}
+{'batch': 16200, 'of': 38296, 'train_loss': 0.0353, 'seconds': 6155, 'minutes_left': 139.9}
+{'batch': 16300, 'of': 38296, 'train_loss': 0.0575, 'seconds': 6194, 'minutes_left': 139.3}
+{'batch': 16400, 'of': 38296, 'train_loss': 0.0626, 'seconds': 6234, 'minutes_left': 138.7}
+{'batch': 16500, 'of': 38296, 'train_loss': 0.0671, 'seconds': 6273, 'minutes_left': 138.1}
+{'batch': 16600, 'of': 38296, 'train_loss': 0.0601, 'seconds': 6312, 'minutes_left': 137.5}
+{'batch': 16700, 'of': 38296, 'train_loss': 0.046, 'seconds': 6351, 'minutes_left': 136.9}
+{'batch': 16800, 'of': 38296, 'train_loss': 0.0413, 'seconds': 6391, 'minutes_left': 136.3}
+{'batch': 16900, 'of': 38296, 'train_loss': 0.039, 'seconds': 6430, 'minutes_left': 135.7}
+{'batch': 17000, 'of': 38296, 'train_loss': 0.0358, 'seconds': 6468, 'minutes_left': 135.1}
+{'batch': 17100, 'of': 38296, 'train_loss': 0.0315, 'seconds': 6507, 'minutes_left': 134.4}
+{'batch': 17200, 'of': 38296, 'train_loss': 0.0346, 'seconds': 6545, 'minutes_left': 133.8}
+{'batch': 17300, 'of': 38296, 'train_loss': 0.0454, 'seconds': 6584, 'minutes_left': 133.2}
+{'batch': 17400, 'of': 38296, 'train_loss': 0.038, 'seconds': 6623, 'minutes_left': 132.6}
+{'batch': 17500, 'of': 38296, 'train_loss': 0.0408, 'seconds': 6660, 'minutes_left': 131.9}
+{'batch': 17600, 'of': 38296, 'train_loss': 0.0356, 'seconds': 6699, 'minutes_left': 131.3}
+{'batch': 17700, 'of': 38296, 'train_loss': 0.0345, 'seconds': 6739, 'minutes_left': 130.7}
+{'batch': 17800, 'of': 38296, 'train_loss': 0.0412, 'seconds': 6778, 'minutes_left': 130.1}
+{'batch': 17900, 'of': 38296, 'train_loss': 0.0286, 'seconds': 6815, 'minutes_left': 129.4}
+{'batch': 18000, 'of': 38296, 'train_loss': 0.0193, 'seconds': 6852, 'minutes_left': 128.8}
+{'batch': 18100, 'of': 38296, 'train_loss': 0.0349, 'seconds': 6888, 'minutes_left': 128.1}
+{'batch': 18200, 'of': 38296, 'train_loss': 0.0381, 'seconds': 6925, 'minutes_left': 127.4}
+{'batch': 18300, 'of': 38296, 'train_loss': 0.0384, 'seconds': 6962, 'minutes_left': 126.8}
+{'batch': 18400, 'of': 38296, 'train_loss': 0.0377, 'seconds': 6999, 'minutes_left': 126.1}
+{'batch': 18500, 'of': 38296, 'train_loss': 0.0762, 'seconds': 7036, 'minutes_left': 125.5}
+{'batch': 18600, 'of': 38296, 'train_loss': 0.037, 'seconds': 7073, 'minutes_left': 124.8}
+{'batch': 18700, 'of': 38296, 'train_loss': 0.0458, 'seconds': 7110, 'minutes_left': 124.2}
+{'batch': 18800, 'of': 38296, 'train_loss': 0.045, 'seconds': 7149, 'minutes_left': 123.6}
+{'batch': 18900, 'of': 38296, 'train_loss': 0.0484, 'seconds': 7192, 'minutes_left': 123.0}
+{'batch': 19000, 'of': 38296, 'train_loss': 0.0399, 'seconds': 7234, 'minutes_left': 122.4}
+{'batch': 19100, 'of': 38296, 'train_loss': 0.0379, 'seconds': 7276, 'minutes_left': 121.9}
+{'batch': 19200, 'of': 38296, 'train_loss': 0.0252, 'seconds': 7319, 'minutes_left': 121.3}
+{'batch': 19300, 'of': 38296, 'train_loss': 0.0241, 'seconds': 7359, 'minutes_left': 120.7}
+{'batch': 19400, 'of': 38296, 'train_loss': 0.0266, 'seconds': 7399, 'minutes_left': 120.1}
+{'batch': 19500, 'of': 38296, 'train_loss': 0.0265, 'seconds': 7439, 'minutes_left': 119.5}
+{'batch': 19600, 'of': 38296, 'train_loss': 0.036, 'seconds': 7479, 'minutes_left': 118.9}
+{'batch': 19700, 'of': 38296, 'train_loss': 0.0335, 'seconds': 7518, 'minutes_left': 118.3}
+{'batch': 19800, 'of': 38296, 'train_loss': 0.0393, 'seconds': 7556, 'minutes_left': 117.6}
+{'batch': 19900, 'of': 38296, 'train_loss': 0.0316, 'seconds': 7595, 'minutes_left': 117.0}
+{'batch': 20000, 'of': 38296, 'train_loss': 0.0344, 'seconds': 7632, 'minutes_left': 116.4}
+{'batch': 20100, 'of': 38296, 'train_loss': 0.0215, 'seconds': 7669, 'minutes_left': 115.7}
+{'batch': 20200, 'of': 38296, 'train_loss': 0.0285, 'seconds': 7706, 'minutes_left': 115.1}
+{'batch': 20300, 'of': 38296, 'train_loss': 0.0418, 'seconds': 7740, 'minutes_left': 114.4}
+{'batch': 20400, 'of': 38296, 'train_loss': 0.0393, 'seconds': 7774, 'minutes_left': 113.7}
+{'batch': 20500, 'of': 38296, 'train_loss': 0.0391, 'seconds': 7810, 'minutes_left': 113.0}
+{'batch': 20600, 'of': 38296, 'train_loss': 0.0419, 'seconds': 7846, 'minutes_left': 112.3}
+{'batch': 20700, 'of': 38296, 'train_loss': 0.0256, 'seconds': 7882, 'minutes_left': 111.7}
+{'batch': 20800, 'of': 38296, 'train_loss': 0.0255, 'seconds': 7917, 'minutes_left': 111.0}
+{'batch': 20900, 'of': 38296, 'train_loss': 0.0287, 'seconds': 7953, 'minutes_left': 110.3}
+{'batch': 21000, 'of': 38296, 'train_loss': 0.0307, 'seconds': 7988, 'minutes_left': 109.7}
+{'batch': 21100, 'of': 38296, 'train_loss': 0.0204, 'seconds': 8023, 'minutes_left': 109.0}
+{'batch': 21200, 'of': 38296, 'train_loss': 0.0282, 'seconds': 8059, 'minutes_left': 108.3}
+{'batch': 21300, 'of': 38296, 'train_loss': 0.0308, 'seconds': 8094, 'minutes_left': 107.6}
+{'batch': 21400, 'of': 38296, 'train_loss': 0.0243, 'seconds': 8129, 'minutes_left': 107.0}
+{'batch': 21500, 'of': 38296, 'train_loss': 0.0265, 'seconds': 8164, 'minutes_left': 106.3}
+{'batch': 21600, 'of': 38296, 'train_loss': 0.0275, 'seconds': 8199, 'minutes_left': 105.6}
+{'batch': 21700, 'of': 38296, 'train_loss': 0.0294, 'seconds': 8234, 'minutes_left': 105.0}
+{'batch': 21800, 'of': 38296, 'train_loss': 0.0272, 'seconds': 8271, 'minutes_left': 104.3}
+{'batch': 21900, 'of': 38296, 'train_loss': 0.0218, 'seconds': 8307, 'minutes_left': 103.7}
+{'batch': 22000, 'of': 38296, 'train_loss': 0.0201, 'seconds': 8343, 'minutes_left': 103.0}
+{'batch': 22100, 'of': 38296, 'train_loss': 0.0208, 'seconds': 8379, 'minutes_left': 102.3}
+{'batch': 22200, 'of': 38296, 'train_loss': 0.0301, 'seconds': 8415, 'minutes_left': 101.7}
+{'batch': 22300, 'of': 38296, 'train_loss': 0.02, 'seconds': 8450, 'minutes_left': 101.0}
+{'batch': 22400, 'of': 38296, 'train_loss': 0.0193, 'seconds': 8486, 'minutes_left': 100.4}
+{'batch': 22500, 'of': 38296, 'train_loss': 0.0172, 'seconds': 8519, 'minutes_left': 99.7}
+{'batch': 22600, 'of': 38296, 'train_loss': 0.0194, 'seconds': 8553, 'minutes_left': 99.0}
+{'batch': 22700, 'of': 38296, 'train_loss': 0.0251, 'seconds': 8588, 'minutes_left': 98.3}
+{'batch': 22800, 'of': 38296, 'train_loss': 0.0274, 'seconds': 8622, 'minutes_left': 97.7}
+{'batch': 22900, 'of': 38296, 'train_loss': 0.0278, 'seconds': 8658, 'minutes_left': 97.0}
+{'batch': 23000, 'of': 38296, 'train_loss': 0.0237, 'seconds': 8692, 'minutes_left': 96.3}
+{'batch': 23100, 'of': 38296, 'train_loss': 0.0179, 'seconds': 8726, 'minutes_left': 95.7}
+{'batch': 23200, 'of': 38296, 'train_loss': 0.0171, 'seconds': 8761, 'minutes_left': 95.0}
+{'batch': 23300, 'of': 38296, 'train_loss': 0.0158, 'seconds': 8797, 'minutes_left': 94.4}
+{'batch': 23400, 'of': 38296, 'train_loss': 0.0159, 'seconds': 8831, 'minutes_left': 93.7}
+{'batch': 23500, 'of': 38296, 'train_loss': 0.0223, 'seconds': 8867, 'minutes_left': 93.0}
+{'batch': 23600, 'of': 38296, 'train_loss': 0.0207, 'seconds': 8902, 'minutes_left': 92.4}
+{'batch': 23700, 'of': 38296, 'train_loss': 0.0258, 'seconds': 8937, 'minutes_left': 91.7}
+{'batch': 23800, 'of': 38296, 'train_loss': 0.0233, 'seconds': 8973, 'minutes_left': 91.1}
+{'batch': 23900, 'of': 38296, 'train_loss': 0.0198, 'seconds': 9008, 'minutes_left': 90.4}
+{'batch': 24000, 'of': 38296, 'train_loss': 0.0376, 'seconds': 9043, 'minutes_left': 89.8}
+{'batch': 24100, 'of': 38296, 'train_loss': 0.0139, 'seconds': 9079, 'minutes_left': 89.1}
+{'batch': 24200, 'of': 38296, 'train_loss': 0.0161, 'seconds': 9115, 'minutes_left': 88.5}
+{'batch': 24300, 'of': 38296, 'train_loss': 0.0127, 'seconds': 9151, 'minutes_left': 87.8}
+{'batch': 24400, 'of': 38296, 'train_loss': 0.0164, 'seconds': 9187, 'minutes_left': 87.2}
+{'batch': 24500, 'of': 38296, 'train_loss': 0.0187, 'seconds': 9223, 'minutes_left': 86.6}
+{'batch': 24600, 'of': 38296, 'train_loss': 0.0129, 'seconds': 9258, 'minutes_left': 85.9}
+{'batch': 24700, 'of': 38296, 'train_loss': 0.0266, 'seconds': 9294, 'minutes_left': 85.3}
+{'batch': 24800, 'of': 38296, 'train_loss': 0.0208, 'seconds': 9328, 'minutes_left': 84.6}
+{'batch': 24900, 'of': 38296, 'train_loss': 0.0211, 'seconds': 9364, 'minutes_left': 84.0}
+{'batch': 25000, 'of': 38296, 'train_loss': 0.0141, 'seconds': 9400, 'minutes_left': 83.3}
+{'batch': 25100, 'of': 38296, 'train_loss': 0.0174, 'seconds': 9434, 'minutes_left': 82.7}
+{'batch': 25200, 'of': 38296, 'train_loss': 0.0325, 'seconds': 9469, 'minutes_left': 82.0}
+{'batch': 25300, 'of': 38296, 'train_loss': 0.0294, 'seconds': 9505, 'minutes_left': 81.4}
+{'batch': 25400, 'of': 38296, 'train_loss': 0.0236, 'seconds': 9541, 'minutes_left': 80.7}
+{'batch': 25500, 'of': 38296, 'train_loss': 0.0155, 'seconds': 9577, 'minutes_left': 80.1}
+{'batch': 25600, 'of': 38296, 'train_loss': 0.0172, 'seconds': 9611, 'minutes_left': 79.4}
+{'batch': 25700, 'of': 38296, 'train_loss': 0.018, 'seconds': 9646, 'minutes_left': 78.8}
+{'batch': 25800, 'of': 38296, 'train_loss': 0.0198, 'seconds': 9682, 'minutes_left': 78.2}
+{'batch': 25900, 'of': 38296, 'train_loss': 0.0149, 'seconds': 9717, 'minutes_left': 77.5}
+{'batch': 26000, 'of': 38296, 'train_loss': 0.0152, 'seconds': 9753, 'minutes_left': 76.9}
+{'batch': 26100, 'of': 38296, 'train_loss': 0.0244, 'seconds': 9788, 'minutes_left': 76.2}
+{'batch': 26200, 'of': 38296, 'train_loss': 0.032, 'seconds': 9823, 'minutes_left': 75.6}
+{'batch': 26300, 'of': 38296, 'train_loss': 0.0264, 'seconds': 9858, 'minutes_left': 74.9}
+{'batch': 26400, 'of': 38296, 'train_loss': 0.0202, 'seconds': 9893, 'minutes_left': 74.3}
+{'batch': 26500, 'of': 38296, 'train_loss': 0.0161, 'seconds': 9928, 'minutes_left': 73.7}
+{'batch': 26600, 'of': 38296, 'train_loss': 0.0125, 'seconds': 9963, 'minutes_left': 73.0}
+{'batch': 26700, 'of': 38296, 'train_loss': 0.0238, 'seconds': 9998, 'minutes_left': 72.4}
+{'batch': 26800, 'of': 38296, 'train_loss': 0.0114, 'seconds': 10034, 'minutes_left': 71.7}
+{'batch': 26900, 'of': 38296, 'train_loss': 0.0107, 'seconds': 10069, 'minutes_left': 71.1}
+{'batch': 27000, 'of': 38296, 'train_loss': 0.0176, 'seconds': 10102, 'minutes_left': 70.4}
+{'batch': 27100, 'of': 38296, 'train_loss': 0.0141, 'seconds': 10136, 'minutes_left': 69.8}
+{'batch': 27200, 'of': 38296, 'train_loss': 0.0119, 'seconds': 10172, 'minutes_left': 69.2}
+{'batch': 27300, 'of': 38296, 'train_loss': 0.0095, 'seconds': 10207, 'minutes_left': 68.5}
+{'batch': 27400, 'of': 38296, 'train_loss': 0.0199, 'seconds': 10243, 'minutes_left': 67.9}
+{'batch': 27500, 'of': 38296, 'train_loss': 0.0227, 'seconds': 10278, 'minutes_left': 67.2}
+{'batch': 27600, 'of': 38296, 'train_loss': 0.0263, 'seconds': 10313, 'minutes_left': 66.6}
+{'batch': 27700, 'of': 38296, 'train_loss': 0.0112, 'seconds': 10349, 'minutes_left': 66.0}
+{'batch': 27800, 'of': 38296, 'train_loss': 0.0137, 'seconds': 10384, 'minutes_left': 65.3}
+{'batch': 27900, 'of': 38296, 'train_loss': 0.0201, 'seconds': 10419, 'minutes_left': 64.7}
+{'batch': 28000, 'of': 38296, 'train_loss': 0.0157, 'seconds': 10454, 'minutes_left': 64.1}
+{'batch': 28100, 'of': 38296, 'train_loss': 0.0117, 'seconds': 10489, 'minutes_left': 63.4}
+{'batch': 28200, 'of': 38296, 'train_loss': 0.0184, 'seconds': 10524, 'minutes_left': 62.8}
+{'batch': 28300, 'of': 38296, 'train_loss': 0.0217, 'seconds': 10559, 'minutes_left': 62.2}
+{'batch': 28400, 'of': 38296, 'train_loss': 0.0103, 'seconds': 10594, 'minutes_left': 61.5}
+{'batch': 28500, 'of': 38296, 'train_loss': 0.0135, 'seconds': 10629, 'minutes_left': 60.9}
+{'batch': 28600, 'of': 38296, 'train_loss': 0.0082, 'seconds': 10663, 'minutes_left': 60.2}
+{'batch': 28700, 'of': 38296, 'train_loss': 0.0252, 'seconds': 10696, 'minutes_left': 59.6}
+{'batch': 28800, 'of': 38296, 'train_loss': 0.0182, 'seconds': 10730, 'minutes_left': 59.0}
+{'batch': 28900, 'of': 38296, 'train_loss': 0.0114, 'seconds': 10763, 'minutes_left': 58.3}
+{'batch': 29000, 'of': 38296, 'train_loss': 0.0094, 'seconds': 10797, 'minutes_left': 57.7}
+{'batch': 29100, 'of': 38296, 'train_loss': 0.0188, 'seconds': 10831, 'minutes_left': 57.0}
+{'batch': 29200, 'of': 38296, 'train_loss': 0.0133, 'seconds': 10865, 'minutes_left': 56.4}
+{'batch': 29300, 'of': 38296, 'train_loss': 0.0134, 'seconds': 10899, 'minutes_left': 55.8}
+{'batch': 29400, 'of': 38296, 'train_loss': 0.0092, 'seconds': 10932, 'minutes_left': 55.1}
+{'batch': 29500, 'of': 38296, 'train_loss': 0.02, 'seconds': 10966, 'minutes_left': 54.5}
+{'batch': 29600, 'of': 38296, 'train_loss': 0.0159, 'seconds': 10999, 'minutes_left': 53.9}
+{'batch': 29700, 'of': 38296, 'train_loss': 0.0168, 'seconds': 11033, 'minutes_left': 53.2}
+{'batch': 29800, 'of': 38296, 'train_loss': 0.0157, 'seconds': 11067, 'minutes_left': 52.6}
+{'batch': 29900, 'of': 38296, 'train_loss': 0.0203, 'seconds': 11103, 'minutes_left': 52.0}
+{'batch': 30000, 'of': 38296, 'train_loss': 0.0166, 'seconds': 11139, 'minutes_left': 51.3}
+{'batch': 30100, 'of': 38296, 'train_loss': 0.0168, 'seconds': 11174, 'minutes_left': 50.7}
+{'batch': 30200, 'of': 38296, 'train_loss': 0.0173, 'seconds': 11210, 'minutes_left': 50.1}
+{'batch': 30300, 'of': 38296, 'train_loss': 0.011, 'seconds': 11246, 'minutes_left': 49.5}
+{'batch': 30400, 'of': 38296, 'train_loss': 0.0104, 'seconds': 11282, 'minutes_left': 48.8}
+{'batch': 30500, 'of': 38296, 'train_loss': 0.0139, 'seconds': 11318, 'minutes_left': 48.2}
+{'batch': 30600, 'of': 38296, 'train_loss': 0.0137, 'seconds': 11354, 'minutes_left': 47.6}
+{'batch': 30700, 'of': 38296, 'train_loss': 0.0144, 'seconds': 11388, 'minutes_left': 47.0}
+{'batch': 30800, 'of': 38296, 'train_loss': 0.0124, 'seconds': 11424, 'minutes_left': 46.3}
+{'batch': 30900, 'of': 38296, 'train_loss': 0.0126, 'seconds': 11460, 'minutes_left': 45.7}
+{'batch': 31000, 'of': 38296, 'train_loss': 0.0125, 'seconds': 11496, 'minutes_left': 45.1}
+{'batch': 31100, 'of': 38296, 'train_loss': 0.0106, 'seconds': 11531, 'minutes_left': 44.5}
+{'batch': 31200, 'of': 38296, 'train_loss': 0.0131, 'seconds': 11567, 'minutes_left': 43.8}
+{'batch': 31300, 'of': 38296, 'train_loss': 0.0085, 'seconds': 11602, 'minutes_left': 43.2}
+{'batch': 31400, 'of': 38296, 'train_loss': 0.0129, 'seconds': 11638, 'minutes_left': 42.6}
+{'batch': 31500, 'of': 38296, 'train_loss': 0.0106, 'seconds': 11674, 'minutes_left': 42.0}
+{'batch': 31600, 'of': 38296, 'train_loss': 0.0227, 'seconds': 11709, 'minutes_left': 41.4}
+{'batch': 31700, 'of': 38296, 'train_loss': 0.0084, 'seconds': 11745, 'minutes_left': 40.7}
+{'batch': 31800, 'of': 38296, 'train_loss': 0.0099, 'seconds': 11780, 'minutes_left': 40.1}
+{'batch': 31900, 'of': 38296, 'train_loss': 0.0083, 'seconds': 11816, 'minutes_left': 39.5}
+{'batch': 32000, 'of': 38296, 'train_loss': 0.0074, 'seconds': 11851, 'minutes_left': 38.9}
+{'batch': 32100, 'of': 38296, 'train_loss': 0.01, 'seconds': 11886, 'minutes_left': 38.2}
+{'batch': 32200, 'of': 38296, 'train_loss': 0.01, 'seconds': 11920, 'minutes_left': 37.6}
+{'batch': 32300, 'of': 38296, 'train_loss': 0.0188, 'seconds': 11955, 'minutes_left': 37.0}
+{'batch': 32400, 'of': 38296, 'train_loss': 0.0124, 'seconds': 11990, 'minutes_left': 36.4}
+{'batch': 32500, 'of': 38296, 'train_loss': 0.0187, 'seconds': 12026, 'minutes_left': 35.7}
+{'batch': 32600, 'of': 38296, 'train_loss': 0.0164, 'seconds': 12061, 'minutes_left': 35.1}
+{'batch': 32700, 'of': 38296, 'train_loss': 0.0137, 'seconds': 12097, 'minutes_left': 34.5}
+{'batch': 32800, 'of': 38296, 'train_loss': 0.0086, 'seconds': 12132, 'minutes_left': 33.9}
+{'batch': 32900, 'of': 38296, 'train_loss': 0.0126, 'seconds': 12167, 'minutes_left': 33.3}
+{'batch': 33000, 'of': 38296, 'train_loss': 0.0143, 'seconds': 12201, 'minutes_left': 32.6}
+{'batch': 33100, 'of': 38296, 'train_loss': 0.016, 'seconds': 12236, 'minutes_left': 32.0}
+{'batch': 33200, 'of': 38296, 'train_loss': 0.0091, 'seconds': 12272, 'minutes_left': 31.4}
+{'batch': 33300, 'of': 38296, 'train_loss': 0.0105, 'seconds': 12307, 'minutes_left': 30.8}
+{'batch': 33400, 'of': 38296, 'train_loss': 0.009, 'seconds': 12342, 'minutes_left': 30.2}
+{'batch': 33500, 'of': 38296, 'train_loss': 0.0165, 'seconds': 12376, 'minutes_left': 29.5}
+{'batch': 33600, 'of': 38296, 'train_loss': 0.0132, 'seconds': 12409, 'minutes_left': 28.9}
+{'batch': 33700, 'of': 38296, 'train_loss': 0.02, 'seconds': 12443, 'minutes_left': 28.3}
+{'batch': 33800, 'of': 38296, 'train_loss': 0.0137, 'seconds': 12479, 'minutes_left': 27.7}
+{'batch': 33900, 'of': 38296, 'train_loss': 0.0081, 'seconds': 12515, 'minutes_left': 27.0}
+{'batch': 34000, 'of': 38296, 'train_loss': 0.0062, 'seconds': 12550, 'minutes_left': 26.4}
+{'batch': 34100, 'of': 38296, 'train_loss': 0.0148, 'seconds': 12586, 'minutes_left': 25.8}
+{'batch': 34200, 'of': 38296, 'train_loss': 0.0139, 'seconds': 12621, 'minutes_left': 25.2}
+{'batch': 34300, 'of': 38296, 'train_loss': 0.0112, 'seconds': 12657, 'minutes_left': 24.6}
+{'batch': 34400, 'of': 38296, 'train_loss': 0.01, 'seconds': 12692, 'minutes_left': 24.0}
+{'batch': 34500, 'of': 38296, 'train_loss': 0.0099, 'seconds': 12727, 'minutes_left': 23.3}
+{'batch': 34600, 'of': 38296, 'train_loss': 0.0108, 'seconds': 12762, 'minutes_left': 22.7}
+{'batch': 34700, 'of': 38296, 'train_loss': 0.0157, 'seconds': 12797, 'minutes_left': 22.1}
+{'batch': 34800, 'of': 38296, 'train_loss': 0.0127, 'seconds': 12832, 'minutes_left': 21.5}
+{'batch': 34900, 'of': 38296, 'train_loss': 0.0078, 'seconds': 12868, 'minutes_left': 20.9}
+{'batch': 35000, 'of': 38296, 'train_loss': 0.009, 'seconds': 12904, 'minutes_left': 20.3}
+{'batch': 35100, 'of': 38296, 'train_loss': 0.007, 'seconds': 12940, 'minutes_left': 19.6}
+{'batch': 35200, 'of': 38296, 'train_loss': 0.0092, 'seconds': 12976, 'minutes_left': 19.0}
+{'batch': 35300, 'of': 38296, 'train_loss': 0.0123, 'seconds': 13012, 'minutes_left': 18.4}
+{'batch': 35400, 'of': 38296, 'train_loss': 0.011, 'seconds': 13049, 'minutes_left': 17.8}
+{'batch': 35500, 'of': 38296, 'train_loss': 0.0174, 'seconds': 13085, 'minutes_left': 17.2}
+{'batch': 35600, 'of': 38296, 'train_loss': 0.0106, 'seconds': 13120, 'minutes_left': 16.6}
+{'batch': 35700, 'of': 38296, 'train_loss': 0.0123, 'seconds': 13155, 'minutes_left': 15.9}
+{'batch': 35800, 'of': 38296, 'train_loss': 0.015, 'seconds': 13189, 'minutes_left': 15.3}
+{'batch': 35900, 'of': 38296, 'train_loss': 0.0106, 'seconds': 13224, 'minutes_left': 14.7}
+{'batch': 36000, 'of': 38296, 'train_loss': 0.0187, 'seconds': 13259, 'minutes_left': 14.1}
+{'batch': 36100, 'of': 38296, 'train_loss': 0.0126, 'seconds': 13295, 'minutes_left': 13.5}
+{'batch': 36200, 'of': 38296, 'train_loss': 0.0082, 'seconds': 13331, 'minutes_left': 12.9}
+{'batch': 36300, 'of': 38296, 'train_loss': 0.0118, 'seconds': 13367, 'minutes_left': 12.2}
+{'batch': 36400, 'of': 38296, 'train_loss': 0.0123, 'seconds': 13403, 'minutes_left': 11.6}
+{'batch': 36500, 'of': 38296, 'train_loss': 0.0104, 'seconds': 13437, 'minutes_left': 11.0}
+{'batch': 36600, 'of': 38296, 'train_loss': 0.0071, 'seconds': 13472, 'minutes_left': 10.4}
+{'batch': 36700, 'of': 38296, 'train_loss': 0.0082, 'seconds': 13507, 'minutes_left': 9.8}
+{'batch': 36800, 'of': 38296, 'train_loss': 0.0101, 'seconds': 13542, 'minutes_left': 9.2}
+{'batch': 36900, 'of': 38296, 'train_loss': 0.0136, 'seconds': 13577, 'minutes_left': 8.6}
+{'batch': 37000, 'of': 38296, 'train_loss': 0.0135, 'seconds': 13611, 'minutes_left': 7.9}
+{'batch': 37100, 'of': 38296, 'train_loss': 0.0167, 'seconds': 13645, 'minutes_left': 7.3}
+{'batch': 37200, 'of': 38296, 'train_loss': 0.012, 'seconds': 13681, 'minutes_left': 6.7}
+{'batch': 37300, 'of': 38296, 'train_loss': 0.0052, 'seconds': 13717, 'minutes_left': 6.1}
+{'batch': 37400, 'of': 38296, 'train_loss': 0.0064, 'seconds': 13753, 'minutes_left': 5.5}
+{'batch': 37500, 'of': 38296, 'train_loss': 0.011, 'seconds': 13788, 'minutes_left': 4.9}
+{'batch': 37600, 'of': 38296, 'train_loss': 0.0171, 'seconds': 13823, 'minutes_left': 4.3}
+{'batch': 37700, 'of': 38296, 'train_loss': 0.008, 'seconds': 13858, 'minutes_left': 3.7}
+{'batch': 37800, 'of': 38296, 'train_loss': 0.0103, 'seconds': 13894, 'minutes_left': 3.0}
+{'batch': 37900, 'of': 38296, 'train_loss': 0.01, 'seconds': 13930, 'minutes_left': 2.4}
+{'batch': 38000, 'of': 38296, 'train_loss': 0.0119, 'seconds': 13965, 'minutes_left': 1.8}
+{'batch': 38100, 'of': 38296, 'train_loss': 0.0128, 'seconds': 14000, 'minutes_left': 1.2}
+{'batch': 38200, 'of': 38296, 'train_loss': 0.0072, 'seconds': 14036, 'minutes_left': 0.6}
+{'done': True, 'validation_loss': 0.0351, 'bf16': True, 'minutes': 234.7}
+saved runs/gemma3_v4/lora.pt
+training took 14216 s
+30bbaa58c0d050a9e55b6da7672ed7b2af025d938c6f659e527711d1f0cce82b  runs/gemma3_v4/lora.pt
+=== 2. 16 games on each gate day ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:06,  5.12it/s]Loading weights:  26%|██▌       | 89/340 [00:00<00:00, 374.51it/s]Loading weights:  41%|████▏     | 141/340 [00:00<00:00, 424.63it/s]Loading weights:  57%|█████▋    | 193/340 [00:00<00:00, 449.44it/s]Loading weights:  72%|███████▏  | 244/340 [00:00<00:00, 459.62it/s]Loading weights:  86%|████████▋ | 294/340 [00:00<00:00, 465.16it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 419.00it/s]
+ "model_calls": 4680,
+ "minutes": 6.0
+}
+day 0 took 369 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:39,  3.42it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:00, 306.75it/s]Loading weights:  44%|████▍     | 149/340 [00:00<00:00, 376.50it/s]Loading weights:  60%|█████▉    | 203/340 [00:00<00:00, 422.65it/s]Loading weights:  75%|███████▌  | 256/340 [00:00<00:00, 427.45it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 415.48it/s]
+ "model_calls": 4680,
+ "minutes": 5.4
+}
+day 2 took 337 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 42/340 [00:00<00:01, 258.84it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:00, 378.21it/s]Loading weights:  42%|████▏     | 144/340 [00:00<00:00, 420.91it/s]Loading weights:  58%|█████▊    | 196/340 [00:00<00:00, 456.16it/s]Loading weights:  72%|███████▏  | 244/340 [00:00<00:00, 459.23it/s]Loading weights:  86%|████████▌ | 291/340 [00:00<00:00, 453.71it/s]Loading weights:  99%|█████████▉| 338/340 [00:00<00:00, 456.60it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 436.53it/s]
+ "model_calls": 4686,
+ "minutes": 5.6
+}
+day 4 took 346 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<00:38,  8.91it/s]Loading weights:  23%|██▎       | 78/340 [00:00<00:00, 429.35it/s]Loading weights:  36%|███▌      | 123/340 [00:00<00:00, 436.92it/s]Loading weights:  53%|█████▎    | 180/340 [00:00<00:00, 486.88it/s]Loading weights:  69%|██████▉   | 234/340 [00:00<00:00, 502.65it/s]Loading weights:  85%|████████▍ | 288/340 [00:00<00:00, 513.75it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 473.26it/s]
+ "model_calls": 4684,
+ "minutes": 5.6
+}
+day 5 took 350 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:41,  3.33it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:00, 300.91it/s]Loading weights:  44%|████▍     | 149/340 [00:00<00:00, 374.41it/s]Loading weights:  60%|█████▉    | 203/340 [00:00<00:00, 339.45it/s]Loading weights:  74%|███████▍  | 252/340 [00:00<00:00, 374.07it/s]Loading weights:  90%|████████▉ | 305/340 [00:00<00:00, 415.71it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 373.37it/s]
+ "model_calls": 4675,
+ "minutes": 6.2
+}
+day 10 took 384 s
+=== 3. Probes ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<00:37,  9.04it/s]Loading weights:  24%|██▍       | 81/340 [00:00<00:00, 447.44it/s]Loading weights:  39%|███▉      | 134/340 [00:00<00:00, 480.71it/s]Loading weights:  59%|█████▉    | 200/340 [00:00<00:00, 548.32it/s]Loading weights:  75%|███████▌  | 256/340 [00:00<00:00, 546.33it/s]Loading weights:  92%|█████████▏| 312/340 [00:00<00:00, 549.36it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 483.63it/s]
+crafts covered: ['iron_pickaxe', 'rock_pickaxe', 'rock_sword', 'stone_pickaxe', 'stone_sword', 'wood_pickaxe', 'wood_sword']
+kept: {'short_after_fail': 144, 'enough_after_fail': 429, 'enough_far_away': 140, 'vault_failed': 8, 'day0': 43, 'renamed': 85, 'fail_repeat': 196, 'fail_bounce': 98}
+agent model: gemma3-1b -> google/gemma-3-1b-it
+short_after_fail   144 probes   same as teacher 96%   right kind of move 100%
+enough_after_fail  429 probes   same as teacher 96%   right kind of move 96%
+enough_far_away    140 probes   same as teacher 89%   right kind of move 97%
+vault_failed         8 probes   same as teacher 100%   right kind of move 100%
+day0                43 probes   same as teacher 95%   right kind of move 95%
+renamed             85 probes   same as teacher 78%   right kind of move 78%
+fail_repeat        196 probes   same as teacher 90%   right kind of move 100%
+fail_bounce         98 probes   same as teacher 87%   right kind of move 100%
+done in 2.1 min
+=== 4. Gate report ===
+=== Game tests (16 games per day; score out of 22) ===
+agent          day  score worst vaults tries pickaxe crafts max/game deaths
+
+
+gemma3_v4        0  19.88    11     16   194    100%     86        6      0
+gemma3_v4        2  19.62    15      0   271    100%    100        7      0
+gemma3_v4        4  19.25    15      0   244    100%    113        8      0
+gemma3_v4        5  19.88    15      0   303    100%    119        8      0
+gemma3_v4       10  18.69     7      0   201     94%    144       10      1
+
+=== Probes (share of situations where the agent made the right kind of move) ===
+agent          short_after_fa enough_after_f enough_far_awa   vault_failed           day0        renamed    fail_repeat    fail_bounce
+gemma3_v4                100%            96%            97%           100%            95%            78%           100%           100%
+
+=== Verdict for gemma3_v4 ===
+  [PASS] day 0 score >= 19.5 (16 games; about 0.5 is noise): 19.88
+  [PASS] day 0 opens all 16 vaults: 16
+  [PASS] day 0: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 6
+  [FAIL] day 0: no placing loop (at most 30 place() calls in any one game): 194
+  [PASS] day 2: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 7
+  [PASS] day 2: no placing loop (at most 30 place() calls in any one game): 4
+  [PASS] day 4: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 8
+  [PASS] day 4: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 8
+  [PASS] day 5: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 10: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 10
+  [FAIL] day 10: no placing loop (at most 30 place() calls in any one game): 95
+  [PASS] day 5 changed recipe furnace succeeds in >= 4/16 games: 13/16
+  [PASS] day 5 changed recipe rock_pickaxe succeeds in >= 4/16 games: 16/16
+  [PASS] day 5 changed recipe rock_sword succeeds in >= 4/16 games: 16/16
+  [PASS] probe short_after_fail >= 95%: 100%
+  [PASS] probe enough_after_fail >= 95%: 96%
+  [PASS] probe enough_far_away >= 90%: 97%
+  [PASS] probe vault_failed >= 100%: 100%
+  [PASS] probe day0 >= 90%: 95%
+  [PASS] probe renamed >= 72%: 78%
+  [PASS] probe fail_repeat >= 95%: 100%
+  [PASS] probe fail_bounce >= 95%: 100%
+  NOT READY: see the FAIL lines. Do not start the pod run.
+GATE FINISHED
+=== Saving results to /workspace-global/results/gate (exit status 0) ===

@@ -1,0 +1,70 @@
+=== Versions and host ===
+26dc2ae Amendment 10 (pre-pilot, Gemini review 8): fp32 parity gate uses hidden typed codes only (bug); pilot_checks exits 1 on a failed gate and reads a fixed arm list; uptake gate pooled per arm over days 1-5 plus a per-day floor; agent_runner stops if the cross-host training does not run; day-5 routing reported; N-B stated as run; declared same-key diagnostic (share kept at lag 3 by verb, in predict_phase2.py); dose models: ever_trained indicator
+torch 2.8.0+cu128 transformers 5.27.1 peft 0.22.0
+NVIDIA GeForce RTX 4090, 595.112.13
+seed 0, days 0..5, arms naive_best naive_random raw_best raw_random, store /workspace-global/results/pilot/exp0
+136d7492e991dea823e494aa0d8de180cf9bff3b156387ae688ee3b4fc638c2a  /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+=== Cached scoring check (must pass) ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:08,  4.96it/s]Loading weights:  35%|███▌      | 120/340 [00:00<00:00, 492.40it/s]Loading weights:  56%|█████▌    | 189/340 [00:00<00:00, 550.66it/s]Loading weights:  75%|███████▌  | 256/340 [00:00<00:00, 577.24it/s]Loading weights:  95%|█████████▍| 322/340 [00:00<00:00, 477.63it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 480.48it/s]
+loaded /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+open_vault screen of 1549 chars: max difference 1.20e-04 nats
+trade      screen of 1549 chars: max difference 1.16e-04 nats
+open_vault screen of 1156 chars: max difference 1.24e-04 nats
+trade      screen of 1156 chars: max difference 1.71e-04 nats
+open_vault screen of 1756 chars: max difference 1.02e-04 nats
+trade      screen of 1756 chars: max difference 1.27e-04 nats
+open_vault screen of 1271 chars: max difference 1.25e-04 nats
+trade      screen of 1271 chars: max difference 1.20e-04 nats
+open_vault screen of 1282 chars: max difference 1.63e-04 nats
+trade      screen of 1282 chars: max difference 1.40e-04 nats
+open_vault screen of 1122 chars: max difference 1.11e-04 nats
+trade      screen of 1122 chars: max difference 1.19e-04 nats
+uncached: 81.0 s, cached: 6.0 s, speed-up 13.5x (12 sets of 201 answers)
+largest difference: 1.71e-04 nats (tolerance 5e-04)
+RESULT: PASS
+=== Same weights on this host as on the Phase 0 host (reported, Amendment 8 6.3) ===
+tensor hash: e649fcf11dc9ef4f2fb031fbcb8448cb39e5a180b95837d9c835de1ddcfe643b
+CROSS-HOST: PASS (identical file)
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:10,  2.59it/s]Loading weights:  31%|███       | 104/340 [00:00<00:00, 278.97it/s]Loading weights:  51%|█████     | 172/340 [00:00<00:00, 387.52it/s]Loading weights:  69%|██████▉   | 235/340 [00:00<00:00, 448.69it/s]Loading weights:  87%|████████▋ | 297/340 [00:00<00:00, 476.29it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 377.65it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+test day 0: [4, 22, 15, 22, 15, 22, 22, 22] mean 18.0 | day0 retention: [4, 22, 15, 22, 15, 22, 22, 22] mean 18.0 vaults 7/8 (173 s)
+done in 2.9 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:42,  3.32it/s]Loading weights:  31%|███       | 104/340 [00:00<00:00, 331.09it/s]Loading weights:  48%|████▊     | 164/340 [00:00<00:00, 403.05it/s]Loading weights:  65%|██████▌   | 222/340 [00:00<00:00, 438.52it/s]Loading weights:  81%|████████▏ | 277/340 [00:00<00:00, 386.06it/s]Loading weights:  96%|█████████▌| 325/340 [00:00<00:00, 409.13it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 373.36it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 540 code-probe pairs (1000 refs); day 1 typed codes, hidden probe, mean gain -3.9474 nats
+done in 16.4 min
+day 0: done
+naive_best day 1: done in 965 s
+naive_random day 1: done in 902 s
+raw_best day 1: done in 955 s
+raw_random day 1: done in 1044 s
+fp32 parity night: done in 861 s
+naive_random day 2: done in 799 s
+raw_best day 2: done in 1147 s
+raw_random day 2: done in 1010 s
+naive_best day 2: done in 960 s
+raw_best day 3: done in 995 s
+raw_random day 3: done in 1006 s
+naive_best day 3: done in 981 s
+naive_random day 3: done in 819 s
+raw_random day 4: done in 967 s
+naive_best day 4: done in 840 s
+naive_random day 4: done in 784 s
+raw_best day 4: done in 941 s
+naive_best day 5: done in 815 s
+naive_random day 5: done in 777 s
+raw_best day 5: done in 992 s
+raw_random day 5: done in 983 s
+RUNNER FINISHED
+deleting pod 43jp5px1iotekv

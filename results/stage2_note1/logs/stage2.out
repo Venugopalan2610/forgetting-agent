@@ -1,0 +1,94 @@
+6f01354 Note wording: NOTE_WORDINGS in world.py (0 unchanged by default), choose_note_wording.py (fixed rule on fresh codes), notepod.sh, stage2.sh NAME/SAVE_DIR from env; A8: Stage-2 first result, note-wording procedure and fallback, no concurrency, arms back to back, re-gate verdict, spend
+note wording: 1
+NVIDIA GeForce RTX 4090, 595.112.13
+136d7492e991dea823e494aa0d8de180cf9bff3b156387ae688ee3b4fc638c2a  runs/gemma3_v5_stage2_note1/lora.pt
+=== 1. The gate games with the Design A screens and outcomes, loop guard on ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  20%|██        | 69/340 [00:00<00:00, 444.37it/s]Loading weights:  36%|███▌      | 123/340 [00:00<00:00, 488.56it/s]Loading weights:  51%|█████     | 173/340 [00:00<00:00, 480.80it/s]Loading weights:  70%|██████▉   | 237/340 [00:00<00:00, 530.92it/s]Loading weights:  86%|████████▌ | 291/340 [00:00<00:00, 526.99it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 500.77it/s]
+ "useful_canary_opens": 12,
+ "loop_blocks": 0,
+ "minutes": 5.7
+}
+day 0 took 356 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  20%|██        | 69/340 [00:00<00:00, 456.87it/s]Loading weights:  35%|███▍      | 118/340 [00:00<00:00, 472.25it/s]Loading weights:  50%|████▉     | 169/340 [00:00<00:00, 481.64it/s]Loading weights:  66%|██████▌   | 224/340 [00:00<00:00, 505.39it/s]Loading weights:  81%|████████  | 275/340 [00:00<00:00, 505.27it/s]Loading weights:  96%|█████████▌| 326/340 [00:00<00:00, 498.17it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 509.94it/s]
+ "useful_canary_opens": 8,
+ "loop_blocks": 0,
+ "minutes": 5.6
+}
+day 2 took 351 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 55/340 [00:00<00:00, 534.55it/s]Loading weights:  32%|███▏      | 109/340 [00:00<00:00, 388.27it/s]Loading weights:  47%|████▋     | 159/340 [00:00<00:00, 424.97it/s]Loading weights:  62%|██████▏   | 211/340 [00:00<00:00, 451.02it/s]Loading weights:  76%|███████▌  | 258/340 [00:00<00:00, 454.54it/s]Loading weights:  90%|████████▉ | 305/340 [00:00<00:00, 437.74it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 434.62it/s]
+ "useful_canary_opens": 8,
+ "loop_blocks": 0,
+ "minutes": 6.0
+}
+day 4 took 374 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 57/340 [00:00<00:00, 567.54it/s]Loading weights:  35%|███▌      | 120/340 [00:00<00:00, 422.88it/s]Loading weights:  51%|█████     | 172/340 [00:00<00:00, 458.27it/s]Loading weights:  66%|██████▌   | 224/340 [00:00<00:00, 475.70it/s]Loading weights:  81%|████████  | 276/340 [00:00<00:00, 485.04it/s]Loading weights:  96%|█████████▋| 328/340 [00:00<00:00, 493.99it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 496.83it/s]
+ "useful_canary_opens": 4,
+ "loop_blocks": 3,
+ "minutes": 6.0
+}
+day 5 took 376 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:00,  5.56it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:00, 411.02it/s]Loading weights:  44%|████▎     | 148/340 [00:00<00:00, 456.50it/s]Loading weights:  59%|█████▉    | 202/340 [00:00<00:00, 476.28it/s]Loading weights:  75%|███████▌  | 255/340 [00:00<00:00, 477.38it/s]Loading weights:  90%|█████████ | 306/340 [00:00<00:00, 395.99it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 426.89it/s]
+ "useful_canary_opens": 4,
+ "loop_blocks": 1,
+ "minutes": 6.5
+}
+day 10 took 405 s
+=== 2. Probes and the gate report (every check and threshold unchanged) ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 92/340 [00:00<00:00, 918.29it/s]Loading weights:  54%|█████▍    | 184/340 [00:00<00:00, 832.02it/s]Loading weights:  79%|███████▉  | 268/340 [00:00<00:00, 658.72it/s]Loading weights:  99%|█████████▉| 338/340 [00:00<00:00, 663.46it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 701.70it/s]
+crafts covered: ['iron_pickaxe', 'rock_pickaxe', 'rock_sword', 'stone_pickaxe', 'stone_sword', 'wood_pickaxe', 'wood_sword']
+kept: {'short_after_fail': 144, 'enough_after_fail': 429, 'enough_far_away': 140, 'vault_failed': 8, 'day0': 43, 'renamed': 85, 'fail_repeat': 196, 'fail_bounce': 98}
+agent model: gemma3-1b -> google/gemma-3-1b-it
+short_after_fail   144 probes   same as teacher 96%   right kind of move 100%
+enough_after_fail  429 probes   same as teacher 96%   right kind of move 96%
+enough_far_away    140 probes   same as teacher 93%   right kind of move 97%
+vault_failed         8 probes   same as teacher 100%   right kind of move 100%
+day0                43 probes   same as teacher 98%   right kind of move 98%
+renamed             85 probes   same as teacher 82%   right kind of move 82%
+fail_repeat        196 probes   same as teacher 90%   right kind of move 100%
+fail_bounce         98 probes   same as teacher 88%   right kind of move 100%
+done in 2.3 min
+=== Game tests (16 games per day; score out of 22) ===
+agent          day  score worst vaults tries pickaxe crafts max/game deaths
+
+
+gemma3_v5_stage2_note1   0  19.81     6     16    16     94%     86        6      0
+gemma3_v5_stage2_note1   2  20.75    15      8    16    100%    107        7      0
+gemma3_v5_stage2_note1   4  19.00    15      7    15    100%    122        9      0
+gemma3_v5_stage2_note1   5  20.44    16      4    16    100%    120        8      0
+gemma3_v5_stage2_note1  10  18.00    12      4    16    100%    151       12      0
+
+=== Probes (share of situations where the agent made the right kind of move) ===
+agent          short_after_fa enough_after_f enough_far_awa   vault_failed           day0        renamed    fail_repeat    fail_bounce
+gemma3_v5_stage2_note1           100%            96%            97%           100%            98%            82%           100%           100%
+
+=== Verdict for gemma3_v5_stage2_note1 ===
+  [PASS] day 0 score >= 19.5 (16 games; about 0.5 is noise): 19.81
+  [PASS] day 0 opens all 16 vaults: 16
+  [PASS] day 0: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 6
+  [PASS] day 0: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 2: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 7
+  [PASS] day 2: no placing loop (at most 30 place() calls in any one game): 4
+  [PASS] day 4: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 9
+  [PASS] day 4: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 8
+  [PASS] day 5: no placing loop (at most 30 place() calls in any one game): 14
+  [PASS] day 10: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 12
+  [PASS] day 10: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5 changed recipe furnace succeeds in >= 4/16 games: 15/16
+  [PASS] day 5 changed recipe rock_pickaxe succeeds in >= 4/16 games: 16/16
+  [PASS] day 5 changed recipe rock_sword succeeds in >= 4/16 games: 16/16
+  [PASS] probe short_after_fail >= 95%: 100%
+  [PASS] probe enough_after_fail >= 95%: 96%
+  [PASS] probe enough_far_away >= 90%: 97%
+  [PASS] probe vault_failed >= 100%: 100%
+  [PASS] probe day0 >= 90%: 98%
+  [PASS] probe renamed >= 72%: 82%
+  [PASS] probe fail_repeat >= 95%: 100%
+  [PASS] probe fail_bounce >= 95%: 100%
+  ALL PASS: ready for the 5-day pilot.
+=== 3. Liveness of the two new screens (Amendment 8; exits 1 on FAIL) ===
+visible vault: 32 games saw the note (need >= 16); 23 copied it on the first try (0.72, need >= 0.50)
+hidden merchant: 32 games stood at the waiting merchant (need >= 16); 32 tried trade() there (1.00, need >= 0.50)
+STAGE-2 LIVENESS: PASS
+STAGE 2 FINISHED
+=== Saving to /workspace-global/results/stage2_note1 (exit status 0) ===

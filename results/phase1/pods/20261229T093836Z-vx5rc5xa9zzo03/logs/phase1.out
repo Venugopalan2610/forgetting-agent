@@ -1,0 +1,577 @@
+=== 0. Versions and host ===
+bc3456b Phase 1 runner: one pod per seed, each run saved to the volume as it ends, resume, routing check enforced (pulse_chase exit 3); rule smoke test (rule_smoke.sh, rule_smoke_checks.py, DUMP_TRAIN_ROWS in night.py); plans marked amendment 8; run lists for seeds 101-103
+torch 2.8.0+cu128 transformers 5.27.1 peft 0.22.0
+NVIDIA GeForce RTX 4090, 595.112.13
+host: ? pod vx5rc5xa9zzo03
+136d7492e991dea823e494aa0d8de180cf9bff3b156387ae688ee3b4fc638c2a  /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+=== 1. Cached scoring gives the same numbers as uncached (must pass) ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 57/340 [00:00<00:00, 558.65it/s]Loading weights:  39%|███▉      | 132/340 [00:00<00:00, 468.40it/s]Loading weights:  54%|█████▎    | 182/340 [00:00<00:00, 471.28it/s]Loading weights:  68%|██████▊   | 231/340 [00:00<00:00, 474.98it/s]Loading weights:  82%|████████▏ | 280/340 [00:00<00:00, 467.10it/s]Loading weights:  96%|█████████▋| 328/340 [00:00<00:00, 460.17it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 484.68it/s]
+loaded /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+open_vault screen of 1549 chars: max difference 1.20e-04 nats
+trade      screen of 1549 chars: max difference 1.16e-04 nats
+open_vault screen of 1156 chars: max difference 1.24e-04 nats
+trade      screen of 1156 chars: max difference 1.71e-04 nats
+open_vault screen of 1756 chars: max difference 1.02e-04 nats
+trade      screen of 1756 chars: max difference 1.27e-04 nats
+open_vault screen of 1271 chars: max difference 1.25e-04 nats
+trade      screen of 1271 chars: max difference 1.20e-04 nats
+open_vault screen of 1282 chars: max difference 1.63e-04 nats
+trade      screen of 1282 chars: max difference 1.40e-04 nats
+open_vault screen of 1122 chars: max difference 1.11e-04 nats
+trade      screen of 1122 chars: max difference 1.19e-04 nats
+uncached: 83.6 s, cached: 9.2 s, speed-up 9.1x (12 sets of 201 answers)
+largest difference: 1.71e-04 nats (tolerance 5e-04)
+RESULT: PASS
+=== 2. Same weights on this host as on the Phase 0 host (reported) ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   6%|▌         | 20/340 [00:00<00:01, 199.83it/s]Loading weights:  19%|█▊        | 63/340 [00:00<00:00, 335.07it/s]Loading weights:  29%|██▊       | 97/340 [00:00<00:00, 325.78it/s]Loading weights:  38%|███▊      | 130/340 [00:00<00:00, 316.99it/s]Loading weights:  48%|████▊     | 162/340 [00:00<00:00, 255.92it/s]Loading weights:  56%|█████▌    | 190/340 [00:00<00:00, 260.02it/s]Loading weights:  66%|██████▌   | 224/340 [00:00<00:00, 275.71it/s]Loading weights:  74%|███████▍  | 253/340 [00:00<00:00, 276.00it/s]Loading weights:  85%|████████▌ | 289/340 [00:01<00:00, 298.04it/s]Loading weights:  96%|█████████▌| 326/340 [00:01<00:00, 313.10it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 285.73it/s]
+trainable params: 13,045,760 || all params: 1,012,931,712 || trainable%: 1.2879
+loading training data from data/scrubbed_skill_train.jsonl
+2000 training examples, 32 validation examples
+each batch padded to its own longest example (at most 800), loss over the last 16 positions
+validation loss before training: 11.5599
+{'batch': 100, 'of': 500, 'train_loss': 1.1948, 'seconds': 40, 'minutes_left': 2.6}
+{'batch': 200, 'of': 500, 'train_loss': 0.3763, 'seconds': 79, 'minutes_left': 2.0}
+{'batch': 300, 'of': 500, 'train_loss': 0.3622, 'seconds': 114, 'minutes_left': 1.3}
+{'batch': 400, 'of': 500, 'train_loss': 0.3141, 'seconds': 150, 'minutes_left': 0.6}
+{'batch': 500, 'of': 500, 'train_loss': 0.2957, 'seconds': 187, 'minutes_left': 0.0}
+{'done': True, 'validation_loss': 0.3112, 'bf16': True, 'minutes': 3.1}
+saved runs/p0_nk_here/lora.pt
+tensor hash: e649fcf11dc9ef4f2fb031fbcb8448cb39e5a180b95837d9c835de1ddcfe643b
+CROSS-HOST: PASS (identical file)
+=== 3. Rule smoke test: naive, gist, masked (Amendment 8, section 4) ===
+rule_smoke.sh exit 0 in 2350 s
+[PASS] naive: today's rows are never masked (2898 rows)
+[PASS] naive: today's rows include code rows 
+[PASS] naive: replays nothing (0 replayed rows)
+[PASS] gist: today's rows are never masked (2715 rows)
+[PASS] gist: today's rows include code rows 
+[PASS] gist: replays rows (2706)
+[PASS] gist: no replayed code action 
+[PASS] gist: no replayed screen shows a code (0 screens)
+[PASS] gist: replayed rows are never masked 
+[PASS] masked: today's rows are never masked (2848 rows)
+[PASS] masked: today's rows include code rows 
+[PASS] masked: replays code rows (16 of 2708)
+[PASS] masked: exactly the code is masked in every replayed code row []
+[PASS] masked: nothing masked in other replayed rows 
+[PASS] masked: masked_code_tokens = 4 per replayed code row (64 vs 64)
+RULE SMOKE CHECKS: PASS
+=== 4. Pulse-chase runs ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+keys by role: {'pulsed': 12, 'unseen': 4, 'seen_only': 6, 'competitor': 0, 'spaced': 0}; 234 planted rows in 231 batches; 200 references -> plans/s101_scrubbed.json
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_scrubbed.json", "seed": 101, "regime": "scrubbed", "amendment": 8, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 0.0002, "weight_decay": 0.01, "batch_size": 4, "total_batches": 4801}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<00:36,  9.21it/s]Loading weights:  17%|█▋        | 57/340 [00:00<00:00, 315.51it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:00, 332.98it/s]Loading weights:  38%|███▊      | 128/340 [00:00<00:00, 258.64it/s]Loading weights:  46%|████▌     | 156/340 [00:00<00:00, 264.12it/s]Loading weights:  54%|█████▍    | 185/340 [00:00<00:00, 269.97it/s]Loading weights:  63%|██████▎   | 214/340 [00:00<00:00, 275.44it/s]Loading weights:  71%|███████▏  | 243/340 [00:00<00:00, 279.52it/s]Loading weights:  80%|████████  | 272/340 [00:00<00:00, 281.81it/s]Loading weights:  89%|████████▉ | 302/340 [00:01<00:00, 278.06it/s]Loading weights:  99%|█████████▉| 336/340 [00:01<00:00, 295.13it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 280.23it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 22 keys after 0 batches in 34 s
+routing check: 0 of 22 keys below 0.95 []
+{"batch": 100, "of": 4801, "train_loss": 0.1086, "planted_rows": 16, "seconds": 81}
+{"batch": 200, "of": 4801, "train_loss": 0.0829, "planted_rows": 32, "seconds": 119}
+{"batch": 300, "of": 4801, "train_loss": 0.1054, "planted_rows": 48, "seconds": 157}
+{"batch": 400, "of": 4801, "train_loss": 0.076, "planted_rows": 64, "seconds": 195}
+scored 22 keys after 400 batches in 35 s
+{"batch": 500, "of": 4801, "train_loss": 0.1099, "planted_rows": 96, "seconds": 270}
+{"batch": 600, "of": 4801, "train_loss": 0.0869, "planted_rows": 128, "seconds": 309}
+{"batch": 700, "of": 4801, "train_loss": 0.1195, "planted_rows": 168, "seconds": 348}
+{"batch": 800, "of": 4801, "train_loss": 0.176, "planted_rows": 230, "seconds": 388}
+scored 22 keys after 800 batches in 33 s
+scored 22 keys after 825 batches in 33 s
+{"batch": 900, "of": 4801, "train_loss": 0.072, "planted_rows": 230, "seconds": 499}
+scored 22 keys after 900 batches in 37 s
+{"batch": 1000, "of": 4801, "train_loss": 0.0546, "planted_rows": 230, "seconds": 577}
+scored 22 keys after 1050 batches in 35 s
+{"batch": 1100, "of": 4801, "train_loss": 0.0666, "planted_rows": 230, "seconds": 652}
+{"batch": 1200, "of": 4801, "train_loss": 0.052, "planted_rows": 230, "seconds": 690}
+{"batch": 1300, "of": 4801, "train_loss": 0.0624, "planted_rows": 230, "seconds": 729}
+scored 22 keys after 1300 batches in 33 s
+{"batch": 1400, "of": 4801, "train_loss": 0.04, "planted_rows": 230, "seconds": 802}
+{"batch": 1500, "of": 4801, "train_loss": 0.0405, "planted_rows": 230, "seconds": 842}
+{"batch": 1600, "of": 4801, "train_loss": 0.0591, "planted_rows": 230, "seconds": 881}
+{"batch": 1700, "of": 4801, "train_loss": 0.0424, "planted_rows": 230, "seconds": 920}
+{"batch": 1800, "of": 4801, "train_loss": 0.0514, "planted_rows": 230, "seconds": 960}
+scored 22 keys after 1800 batches in 34 s
+{"batch": 1900, "of": 4801, "train_loss": 0.0681, "planted_rows": 230, "seconds": 1034}
+{"batch": 2000, "of": 4801, "train_loss": 0.0836, "planted_rows": 230, "seconds": 1074}
+{"batch": 2100, "of": 4801, "train_loss": 0.0485, "planted_rows": 230, "seconds": 1114}
+{"batch": 2200, "of": 4801, "train_loss": 0.0757, "planted_rows": 230, "seconds": 1153}
+{"batch": 2300, "of": 4801, "train_loss": 0.0429, "planted_rows": 230, "seconds": 1193}
+{"batch": 2400, "of": 4801, "train_loss": 0.0631, "planted_rows": 230, "seconds": 1232}
+{"batch": 2500, "of": 4801, "train_loss": 0.0672, "planted_rows": 230, "seconds": 1272}
+{"batch": 2600, "of": 4801, "train_loss": 0.0879, "planted_rows": 230, "seconds": 1311}
+{"batch": 2700, "of": 4801, "train_loss": 0.0825, "planted_rows": 230, "seconds": 1351}
+{"batch": 2800, "of": 4801, "train_loss": 0.1165, "planted_rows": 230, "seconds": 1391}
+scored 22 keys after 2800 batches in 33 s
+{"batch": 2900, "of": 4801, "train_loss": 0.1055, "planted_rows": 230, "seconds": 1465}
+{"batch": 3000, "of": 4801, "train_loss": 0.1005, "planted_rows": 230, "seconds": 1504}
+{"batch": 3100, "of": 4801, "train_loss": 0.0637, "planted_rows": 230, "seconds": 1544}
+{"batch": 3200, "of": 4801, "train_loss": 0.0592, "planted_rows": 230, "seconds": 1584}
+{"batch": 3300, "of": 4801, "train_loss": 0.0621, "planted_rows": 230, "seconds": 1623}
+{"batch": 3400, "of": 4801, "train_loss": 0.0993, "planted_rows": 230, "seconds": 1662}
+{"batch": 3500, "of": 4801, "train_loss": 0.0502, "planted_rows": 230, "seconds": 1701}
+{"batch": 3600, "of": 4801, "train_loss": 0.0602, "planted_rows": 230, "seconds": 1741}
+{"batch": 3700, "of": 4801, "train_loss": 0.079, "planted_rows": 230, "seconds": 1780}
+{"batch": 3800, "of": 4801, "train_loss": 0.0798, "planted_rows": 230, "seconds": 1820}
+scored 22 keys after 3800 batches in 34 s
+{"batch": 3900, "of": 4801, "train_loss": 0.1612, "planted_rows": 230, "seconds": 1893}
+{"batch": 4000, "of": 4801, "train_loss": 0.0741, "planted_rows": 230, "seconds": 1932}
+{"batch": 4100, "of": 4801, "train_loss": 0.0581, "planted_rows": 230, "seconds": 1971}
+{"batch": 4200, "of": 4801, "train_loss": 0.0395, "planted_rows": 230, "seconds": 2010}
+{"batch": 4300, "of": 4801, "train_loss": 0.0342, "planted_rows": 230, "seconds": 2049}
+{"batch": 4400, "of": 4801, "train_loss": 0.0669, "planted_rows": 230, "seconds": 2087}
+{"batch": 4500, "of": 4801, "train_loss": 0.0518, "planted_rows": 230, "seconds": 2125}
+{"batch": 4600, "of": 4801, "train_loss": 0.042, "planted_rows": 230, "seconds": 2163}
+{"batch": 4700, "of": 4801, "train_loss": 0.0358, "planted_rows": 230, "seconds": 2203}
+{"batch": 4800, "of": 4801, "train_loss": 0.0708, "planted_rows": 230, "seconds": 2242}
+scored 22 keys after 4800 batches in 33 s
+scored 22 keys after 4801 batches in 33 s
+done in 38.5 min
+s101_scrubbed_lr2e-4_wd0.01: exit 0 after 2316 s
+s101_scrubbed_lr2e-4_wd0.01: saved to /workspace-global/results/phase1/runs/s101_scrubbed_lr2e-4_wd0.01
+agent model: gemma3-1b -> google/gemma-3-1b-it
+keys by role: {'pulsed': 12, 'unseen': 4, 'seen_only': 6, 'competitor': 16, 'spaced': 0}; 474 planted rows in 471 batches; 200 references -> plans/s101_competitive.json
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_competitive.json", "seed": 101, "regime": "competitive", "amendment": 8, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 0.0002, "weight_decay": 0.01, "batch_size": 4, "total_batches": 4801}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:40,  3.36it/s]Loading weights:  24%|██▍       | 82/340 [00:00<00:00, 262.97it/s]Loading weights:  38%|███▊      | 129/340 [00:00<00:00, 316.18it/s]Loading weights:  51%|█████     | 174/340 [00:00<00:00, 278.72it/s]Loading weights:  62%|██████▏   | 211/340 [00:00<00:00, 298.02it/s]Loading weights:  73%|███████▎  | 247/340 [00:00<00:00, 311.01it/s]Loading weights:  83%|████████▎ | 283/340 [00:01<00:00, 267.37it/s]Loading weights:  92%|█████████▏| 314/340 [00:01<00:00, 277.36it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 263.13it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 38 keys after 0 batches in 57 s
+routing check: 0 of 38 keys below 0.95 []
+{"batch": 100, "of": 4801, "train_loss": 0.1164, "planted_rows": 16, "seconds": 104}
+{"batch": 200, "of": 4801, "train_loss": 0.0818, "planted_rows": 32, "seconds": 142}
+{"batch": 300, "of": 4801, "train_loss": 0.0866, "planted_rows": 48, "seconds": 180}
+{"batch": 400, "of": 4801, "train_loss": 0.1318, "planted_rows": 64, "seconds": 218}
+scored 38 keys after 400 batches in 60 s
+{"batch": 500, "of": 4801, "train_loss": 0.113, "planted_rows": 96, "seconds": 317}
+{"batch": 600, "of": 4801, "train_loss": 0.1009, "planted_rows": 128, "seconds": 355}
+{"batch": 700, "of": 4801, "train_loss": 0.0987, "planted_rows": 168, "seconds": 393}
+{"batch": 800, "of": 4801, "train_loss": 0.1353, "planted_rows": 230, "seconds": 432}
+scored 38 keys after 800 batches in 57 s
+scored 38 keys after 825 batches in 57 s
+{"batch": 900, "of": 4801, "train_loss": 0.1345, "planted_rows": 240, "seconds": 586}
+scored 38 keys after 900 batches in 57 s
+{"batch": 1000, "of": 4801, "train_loss": 0.109, "planted_rows": 249, "seconds": 681}
+scored 38 keys after 1050 batches in 57 s
+{"batch": 1100, "of": 4801, "train_loss": 0.0583, "planted_rows": 250, "seconds": 776}
+{"batch": 1200, "of": 4801, "train_loss": 0.053, "planted_rows": 260, "seconds": 814}
+{"batch": 1300, "of": 4801, "train_loss": 0.0597, "planted_rows": 261, "seconds": 852}
+scored 38 keys after 1300 batches in 59 s
+{"batch": 1400, "of": 4801, "train_loss": 0.044, "planted_rows": 270, "seconds": 951}
+{"batch": 1500, "of": 4801, "train_loss": 0.029, "planted_rows": 279, "seconds": 989}
+{"batch": 1600, "of": 4801, "train_loss": 0.0584, "planted_rows": 280, "seconds": 1027}
+{"batch": 1700, "of": 4801, "train_loss": 0.0896, "planted_rows": 290, "seconds": 1065}
+{"batch": 1800, "of": 4801, "train_loss": 0.1187, "planted_rows": 290, "seconds": 1103}
+scored 38 keys after 1800 batches in 57 s
+{"batch": 1900, "of": 4801, "train_loss": 0.171, "planted_rows": 300, "seconds": 1198}
+{"batch": 2000, "of": 4801, "train_loss": 0.1365, "planted_rows": 309, "seconds": 1236}
+{"batch": 2100, "of": 4801, "train_loss": 0.0728, "planted_rows": 310, "seconds": 1274}
+{"batch": 2200, "of": 4801, "train_loss": 0.0944, "planted_rows": 320, "seconds": 1313}
+{"batch": 2300, "of": 4801, "train_loss": 0.0473, "planted_rows": 321, "seconds": 1351}
+{"batch": 2400, "of": 4801, "train_loss": 0.0586, "planted_rows": 330, "seconds": 1388}
+{"batch": 2500, "of": 4801, "train_loss": 0.0857, "planted_rows": 339, "seconds": 1426}
+{"batch": 2600, "of": 4801, "train_loss": 0.0786, "planted_rows": 340, "seconds": 1464}
+{"batch": 2700, "of": 4801, "train_loss": 0.0843, "planted_rows": 350, "seconds": 1502}
+{"batch": 2800, "of": 4801, "train_loss": 0.073, "planted_rows": 350, "seconds": 1540}
+scored 38 keys after 2800 batches in 56 s
+{"batch": 2900, "of": 4801, "train_loss": 0.1767, "planted_rows": 360, "seconds": 1633}
+{"batch": 3000, "of": 4801, "train_loss": 0.1254, "planted_rows": 369, "seconds": 1671}
+{"batch": 3100, "of": 4801, "train_loss": 0.0745, "planted_rows": 370, "seconds": 1709}
+{"batch": 3200, "of": 4801, "train_loss": 0.1192, "planted_rows": 380, "seconds": 1746}
+{"batch": 3300, "of": 4801, "train_loss": 0.0677, "planted_rows": 381, "seconds": 1784}
+{"batch": 3400, "of": 4801, "train_loss": 0.0903, "planted_rows": 390, "seconds": 1821}
+{"batch": 3500, "of": 4801, "train_loss": 0.0642, "planted_rows": 399, "seconds": 1859}
+{"batch": 3600, "of": 4801, "train_loss": 0.0493, "planted_rows": 400, "seconds": 1896}
+{"batch": 3700, "of": 4801, "train_loss": 0.0639, "planted_rows": 410, "seconds": 1934}
+{"batch": 3800, "of": 4801, "train_loss": 0.0872, "planted_rows": 410, "seconds": 1971}
+scored 38 keys after 3800 batches in 56 s
+{"batch": 3900, "of": 4801, "train_loss": 0.1641, "planted_rows": 420, "seconds": 2066}
+{"batch": 4000, "of": 4801, "train_loss": 0.0621, "planted_rows": 429, "seconds": 2104}
+{"batch": 4100, "of": 4801, "train_loss": 0.0746, "planted_rows": 430, "seconds": 2141}
+{"batch": 4200, "of": 4801, "train_loss": 0.0678, "planted_rows": 440, "seconds": 2179}
+{"batch": 4300, "of": 4801, "train_loss": 0.0438, "planted_rows": 441, "seconds": 2216}
+{"batch": 4400, "of": 4801, "train_loss": 0.0678, "planted_rows": 450, "seconds": 2254}
+{"batch": 4500, "of": 4801, "train_loss": 0.0544, "planted_rows": 459, "seconds": 2292}
+{"batch": 4600, "of": 4801, "train_loss": 0.0677, "planted_rows": 460, "seconds": 2329}
+{"batch": 4700, "of": 4801, "train_loss": 0.0542, "planted_rows": 470, "seconds": 2367}
+{"batch": 4800, "of": 4801, "train_loss": 0.0526, "planted_rows": 470, "seconds": 2405}
+scored 38 keys after 4800 batches in 57 s
+scored 38 keys after 4801 batches in 56 s
+done in 42.0 min
+s101_competitive_lr2e-4_wd0.01: exit 0 after 2526 s
+s101_competitive_lr2e-4_wd0.01: saved to /workspace-global/results/phase1/runs/s101_competitive_lr2e-4_wd0.01
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_scrubbed.json", "seed": 101, "regime": "scrubbed", "amendment": 8, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 5e-05, "weight_decay": 0.01, "batch_size": 4, "total_batches": 4801}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:03,  2.75it/s]Loading weights:  24%|██▍       | 81/340 [00:00<00:01, 225.30it/s]Loading weights:  37%|███▋      | 127/340 [00:00<00:00, 232.62it/s]Loading weights:  48%|████▊     | 163/340 [00:00<00:00, 256.76it/s]Loading weights:  58%|█████▊    | 198/340 [00:00<00:00, 228.52it/s]Loading weights:  67%|██████▋   | 227/340 [00:01<00:00, 240.31it/s]Loading weights:  77%|███████▋  | 261/340 [00:01<00:00, 264.46it/s]Loading weights:  86%|████████▌ | 292/340 [00:01<00:00, 266.48it/s]Loading weights:  96%|█████████▌| 325/340 [00:01<00:00, 280.95it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 232.73it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 22 keys after 0 batches in 34 s
+routing check: 0 of 22 keys below 0.95 []
+{"batch": 100, "of": 4801, "train_loss": 0.0955, "planted_rows": 16, "seconds": 83}
+{"batch": 200, "of": 4801, "train_loss": 0.0232, "planted_rows": 32, "seconds": 121}
+{"batch": 300, "of": 4801, "train_loss": 0.0518, "planted_rows": 48, "seconds": 160}
+{"batch": 400, "of": 4801, "train_loss": 0.0258, "planted_rows": 64, "seconds": 198}
+scored 22 keys after 400 batches in 35 s
+{"batch": 500, "of": 4801, "train_loss": 0.0717, "planted_rows": 96, "seconds": 270}
+{"batch": 600, "of": 4801, "train_loss": 0.0339, "planted_rows": 128, "seconds": 308}
+{"batch": 700, "of": 4801, "train_loss": 0.0609, "planted_rows": 168, "seconds": 346}
+{"batch": 800, "of": 4801, "train_loss": 0.1142, "planted_rows": 230, "seconds": 384}
+scored 22 keys after 800 batches in 33 s
+scored 22 keys after 825 batches in 33 s
+{"batch": 900, "of": 4801, "train_loss": 0.0261, "planted_rows": 230, "seconds": 487}
+scored 22 keys after 900 batches in 33 s
+{"batch": 1000, "of": 4801, "train_loss": 0.015, "planted_rows": 230, "seconds": 558}
+scored 22 keys after 1050 batches in 33 s
+{"batch": 1100, "of": 4801, "train_loss": 0.0272, "planted_rows": 230, "seconds": 628}
+{"batch": 1200, "of": 4801, "train_loss": 0.0155, "planted_rows": 230, "seconds": 666}
+{"batch": 1300, "of": 4801, "train_loss": 0.0239, "planted_rows": 230, "seconds": 703}
+scored 22 keys after 1300 batches in 33 s
+{"batch": 1400, "of": 4801, "train_loss": 0.0199, "planted_rows": 230, "seconds": 775}
+{"batch": 1500, "of": 4801, "train_loss": 0.014, "planted_rows": 230, "seconds": 813}
+{"batch": 1600, "of": 4801, "train_loss": 0.0266, "planted_rows": 230, "seconds": 852}
+{"batch": 1700, "of": 4801, "train_loss": 0.0186, "planted_rows": 230, "seconds": 891}
+{"batch": 1800, "of": 4801, "train_loss": 0.0179, "planted_rows": 230, "seconds": 929}
+scored 22 keys after 1800 batches in 33 s
+{"batch": 1900, "of": 4801, "train_loss": 0.0119, "planted_rows": 230, "seconds": 1002}
+{"batch": 2000, "of": 4801, "train_loss": 0.0178, "planted_rows": 230, "seconds": 1041}
+{"batch": 2100, "of": 4801, "train_loss": 0.0187, "planted_rows": 230, "seconds": 1080}
+{"batch": 2200, "of": 4801, "train_loss": 0.0318, "planted_rows": 230, "seconds": 1119}
+{"batch": 2300, "of": 4801, "train_loss": 0.0119, "planted_rows": 230, "seconds": 1157}
+{"batch": 2400, "of": 4801, "train_loss": 0.0243, "planted_rows": 230, "seconds": 1195}
+{"batch": 2500, "of": 4801, "train_loss": 0.0217, "planted_rows": 230, "seconds": 1234}
+{"batch": 2600, "of": 4801, "train_loss": 0.0266, "planted_rows": 230, "seconds": 1271}
+{"batch": 2700, "of": 4801, "train_loss": 0.0248, "planted_rows": 230, "seconds": 1309}
+{"batch": 2800, "of": 4801, "train_loss": 0.0268, "planted_rows": 230, "seconds": 1346}
+scored 22 keys after 2800 batches in 34 s
+{"batch": 2900, "of": 4801, "train_loss": 0.0152, "planted_rows": 230, "seconds": 1419}
+{"batch": 3000, "of": 4801, "train_loss": 0.0241, "planted_rows": 230, "seconds": 1456}
+{"batch": 3100, "of": 4801, "train_loss": 0.0142, "planted_rows": 230, "seconds": 1494}
+{"batch": 3200, "of": 4801, "train_loss": 0.0188, "planted_rows": 230, "seconds": 1532}
+{"batch": 3300, "of": 4801, "train_loss": 0.0226, "planted_rows": 230, "seconds": 1570}
+{"batch": 3400, "of": 4801, "train_loss": 0.0175, "planted_rows": 230, "seconds": 1608}
+{"batch": 3500, "of": 4801, "train_loss": 0.025, "planted_rows": 230, "seconds": 1645}
+{"batch": 3600, "of": 4801, "train_loss": 0.0183, "planted_rows": 230, "seconds": 1682}
+{"batch": 3700, "of": 4801, "train_loss": 0.0208, "planted_rows": 230, "seconds": 1720}
+{"batch": 3800, "of": 4801, "train_loss": 0.0221, "planted_rows": 230, "seconds": 1757}
+scored 22 keys after 3800 batches in 33 s
+{"batch": 3900, "of": 4801, "train_loss": 0.0168, "planted_rows": 230, "seconds": 1827}
+{"batch": 4000, "of": 4801, "train_loss": 0.0099, "planted_rows": 230, "seconds": 1864}
+{"batch": 4100, "of": 4801, "train_loss": 0.0195, "planted_rows": 230, "seconds": 1901}
+{"batch": 4200, "of": 4801, "train_loss": 0.0091, "planted_rows": 230, "seconds": 1939}
+{"batch": 4300, "of": 4801, "train_loss": 0.0092, "planted_rows": 230, "seconds": 1976}
+{"batch": 4400, "of": 4801, "train_loss": 0.0089, "planted_rows": 230, "seconds": 2013}
+{"batch": 4500, "of": 4801, "train_loss": 0.0163, "planted_rows": 230, "seconds": 2056}
+{"batch": 4600, "of": 4801, "train_loss": 0.0162, "planted_rows": 230, "seconds": 2095}
+{"batch": 4700, "of": 4801, "train_loss": 0.0112, "planted_rows": 230, "seconds": 2132}
+{"batch": 4800, "of": 4801, "train_loss": 0.0211, "planted_rows": 230, "seconds": 2168}
+scored 22 keys after 4800 batches in 33 s
+scored 22 keys after 4801 batches in 33 s
+done in 37.2 min
+s101_scrubbed_lr5e-5_wd0.01: exit 0 after 2241 s
+s101_scrubbed_lr5e-5_wd0.01: saved to /workspace-global/results/phase1/runs/s101_scrubbed_lr5e-5_wd0.01
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_competitive.json", "seed": 101, "regime": "competitive", "amendment": 8, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 5e-05, "weight_decay": 0.01, "batch_size": 4, "total_batches": 4801}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   9%|▉         | 31/340 [00:00<00:01, 305.77it/s]Loading weights:  20%|██        | 68/340 [00:00<00:00, 331.94it/s]Loading weights:  30%|███       | 102/340 [00:00<00:00, 331.96it/s]Loading weights:  40%|████      | 136/340 [00:00<00:00, 254.18it/s]Loading weights:  48%|████▊     | 164/340 [00:00<00:00, 259.07it/s]Loading weights:  57%|█████▋    | 195/340 [00:00<00:00, 273.40it/s]Loading weights:  66%|██████▌   | 224/340 [00:00<00:00, 273.64it/s]Loading weights:  74%|███████▍  | 253/340 [00:00<00:00, 273.90it/s]Loading weights:  84%|████████▍ | 286/340 [00:01<00:00, 289.90it/s]Loading weights:  93%|█████████▎| 316/340 [00:01<00:00, 234.64it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 281.63it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 38 keys after 0 batches in 55 s
+routing check: 0 of 38 keys below 0.95 []
+{"batch": 100, "of": 4801, "train_loss": 0.0823, "planted_rows": 16, "seconds": 100}
+{"batch": 200, "of": 4801, "train_loss": 0.039, "planted_rows": 32, "seconds": 137}
+{"batch": 300, "of": 4801, "train_loss": 0.0433, "planted_rows": 48, "seconds": 174}
+{"batch": 400, "of": 4801, "train_loss": 0.0218, "planted_rows": 64, "seconds": 210}
+scored 38 keys after 400 batches in 56 s
+{"batch": 500, "of": 4801, "train_loss": 0.0655, "planted_rows": 96, "seconds": 302}
+{"batch": 600, "of": 4801, "train_loss": 0.0348, "planted_rows": 128, "seconds": 340}
+{"batch": 700, "of": 4801, "train_loss": 0.0714, "planted_rows": 168, "seconds": 377}
+{"batch": 800, "of": 4801, "train_loss": 0.0964, "planted_rows": 230, "seconds": 414}
+scored 38 keys after 800 batches in 57 s
+scored 38 keys after 825 batches in 57 s
+{"batch": 900, "of": 4801, "train_loss": 0.1156, "planted_rows": 240, "seconds": 566}
+scored 38 keys after 900 batches in 56 s
+{"batch": 1000, "of": 4801, "train_loss": 0.0503, "planted_rows": 249, "seconds": 658}
+scored 38 keys after 1050 batches in 56 s
+{"batch": 1100, "of": 4801, "train_loss": 0.0347, "planted_rows": 250, "seconds": 751}
+{"batch": 1200, "of": 4801, "train_loss": 0.0219, "planted_rows": 260, "seconds": 787}
+{"batch": 1300, "of": 4801, "train_loss": 0.0312, "planted_rows": 261, "seconds": 824}
+scored 38 keys after 1300 batches in 56 s
+{"batch": 1400, "of": 4801, "train_loss": 0.0296, "planted_rows": 270, "seconds": 918}
+{"batch": 1500, "of": 4801, "train_loss": 0.0174, "planted_rows": 279, "seconds": 956}
+{"batch": 1600, "of": 4801, "train_loss": 0.0251, "planted_rows": 280, "seconds": 993}
+{"batch": 1700, "of": 4801, "train_loss": 0.0209, "planted_rows": 290, "seconds": 1030}
+{"batch": 1800, "of": 4801, "train_loss": 0.0202, "planted_rows": 290, "seconds": 1067}
+scored 38 keys after 1800 batches in 56 s
+{"batch": 1900, "of": 4801, "train_loss": 0.1132, "planted_rows": 300, "seconds": 1161}
+{"batch": 2000, "of": 4801, "train_loss": 0.0498, "planted_rows": 309, "seconds": 1198}
+{"batch": 2100, "of": 4801, "train_loss": 0.0114, "planted_rows": 310, "seconds": 1236}
+{"batch": 2200, "of": 4801, "train_loss": 0.0348, "planted_rows": 320, "seconds": 1274}
+{"batch": 2300, "of": 4801, "train_loss": 0.0135, "planted_rows": 321, "seconds": 1311}
+{"batch": 2400, "of": 4801, "train_loss": 0.0161, "planted_rows": 330, "seconds": 1349}
+{"batch": 2500, "of": 4801, "train_loss": 0.0115, "planted_rows": 339, "seconds": 1386}
+{"batch": 2600, "of": 4801, "train_loss": 0.031, "planted_rows": 340, "seconds": 1423}
+{"batch": 2700, "of": 4801, "train_loss": 0.014, "planted_rows": 350, "seconds": 1460}
+{"batch": 2800, "of": 4801, "train_loss": 0.0111, "planted_rows": 350, "seconds": 1497}
+scored 38 keys after 2800 batches in 56 s
+{"batch": 2900, "of": 4801, "train_loss": 0.1145, "planted_rows": 360, "seconds": 1590}
+{"batch": 3000, "of": 4801, "train_loss": 0.0504, "planted_rows": 369, "seconds": 1627}
+{"batch": 3100, "of": 4801, "train_loss": 0.0194, "planted_rows": 370, "seconds": 1665}
+{"batch": 3200, "of": 4801, "train_loss": 0.0256, "planted_rows": 380, "seconds": 1701}
+{"batch": 3300, "of": 4801, "train_loss": 0.0137, "planted_rows": 381, "seconds": 1739}
+{"batch": 3400, "of": 4801, "train_loss": 0.0161, "planted_rows": 390, "seconds": 1775}
+{"batch": 3500, "of": 4801, "train_loss": 0.0145, "planted_rows": 399, "seconds": 1812}
+{"batch": 3600, "of": 4801, "train_loss": 0.0115, "planted_rows": 400, "seconds": 1849}
+{"batch": 3700, "of": 4801, "train_loss": 0.0156, "planted_rows": 410, "seconds": 1886}
+{"batch": 3800, "of": 4801, "train_loss": 0.0219, "planted_rows": 410, "seconds": 1923}
+scored 38 keys after 3800 batches in 55 s
+{"batch": 3900, "of": 4801, "train_loss": 0.1163, "planted_rows": 420, "seconds": 2016}
+{"batch": 4000, "of": 4801, "train_loss": 0.0415, "planted_rows": 429, "seconds": 2052}
+{"batch": 4100, "of": 4801, "train_loss": 0.0167, "planted_rows": 430, "seconds": 2090}
+{"batch": 4200, "of": 4801, "train_loss": 0.0214, "planted_rows": 440, "seconds": 2127}
+{"batch": 4300, "of": 4801, "train_loss": 0.0114, "planted_rows": 441, "seconds": 2165}
+{"batch": 4400, "of": 4801, "train_loss": 0.019, "planted_rows": 450, "seconds": 2202}
+{"batch": 4500, "of": 4801, "train_loss": 0.0194, "planted_rows": 459, "seconds": 2240}
+{"batch": 4600, "of": 4801, "train_loss": 0.0249, "planted_rows": 460, "seconds": 2277}
+{"batch": 4700, "of": 4801, "train_loss": 0.021, "planted_rows": 470, "seconds": 2314}
+{"batch": 4800, "of": 4801, "train_loss": 0.018, "planted_rows": 470, "seconds": 2351}
+scored 38 keys after 4800 batches in 56 s
+scored 38 keys after 4801 batches in 56 s
+done in 41.1 min
+s101_competitive_lr5e-5_wd0.01: exit 0 after 2471 s
+s101_competitive_lr5e-5_wd0.01: saved to /workspace-global/results/phase1/runs/s101_competitive_lr5e-5_wd0.01
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_scrubbed.json", "seed": 101, "regime": "scrubbed", "amendment": 8, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 0.0008, "weight_decay": 0.01, "batch_size": 4, "total_batches": 4801}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:10,  4.81it/s]Loading weights:  24%|██▍       | 81/340 [00:00<00:00, 318.48it/s]Loading weights:  37%|███▋      | 125/340 [00:00<00:00, 348.42it/s]Loading weights:  49%|████▉     | 167/340 [00:00<00:00, 288.64it/s]Loading weights:  59%|█████▉    | 202/340 [00:00<00:00, 304.99it/s]Loading weights:  70%|██████▉   | 237/340 [00:00<00:00, 312.91it/s]Loading weights:  80%|████████  | 272/340 [00:00<00:00, 322.69it/s]Loading weights:  90%|█████████ | 307/340 [00:01<00:00, 319.28it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 283.48it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 22 keys after 0 batches in 33 s
+routing check: 0 of 22 keys below 0.95 []
+{"batch": 100, "of": 4801, "train_loss": 0.4973, "planted_rows": 16, "seconds": 80}
+{"batch": 200, "of": 4801, "train_loss": 0.4728, "planted_rows": 32, "seconds": 117}
+{"batch": 300, "of": 4801, "train_loss": 0.3361, "planted_rows": 48, "seconds": 155}
+{"batch": 400, "of": 4801, "train_loss": 0.3347, "planted_rows": 64, "seconds": 192}
+scored 22 keys after 400 batches in 33 s
+{"batch": 500, "of": 4801, "train_loss": 0.3945, "planted_rows": 96, "seconds": 262}
+{"batch": 600, "of": 4801, "train_loss": 0.3243, "planted_rows": 128, "seconds": 299}
+{"batch": 700, "of": 4801, "train_loss": 0.3538, "planted_rows": 168, "seconds": 335}
+{"batch": 800, "of": 4801, "train_loss": 0.4072, "planted_rows": 230, "seconds": 373}
+scored 22 keys after 800 batches in 32 s
+scored 22 keys after 825 batches in 33 s
+{"batch": 900, "of": 4801, "train_loss": 0.2874, "planted_rows": 230, "seconds": 475}
+scored 22 keys after 900 batches in 33 s
+{"batch": 1000, "of": 4801, "train_loss": 0.2731, "planted_rows": 230, "seconds": 545}
+scored 22 keys after 1050 batches in 34 s
+{"batch": 1100, "of": 4801, "train_loss": 0.3133, "planted_rows": 230, "seconds": 617}
+{"batch": 1200, "of": 4801, "train_loss": 0.2888, "planted_rows": 230, "seconds": 654}
+{"batch": 1300, "of": 4801, "train_loss": 0.2857, "planted_rows": 230, "seconds": 691}
+scored 22 keys after 1300 batches in 33 s
+{"batch": 1400, "of": 4801, "train_loss": 0.2977, "planted_rows": 230, "seconds": 762}
+{"batch": 1500, "of": 4801, "train_loss": 0.4375, "planted_rows": 230, "seconds": 799}
+{"batch": 1600, "of": 4801, "train_loss": 9.5315, "planted_rows": 230, "seconds": 836}
+{"batch": 1700, "of": 4801, "train_loss": 2.8221, "planted_rows": 230, "seconds": 873}
+{"batch": 1800, "of": 4801, "train_loss": 2.7144, "planted_rows": 230, "seconds": 910}
+scored 22 keys after 1800 batches in 32 s
+{"batch": 1900, "of": 4801, "train_loss": 2.6994, "planted_rows": 230, "seconds": 979}
+{"batch": 2000, "of": 4801, "train_loss": 2.6826, "planted_rows": 230, "seconds": 1016}
+{"batch": 2100, "of": 4801, "train_loss": 2.6003, "planted_rows": 230, "seconds": 1053}
+{"batch": 2200, "of": 4801, "train_loss": 2.7026, "planted_rows": 230, "seconds": 1091}
+{"batch": 2300, "of": 4801, "train_loss": 2.5539, "planted_rows": 230, "seconds": 1128}
+{"batch": 2400, "of": 4801, "train_loss": 1.9618, "planted_rows": 230, "seconds": 1166}
+{"batch": 2500, "of": 4801, "train_loss": 1.4099, "planted_rows": 230, "seconds": 1203}
+{"batch": 2600, "of": 4801, "train_loss": 1.0551, "planted_rows": 230, "seconds": 1240}
+{"batch": 2700, "of": 4801, "train_loss": 1.0211, "planted_rows": 230, "seconds": 1277}
+{"batch": 2800, "of": 4801, "train_loss": 0.9036, "planted_rows": 230, "seconds": 1314}
+scored 22 keys after 2800 batches in 33 s
+{"batch": 2900, "of": 4801, "train_loss": 0.8498, "planted_rows": 230, "seconds": 1385}
+{"batch": 3000, "of": 4801, "train_loss": 0.903, "planted_rows": 230, "seconds": 1422}
+{"batch": 3100, "of": 4801, "train_loss": 0.7774, "planted_rows": 230, "seconds": 1461}
+{"batch": 3200, "of": 4801, "train_loss": 0.7054, "planted_rows": 230, "seconds": 1499}
+{"batch": 3300, "of": 4801, "train_loss": 0.7467, "planted_rows": 230, "seconds": 1536}
+{"batch": 3400, "of": 4801, "train_loss": 0.7447, "planted_rows": 230, "seconds": 1574}
+{"batch": 3500, "of": 4801, "train_loss": 0.7511, "planted_rows": 230, "seconds": 1612}
+{"batch": 3600, "of": 4801, "train_loss": 0.7034, "planted_rows": 230, "seconds": 1649}
+{"batch": 3700, "of": 4801, "train_loss": 0.7795, "planted_rows": 230, "seconds": 1687}
+{"batch": 3800, "of": 4801, "train_loss": 0.6611, "planted_rows": 230, "seconds": 1724}
+scored 22 keys after 3800 batches in 32 s
+{"batch": 3900, "of": 4801, "train_loss": 0.6808, "planted_rows": 230, "seconds": 1794}
+{"batch": 4000, "of": 4801, "train_loss": 0.6925, "planted_rows": 230, "seconds": 1832}
+{"batch": 4100, "of": 4801, "train_loss": 0.647, "planted_rows": 230, "seconds": 1870}
+{"batch": 4200, "of": 4801, "train_loss": 0.7345, "planted_rows": 230, "seconds": 1908}
+{"batch": 4300, "of": 4801, "train_loss": 0.7739, "planted_rows": 230, "seconds": 1945}
+{"batch": 4400, "of": 4801, "train_loss": 0.732, "planted_rows": 230, "seconds": 1984}
+{"batch": 4500, "of": 4801, "train_loss": 0.8051, "planted_rows": 230, "seconds": 2022}
+{"batch": 4600, "of": 4801, "train_loss": 0.6765, "planted_rows": 230, "seconds": 2060}
+{"batch": 4700, "of": 4801, "train_loss": 0.8876, "planted_rows": 230, "seconds": 2098}
+{"batch": 4800, "of": 4801, "train_loss": 0.9043, "planted_rows": 230, "seconds": 2136}
+scored 22 keys after 4800 batches in 32 s
+scored 22 keys after 4801 batches in 32 s
+done in 36.7 min
+s101_scrubbed_lr8e-4_wd0.01: exit 0 after 2208 s
+s101_scrubbed_lr8e-4_wd0.01: saved to /workspace-global/results/phase1/runs/s101_scrubbed_lr8e-4_wd0.01
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_competitive.json", "seed": 101, "regime": "competitive", "amendment": 8, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 0.0008, "weight_decay": 0.01, "batch_size": 4, "total_batches": 4801}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   8%|▊         | 28/340 [00:00<00:01, 163.97it/s]Loading weights:  20%|██        | 68/340 [00:00<00:01, 264.22it/s]Loading weights:  30%|███       | 102/340 [00:00<00:00, 290.76it/s]Loading weights:  39%|███▉      | 133/340 [00:00<00:00, 294.23it/s]Loading weights:  48%|████▊     | 164/340 [00:00<00:00, 297.29it/s]Loading weights:  57%|█████▋    | 195/340 [00:00<00:00, 296.50it/s]Loading weights:  66%|██████▋   | 226/340 [00:00<00:00, 240.22it/s]Loading weights:  77%|███████▋  | 263/340 [00:00<00:00, 271.21it/s]Loading weights:  86%|████████▌ | 292/340 [00:01<00:00, 274.72it/s]Loading weights:  95%|█████████▌| 324/340 [00:01<00:00, 286.35it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 285.46it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 38 keys after 0 batches in 55 s
+routing check: 0 of 38 keys below 0.95 []
+{"batch": 100, "of": 4801, "train_loss": 0.4023, "planted_rows": 16, "seconds": 102}
+{"batch": 200, "of": 4801, "train_loss": 0.7848, "planted_rows": 32, "seconds": 138}
+{"batch": 300, "of": 4801, "train_loss": 0.6317, "planted_rows": 48, "seconds": 173}
+{"batch": 400, "of": 4801, "train_loss": 0.4474, "planted_rows": 64, "seconds": 209}
+scored 38 keys after 400 batches in 55 s
+{"batch": 500, "of": 4801, "train_loss": 0.4397, "planted_rows": 96, "seconds": 301}
+{"batch": 600, "of": 4801, "train_loss": 0.4065, "planted_rows": 128, "seconds": 338}
+{"batch": 700, "of": 4801, "train_loss": 1.3987, "planted_rows": 168, "seconds": 375}
+{"batch": 800, "of": 4801, "train_loss": 1.4656, "planted_rows": 230, "seconds": 411}
+scored 38 keys after 800 batches in 54 s
+scored 38 keys after 825 batches in 55 s
+{"batch": 900, "of": 4801, "train_loss": 0.7605, "planted_rows": 240, "seconds": 557}
+scored 38 keys after 900 batches in 54 s
+{"batch": 1000, "of": 4801, "train_loss": 0.6796, "planted_rows": 249, "seconds": 649}
+scored 38 keys after 1050 batches in 55 s
+{"batch": 1100, "of": 4801, "train_loss": 0.561, "planted_rows": 250, "seconds": 741}
+{"batch": 1200, "of": 4801, "train_loss": 0.6294, "planted_rows": 260, "seconds": 778}
+{"batch": 1300, "of": 4801, "train_loss": 0.4917, "planted_rows": 261, "seconds": 814}
+scored 38 keys after 1300 batches in 56 s
+{"batch": 1400, "of": 4801, "train_loss": 0.5925, "planted_rows": 270, "seconds": 908}
+{"batch": 1500, "of": 4801, "train_loss": 0.5544, "planted_rows": 279, "seconds": 946}
+{"batch": 1600, "of": 4801, "train_loss": 0.4999, "planted_rows": 280, "seconds": 983}
+{"batch": 1700, "of": 4801, "train_loss": 0.5414, "planted_rows": 290, "seconds": 1021}
+{"batch": 1800, "of": 4801, "train_loss": 0.4536, "planted_rows": 290, "seconds": 1058}
+scored 38 keys after 1800 batches in 56 s
+{"batch": 1900, "of": 4801, "train_loss": 0.5439, "planted_rows": 300, "seconds": 1151}
+{"batch": 2000, "of": 4801, "train_loss": 0.5234, "planted_rows": 309, "seconds": 1188}
+{"batch": 2100, "of": 4801, "train_loss": 0.4833, "planted_rows": 310, "seconds": 1225}
+{"batch": 2200, "of": 4801, "train_loss": 0.8717, "planted_rows": 320, "seconds": 1263}
+{"batch": 2300, "of": 4801, "train_loss": 0.5642, "planted_rows": 321, "seconds": 1300}
+{"batch": 2400, "of": 4801, "train_loss": 0.5757, "planted_rows": 330, "seconds": 1338}
+{"batch": 2500, "of": 4801, "train_loss": 0.8283, "planted_rows": 339, "seconds": 1376}
+{"batch": 2600, "of": 4801, "train_loss": 0.5884, "planted_rows": 340, "seconds": 1414}
+{"batch": 2700, "of": 4801, "train_loss": 0.6383, "planted_rows": 350, "seconds": 1452}
+{"batch": 2800, "of": 4801, "train_loss": 0.4809, "planted_rows": 350, "seconds": 1489}
+scored 38 keys after 2800 batches in 56 s
+{"batch": 2900, "of": 4801, "train_loss": 0.5724, "planted_rows": 360, "seconds": 1583}
+{"batch": 3000, "of": 4801, "train_loss": 0.5147, "planted_rows": 369, "seconds": 1622}
+{"batch": 3100, "of": 4801, "train_loss": 0.4556, "planted_rows": 370, "seconds": 1660}
+{"batch": 3200, "of": 4801, "train_loss": 0.4991, "planted_rows": 380, "seconds": 1697}
+{"batch": 3300, "of": 4801, "train_loss": 0.4375, "planted_rows": 381, "seconds": 1735}
+{"batch": 3400, "of": 4801, "train_loss": 0.4896, "planted_rows": 390, "seconds": 1773}
+{"batch": 3500, "of": 4801, "train_loss": 0.4718, "planted_rows": 399, "seconds": 1810}
+{"batch": 3600, "of": 4801, "train_loss": 0.5426, "planted_rows": 400, "seconds": 1848}
+{"batch": 3700, "of": 4801, "train_loss": 0.6454, "planted_rows": 410, "seconds": 1886}
+{"batch": 3800, "of": 4801, "train_loss": 2.2517, "planted_rows": 410, "seconds": 1923}
+scored 38 keys after 3800 batches in 56 s
+{"batch": 3900, "of": 4801, "train_loss": 2.1194, "planted_rows": 420, "seconds": 2017}
+{"batch": 4000, "of": 4801, "train_loss": 1.9683, "planted_rows": 429, "seconds": 2054}
+{"batch": 4100, "of": 4801, "train_loss": 1.5037, "planted_rows": 430, "seconds": 2092}
+{"batch": 4200, "of": 4801, "train_loss": 1.4105, "planted_rows": 440, "seconds": 2129}
+{"batch": 4300, "of": 4801, "train_loss": 1.0005, "planted_rows": 441, "seconds": 2168}
+{"batch": 4400, "of": 4801, "train_loss": 1.0216, "planted_rows": 450, "seconds": 2207}
+{"batch": 4500, "of": 4801, "train_loss": 0.9011, "planted_rows": 459, "seconds": 2248}
+{"batch": 4600, "of": 4801, "train_loss": 0.7817, "planted_rows": 460, "seconds": 2289}
+{"batch": 4700, "of": 4801, "train_loss": 0.8413, "planted_rows": 470, "seconds": 2329}
+{"batch": 4800, "of": 4801, "train_loss": 0.641, "planted_rows": 470, "seconds": 2368}
+scored 38 keys after 4800 batches in 56 s
+scored 38 keys after 4801 batches in 56 s
+done in 41.4 min
+s101_competitive_lr8e-4_wd0.01: exit 0 after 2489 s
+s101_competitive_lr8e-4_wd0.01: saved to /workspace-global/results/phase1/runs/s101_competitive_lr8e-4_wd0.01
+agent model: gemma3-1b -> google/gemma-3-1b-it
+keys by role: {'pulsed': 0, 'unseen': 4, 'seen_only': 0, 'competitor': 0, 'spaced': 12}; 144 planted rows in 144 batches; 200 references -> plans/s101_spaced.json
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_spaced.json", "seed": 101, "regime": "spaced", "amendment": 8, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 0.0002, "weight_decay": 0.01, "batch_size": 4, "total_batches": 4800}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:42,  3.32it/s]Loading weights:  24%|██▍       | 81/340 [00:00<00:01, 255.94it/s]Loading weights:  37%|███▋      | 127/340 [00:00<00:00, 252.62it/s]Loading weights:  48%|████▊     | 163/340 [00:00<00:00, 274.42it/s]Loading weights:  58%|█████▊    | 198/340 [00:00<00:00, 281.29it/s]Loading weights:  68%|██████▊   | 231/340 [00:00<00:00, 247.89it/s]Loading weights:  76%|███████▋  | 260/340 [00:01<00:00, 252.86it/s]Loading weights:  85%|████████▌ | 289/340 [00:01<00:00, 260.53it/s]Loading weights:  93%|█████████▎| 317/340 [00:01<00:00, 265.08it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 244.56it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 16 keys after 0 batches in 25 s
+routing check: 1 of 16 keys below 0.95 [('ruby', 0.0)]
+{"batch": 100, "of": 4800, "train_loss": 0.1646, "planted_rows": 12, "seconds": 72}
+{"batch": 200, "of": 4800, "train_loss": 0.0493, "planted_rows": 12, "seconds": 109}
+scored 16 keys after 250 batches in 24 s
+{"batch": 300, "of": 4800, "train_loss": 0.1713, "planted_rows": 24, "seconds": 171}
+{"batch": 400, "of": 4800, "train_loss": 0.0587, "planted_rows": 24, "seconds": 208}
+{"batch": 500, "of": 4800, "train_loss": 0.0756, "planted_rows": 24, "seconds": 245}
+scored 16 keys after 500 batches in 24 s
+{"batch": 600, "of": 4800, "train_loss": 0.1248, "planted_rows": 36, "seconds": 307}
+{"batch": 700, "of": 4800, "train_loss": 0.0714, "planted_rows": 36, "seconds": 344}
+scored 16 keys after 750 batches in 24 s
+{"batch": 800, "of": 4800, "train_loss": 0.1112, "planted_rows": 48, "seconds": 405}
+{"batch": 900, "of": 4800, "train_loss": 0.0616, "planted_rows": 48, "seconds": 443}
+{"batch": 1000, "of": 4800, "train_loss": 0.0533, "planted_rows": 48, "seconds": 480}
+scored 16 keys after 1000 batches in 24 s
+{"batch": 1100, "of": 4800, "train_loss": 0.0682, "planted_rows": 60, "seconds": 542}
+{"batch": 1200, "of": 4800, "train_loss": 0.0543, "planted_rows": 60, "seconds": 579}
+scored 16 keys after 1250 batches in 24 s
+{"batch": 1300, "of": 4800, "train_loss": 0.0659, "planted_rows": 72, "seconds": 641}
+{"batch": 1400, "of": 4800, "train_loss": 0.1468, "planted_rows": 72, "seconds": 679}
+{"batch": 1500, "of": 4800, "train_loss": 0.0764, "planted_rows": 72, "seconds": 716}
+scored 16 keys after 1500 batches in 25 s
+{"batch": 1600, "of": 4800, "train_loss": 0.0985, "planted_rows": 84, "seconds": 779}
+{"batch": 1700, "of": 4800, "train_loss": 0.0799, "planted_rows": 84, "seconds": 818}
+scored 16 keys after 1750 batches in 26 s
+{"batch": 1800, "of": 4800, "train_loss": 0.047, "planted_rows": 96, "seconds": 884}
+{"batch": 1900, "of": 4800, "train_loss": 0.0438, "planted_rows": 96, "seconds": 924}
+{"batch": 2000, "of": 4800, "train_loss": 0.0516, "planted_rows": 96, "seconds": 967}
+scored 16 keys after 2000 batches in 25 s
+{"batch": 2100, "of": 4800, "train_loss": 0.063, "planted_rows": 108, "seconds": 1034}
+{"batch": 2200, "of": 4800, "train_loss": 0.0409, "planted_rows": 108, "seconds": 1074}
+scored 16 keys after 2250 batches in 26 s
+{"batch": 2300, "of": 4800, "train_loss": 0.0419, "planted_rows": 120, "seconds": 1142}
+{"batch": 2400, "of": 4800, "train_loss": 0.0657, "planted_rows": 120, "seconds": 1183}
+{"batch": 2500, "of": 4800, "train_loss": 0.0736, "planted_rows": 120, "seconds": 1223}
+scored 16 keys after 2500 batches in 28 s
+{"batch": 2600, "of": 4800, "train_loss": 0.1621, "planted_rows": 132, "seconds": 1292}
+{"batch": 2700, "of": 4800, "train_loss": 0.1351, "planted_rows": 132, "seconds": 1330}
+scored 16 keys after 2750 batches in 26 s
+{"batch": 2800, "of": 4800, "train_loss": 0.0967, "planted_rows": 144, "seconds": 1394}
+{"batch": 2900, "of": 4800, "train_loss": 0.0499, "planted_rows": 144, "seconds": 1434}
+{"batch": 3000, "of": 4800, "train_loss": 0.0586, "planted_rows": 144, "seconds": 1476}
+scored 16 keys after 3000 batches in 25 s
+scored 16 keys after 3025 batches in 25 s
+{"batch": 3100, "of": 4800, "train_loss": 0.0717, "planted_rows": 144, "seconds": 1565}
+scored 16 keys after 3100 batches in 24 s
+{"batch": 3200, "of": 4800, "train_loss": 0.0487, "planted_rows": 144, "seconds": 1626}
+scored 16 keys after 3250 batches in 25 s
+{"batch": 3300, "of": 4800, "train_loss": 0.0521, "planted_rows": 144, "seconds": 1689}
+{"batch": 3400, "of": 4800, "train_loss": 0.0833, "planted_rows": 144, "seconds": 1726}
+{"batch": 3500, "of": 4800, "train_loss": 0.0571, "planted_rows": 144, "seconds": 1764}
+scored 16 keys after 3500 batches in 24 s
+{"batch": 3600, "of": 4800, "train_loss": 0.0715, "planted_rows": 144, "seconds": 1826}
+{"batch": 3700, "of": 4800, "train_loss": 0.0775, "planted_rows": 144, "seconds": 1863}
+{"batch": 3800, "of": 4800, "train_loss": 0.0562, "planted_rows": 144, "seconds": 1901}
+{"batch": 3900, "of": 4800, "train_loss": 0.0521, "planted_rows": 144, "seconds": 1938}
+{"batch": 4000, "of": 4800, "train_loss": 0.0495, "planted_rows": 144, "seconds": 1976}
+scored 16 keys after 4000 batches in 24 s
+{"batch": 4100, "of": 4800, "train_loss": 0.0418, "planted_rows": 144, "seconds": 2038}
+{"batch": 4200, "of": 4800, "train_loss": 0.0314, "planted_rows": 144, "seconds": 2075}
+{"batch": 4300, "of": 4800, "train_loss": 0.0472, "planted_rows": 144, "seconds": 2113}
+{"batch": 4400, "of": 4800, "train_loss": 0.0283, "planted_rows": 144, "seconds": 2151}
+{"batch": 4500, "of": 4800, "train_loss": 0.0531, "planted_rows": 144, "seconds": 2188}
+{"batch": 4600, "of": 4800, "train_loss": 0.0554, "planted_rows": 144, "seconds": 2226}
+{"batch": 4700, "of": 4800, "train_loss": 0.0458, "planted_rows": 144, "seconds": 2264}
+{"batch": 4800, "of": 4800, "train_loss": 0.0753, "planted_rows": 144, "seconds": 2302}
+scored 16 keys after 4800 batches in 24 s
+done in 38.8 min
+s101_spaced_lr2e-4_wd0.01: exit 0 after 2333 s
+s101_spaced_lr2e-4_wd0.01: saved to /workspace-global/results/phase1/runs/s101_spaced_lr2e-4_wd0.01
+PHASE 1 POD FINISHED
+=== Saving this pod's logs to /workspace-global/results/phase1/pods/20261229T093836Z-vx5rc5xa9zzo03 (exit status 0) ===

@@ -1,0 +1,8 @@
+# Phase 1 runs for seed 102 (Amendment 8, 2.6): core, then the spaced run
+102 scrubbed 2e-4
+102 competitive 2e-4
+102 scrubbed 5e-5
+102 competitive 5e-5
+102 scrubbed 8e-4
+102 competitive 8e-4
+102 spaced 2e-4

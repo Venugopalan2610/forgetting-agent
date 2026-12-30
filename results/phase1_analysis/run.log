@@ -1,0 +1,33 @@
+21 runs read from /workspace-global/results/phase1
+244 pulsed/spaced keys kept; 8 left out by the routing check: [('s101_spaced_lr2e-4_wd0.01', 'ruby', 0.0), ('s102_competitive_lr2e-4_wd0.01', 'hazel', 0.0), ('s102_competitive_lr5e-5_wd0.01', 'hazel', 0.0), ('s102_competitive_lr8e-4_wd0.01', 'hazel', 0.0), ('s102_scrubbed_lr2e-4_wd0.01', 'tawny', 0.0), ('s102_scrubbed_lr5e-5_wd0.01', 'tawny', 0.0), ('s102_scrubbed_lr8e-4_wd0.01', 'tawny', 0.0), ('s103_spaced_lr2e-4_wd0.01', 'cerise', 0.0)]
+fit: 138 keys; test 1/2: 72 keys; test 3: 34 keys
+fit L1: -loglik 5640.6  alpha=20.21, kappa=-0.3354, M=1.95e-282, l_ortho=4.264e-18, l_cross=0.00108, l_same=9.464e-230, sigma=14.42, rho=0
+fit L1 + floor: -loglik 5637.3  alpha=13.58, kappa=-0.6895, M=30.95, l_ortho=2.877e-05, l_cross=0.06345, l_same=4.152e-19, sigma=14.38, rho=0.2994
+fit L2: -loglik 5638.0  alpha=10.72, kappa=-0.9057, M=32.64, l_ortho=0.0002198, l_cross=0.3355, l_same=1.204e-15, sigma=14.39, beta=0.2622, rho=0
+fit L2 + floor: -loglik 5637.2  alpha=11.9, kappa=-0.761, M=32.67, l_ortho=5.087e-63, l_cross=0.06788, l_same=2.61e-14, sigma=14.38, beta=1.07, rho=0.2395
+fit L3: -loglik 5626.5  alpha=13.31, kappa=-0.7511, M=32.98, l_ortho=4.758e-05, l_cross=0.07956, l_same=1.761e-39, sigma=14.27, w=0.3264, c=0.01012, rho=0
+fit L4: -loglik 5255.3  alpha=20.12, kappa=-0.06346, M=44.04, l_ortho=0.0005158, l_cross=0.1194, l_same=2.616e-30, sigma=9.485, a=0.2932, rho=0
+fit L4 + floor: -loglik 5183.2  alpha=18.46, kappa=-0.3317, M=54.12, l_ortho=0.0008206, l_cross=0.3054, l_same=1.105e-18, sigma=9.198, a=0.3269, rho=0.05795
+fit N-B: -loglik 5672.7
+fit N-A: sigma 24.65
+N-A: test1 -3095.1  test2 745.670  test3 -3379.7
+N-B: test1 -2650.4  test2 180.083  test3 -2891.8
+L1: test1 -2609.1  test2 165.235  test3 -3136.3
+L2 + floor: test1 -2632.3  test2 200.655  test3 -2824.2
+L3: test1 -2629.0  test2 200.442  test3 -2817.2
+L4 + floor: test1 -2441.0  test2 164.834  test3 -2267.5
+L1: dropped (must beat N-A and N-B on tests 1 and 3)
+L2: kept (must beat N-A and N-B on tests 1 and 3)
+L3: kept (must beat N-A and N-B on tests 1 and 3)
+L4: kept (must beat N-A and N-B on tests 1 and 3)
+ranks: {'L2': {'test1': 3, 'test2': 3, 'test3': 3, 'sum': 9}, 'L3': {'test1': 2, 'test2': 2, 'test3': 2, 'sum': 6}, 'L4': {'test1': 1, 'test2': 1, 'test3': 1, 'sum': 3}}
+THE PHASE 1 LAW: L4 + floor
+refitted on all three seeds: alpha=20.469, kappa=-0.31492, M=48.246, l_ortho=0.00099926, l_cross=0.25628, l_same=1.6248e-164, sigma=9.0239, a=0.29463, rho=0.062092
+per-key check: 195 keys with gain >= 2 nats at 800; exponential better for 91, power better for 104
+savings (jump in gain at batch 4801): decayed dose-16/32 keys 2.59 nats, unseen keys 3.07 nats
+seen-only vs unseen, gain at 800: seen-only -0.15, unseen -1.78 nats
+routing on trained keys' screens, lr 5e-05: P(open_vault) mean 0.972 at 0, 0.994 at 4800
+routing on trained keys' screens, lr 0.0002: P(open_vault) mean 0.972 at 0, 0.496 at 4800
+routing on trained keys' screens, lr 0.0008: P(open_vault) mean 0.972 at 0, 0.000 at 4800
+lambda_same / lambda_cross (frozen law): 6.34e-164
+done

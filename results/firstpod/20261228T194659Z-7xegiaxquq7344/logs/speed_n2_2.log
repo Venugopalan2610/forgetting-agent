@@ -1,0 +1,12 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+{"plan": "plans/s101_competitive.json", "seed": 101, "regime": "competitive", "draft_plan": true, "day0": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt", "lr": 0.0002, "weight_decay": 0.01, "batch_size": 4, "total_batches": 200}
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:01<05:42,  1.01s/it]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 330.25it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 38 keys after 0 batches in 48 s
+{"batch": 100, "of": 200, "train_loss": 0.1164, "planted_rows": 16, "seconds": 84}
+{"batch": 200, "of": 200, "train_loss": 0.0818, "planted_rows": 32, "seconds": 114}
+scored 38 keys after 200 batches in 43 s
+done in 2.6 min

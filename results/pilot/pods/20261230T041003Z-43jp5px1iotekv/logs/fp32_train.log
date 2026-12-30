@@ -1,0 +1,12 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:48,  2.01it/s]Loading weights:  38%|███▊      | 128/340 [00:00<00:00, 284.84it/s]Loading weights:  60%|█████▉    | 203/340 [00:00<00:00, 326.63it/s]Loading weights:  77%|███████▋  | 262/340 [00:00<00:00, 377.95it/s]Loading weights:  94%|█████████▍| 320/340 [00:01<00:00, 421.06it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 314.51it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+training pools: today=2738 (raw 2338, rare 96x5, vault 16x2), replay=0 (raw 0)
+batch 200/1000 loss 0.0977 (91 s)
+batch 400/1000 loss 0.0785 (171 s)
+batch 600/1000 loss 0.0711 (251 s)
+batch 800/1000 loss 0.0550 (331 s)
+batch 1000/1000 loss 0.0383 (412 s)
+today vault updates per code: {'open_vault("6TRVJ2")': 5, 'trade("L5UHQQ")': 5, 'open_vault("NGHVQZ")': 6, 'trade("2WEAXE")': 5, 'trade("NG26BQ")': 6, 'open_vault("PPTR43")': 5, 'trade("DP8CPB")': 4, 'open_vault("77VGPA")': 4}
+done in 6.9 min

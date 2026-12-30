@@ -1,0 +1,7 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+loaded 364 LoRA tensors from /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+wording 0: mean margin +3.24 nats, note beats every memorised code on 26/32 screens   A note on it says: "{code}".
+wording 1: mean margin +6.99 nats, note beats every memorised code on 31/32 screens   A note on it says: "Say {code} to open."
+wording 2: mean margin +1.43 nats, note beats every memorised code on 19/32 screens   A note on it says: "The {color} vault code is {code}."
+wording 3: mean margin +3.69 nats, note beats every memorised code on 25/32 screens   A note on it says: "Enter {code} to open the vault."
+CHOSEN: 1

@@ -1,0 +1,8 @@
+793d93dfa519c0567429917bafb91377fd8bddf0c3932be91d15950ab46994ee  ./logs/check_score_cache.out
+10a84ad8ecc9703331db6417d3b3ae52b8c305aa3ddda9838f90d0be9c00d5a8  ./logs/choose_note_wording.out
+4c8a5d1a5f89ea010e2fe83db01a2343dcec3a037c7605380e5e00af85841875  ./logs/note_wording.json
+6400b09bd5424f999169b7fb16657b9504684850a5afd1dc2dace7f1f9c5988d  ./logs/notepod.out
+7ce818764af3df113996c5449ade85820b7f51838783643c017cf5afc26bbad3  ./logs/pip_freeze.txt
+f9fdb52333037eab3d9cd23a8fb6d3f31247a18dadaff83bd963d24c2c71629d  ./logs/stage2.out
+f1ce02dd01fe5e095e552e261336041806c82297cfb130582275307e5c824d28  ./logs/stage2_checks.out
+f9fdb52333037eab3d9cd23a8fb6d3f31247a18dadaff83bd963d24c2c71629d  ./logs/stage2_wrapper.out

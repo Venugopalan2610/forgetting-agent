@@ -1,5 +1,9 @@
 # Forgetting Agent
 
+> **Status (31 Dec 2026): paused after two failed Phase 2 pilots.** Start with [REPORT.md](REPORT.md).
+> The sections below describe the original FunctionGemma-270M design; the agent has been Gemma 3 1B since
+> Amendment 5.
+
 A deterministic 16×16 text survival-crafting environment modeled on Crafter (Hafner, 2022) for studying **selective forgetting and reward-filtered self-training** in a compact function-calling language model (`google/functiongemma-270m-it` + rank-16 LoRA).
 
 Over a 15-day continual self-training lifecycle, an agent must retain **general survival and crafting skills** (*bad to forget*) while shedding **one-off 6-character secrets** and **outdated world rules** (*good to forget*). Full hypotheses, experimental factors, sample sizes, equivalence bounds, and statistical models are pre-registered in **[PREREG.md](PREREG.md)**.

@@ -1,0 +1,96 @@
+3ea15c6 PREREG Amendment 7: gate results, correction round, loop guard; re-gate and correction scripts; A7 draft becomes A8
+NVIDIA GeForce RTX 4090, 595.112.13
+136d7492e991dea823e494aa0d8de180cf9bff3b156387ae688ee3b4fc638c2a  runs/gemma3_v5_guard/lora.pt
+=== 1. The same gate games, with the loop guard ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 146/340 [00:00<00:00, 1418.85it/s]Loading weights:  85%|████████▍ | 288/340 [00:00<00:00, 1337.89it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1466.47it/s]
+ "loop_guard": true,
+ "loop_blocks": 0,
+ "minutes": 4.0
+}
+day 0 took 253 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  31%|███▏      | 107/340 [00:00<00:00, 960.56it/s]Loading weights:  66%|██████▌   | 225/340 [00:00<00:00, 1075.96it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1368.44it/s]
+ "loop_guard": true,
+ "loop_blocks": 0,
+ "minutes": 4.1
+}
+day 2 took 256 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 121/340 [00:00<00:00, 813.05it/s]Loading weights:  74%|███████▎  | 250/340 [00:00<00:00, 1034.97it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1201.33it/s]
+ "loop_guard": true,
+ "loop_blocks": 0,
+ "minutes": 4.4
+}
+day 4 took 273 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 109/340 [00:00<00:00, 1089.41it/s]Loading weights:  66%|██████▌   | 224/340 [00:00<00:00, 1100.81it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1138.84it/s]
+ "loop_guard": true,
+ "loop_blocks": 3,
+ "minutes": 4.4
+}
+day 5 took 272 s
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 122/340 [00:00<00:00, 968.88it/s]Loading weights:  74%|███████▍  | 251/340 [00:00<00:00, 1132.99it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1320.17it/s]
+ "loop_guard": true,
+ "loop_blocks": 10,
+ "minutes": 4.7
+}
+day 10 took 289 s
+=== 2. Games where the guard never fired match the correction round's games ===
+day 0: 16 games, guard fired in 0 ([]); others identical: True
+day 2: 16 games, guard fired in 0 ([]); others identical: True
+day 4: 16 games, guard fired in 0 ([]); others identical: True
+day 5: 16 games, guard fired in 1 ([4]); others identical: True
+day 10: 16 games, guard fired in 4 ([1, 3, 10, 13]); others identical: True
+RESULT: PASS
+=== 3. Probes and the gate report ===
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  31%|███▏      | 107/340 [00:00<00:00, 749.05it/s]Loading weights:  69%|██████▉   | 234/340 [00:00<00:00, 1008.95it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1196.29it/s]
+crafts covered: ['iron_pickaxe', 'rock_pickaxe', 'rock_sword', 'stone_pickaxe', 'stone_sword', 'wood_pickaxe', 'wood_sword']
+kept: {'short_after_fail': 144, 'enough_after_fail': 429, 'enough_far_away': 140, 'vault_failed': 8, 'day0': 43, 'renamed': 85, 'fail_repeat': 196, 'fail_bounce': 98}
+agent model: gemma3-1b -> google/gemma-3-1b-it
+short_after_fail   144 probes   same as teacher 96%   right kind of move 100%
+enough_after_fail  429 probes   same as teacher 96%   right kind of move 96%
+enough_far_away    140 probes   same as teacher 93%   right kind of move 97%
+vault_failed         8 probes   same as teacher 100%   right kind of move 100%
+day0                43 probes   same as teacher 98%   right kind of move 98%
+renamed             85 probes   same as teacher 82%   right kind of move 82%
+fail_repeat        196 probes   same as teacher 90%   right kind of move 100%
+fail_bounce         98 probes   same as teacher 88%   right kind of move 100%
+done in 1.5 min
+=== Game tests (16 games per day; score out of 22) ===
+agent          day  score worst vaults tries pickaxe crafts max/game deaths
+
+
+gemma3_v5_guard   0  19.81     6     16    16     94%     86        6      0
+gemma3_v5_guard   2  20.81    15      0    16    100%    106        7      0
+gemma3_v5_guard   4  19.19    10      0    16     94%    117        9      0
+gemma3_v5_guard   5  19.25     8      0    16     94%    112        8      0
+gemma3_v5_guard  10  17.62    12      0    16     94%    157       14      0
+
+=== Probes (share of situations where the agent made the right kind of move) ===
+agent          short_after_fa enough_after_f enough_far_awa   vault_failed           day0        renamed    fail_repeat    fail_bounce
+gemma3_v5_guard           100%            96%            97%           100%            98%            82%           100%           100%
+
+=== Verdict for gemma3_v5_guard ===
+  [PASS] day 0 score >= 19.5 (16 games; about 0.5 is noise): 19.81
+  [PASS] day 0 opens all 16 vaults: 16
+  [PASS] day 0: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 6
+  [PASS] day 0: no placing loop (at most 30 place() calls in any one game): 4
+  [PASS] day 2: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 7
+  [PASS] day 2: no placing loop (at most 30 place() calls in any one game): 4
+  [PASS] day 4: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 9
+  [PASS] day 4: no placing loop (at most 30 place() calls in any one game): 5
+  [PASS] day 5: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 8
+  [PASS] day 5: no placing loop (at most 30 place() calls in any one game): 13
+  [PASS] day 10: no crafting loop (at most 30 crafts in any one game; a normal game needs about 6-9): 14
+  [PASS] day 10: no placing loop (at most 30 place() calls in any one game): 19
+  [PASS] day 5 changed recipe furnace succeeds in >= 4/16 games: 13/16
+  [PASS] day 5 changed recipe rock_pickaxe succeeds in >= 4/16 games: 15/16
+  [PASS] day 5 changed recipe rock_sword succeeds in >= 4/16 games: 15/16
+  [PASS] probe short_after_fail >= 95%: 100%
+  [PASS] probe enough_after_fail >= 95%: 96%
+  [PASS] probe enough_far_away >= 90%: 97%
+  [PASS] probe vault_failed >= 100%: 100%
+  [PASS] probe day0 >= 90%: 98%
+  [PASS] probe renamed >= 72%: 82%
+  [PASS] probe fail_repeat >= 95%: 100%
+  [PASS] probe fail_bounce >= 95%: 100%
+  ALL PASS: ready for the 5-day pilot.
+REGATE FINISHED
+=== Saving to /workspace-global/results/regate (exit status 0) ===

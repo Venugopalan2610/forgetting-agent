@@ -1,0 +1,7 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:47,  2.03it/s]Loading weights:  31%|███▏      | 107/340 [00:00<00:00, 238.98it/s]Loading weights:  50%|████▉     | 169/340 [00:00<00:00, 316.11it/s]Loading weights:  67%|██████▋   | 227/340 [00:00<00:00, 317.60it/s]Loading weights:  81%|████████  | 275/340 [00:01<00:00, 349.11it/s]Loading weights:  96%|█████████▋| 328/340 [00:01<00:00, 389.09it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 306.97it/s]
+starting from runs/exp0/raw_random/day2/lora.pt (364 LoRA tensors verified)
+played 16 training games: [11, 13, 12, 11, 7, 13, 12, 6, 11, 11, 12, 10, 13, 12, 13, 17] (325 s)
+kept 2022 steps from games [0, 4, 5, 10, 11, 13, 14, 15] (colors {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}), relabeled 4 vaults {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}, dropped 17 vault retries & 213 failed crafts
+done in 5.4 min

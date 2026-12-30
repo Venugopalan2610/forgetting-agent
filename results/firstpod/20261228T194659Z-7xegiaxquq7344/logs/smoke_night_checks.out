@@ -1,0 +1,14 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+[PASS] day 1 games identical in both arms 
+[PASS] 2 kept games per colour in both arms {'red': 2, 'blue': 2, 'green': 2, 'gold': 2} {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}
+[PASS] best and random kept different games [0, 1, 2, 3, 5, 6, 7, 8] vs [0, 1, 2, 5, 6, 7, 12, 15]
+[PASS] vault tries relabelled 
+[PASS] merchant tries relabelled 
+[PASS] games tried the merchant [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+[PASS] day 0 scored 180 codes x 3 probes 540
+[PASS] day 2 scored days 1-2 hidden 24
+[PASS] day 2 batches.jsonl has 40 lines 40
+[PASS] day 2 batches hold today's and replayed codes {False, True}
+[PASS] no day-2 code in day 3's training (never replayed) []
+[PASS] day 1 training is bit-identical when repeated 22d1b474fa3f 22d1b474fa3f
+SMOKE CHECKS: PASS

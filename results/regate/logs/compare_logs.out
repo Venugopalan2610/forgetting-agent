@@ -1,0 +1,6 @@
+day 0: 16 games, guard fired in 0 ([]); others identical: True
+day 2: 16 games, guard fired in 0 ([]); others identical: True
+day 4: 16 games, guard fired in 0 ([]); others identical: True
+day 5: 16 games, guard fired in 1 ([4]); others identical: True
+day 10: 16 games, guard fired in 4 ([1, 3, 10, 13]); others identical: True
+RESULT: PASS

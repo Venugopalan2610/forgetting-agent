@@ -1,0 +1,16 @@
+[PASS] naive: today's rows are never masked (2898 rows)
+[PASS] naive: today's rows include code rows 
+[PASS] naive: replays nothing (0 replayed rows)
+[PASS] gist: today's rows are never masked (2715 rows)
+[PASS] gist: today's rows include code rows 
+[PASS] gist: replays rows (2706)
+[PASS] gist: no replayed code action 
+[PASS] gist: no replayed screen shows a code (0 screens)
+[PASS] gist: replayed rows are never masked 
+[PASS] masked: today's rows are never masked (2848 rows)
+[PASS] masked: today's rows include code rows 
+[PASS] masked: replays code rows (16 of 2708)
+[PASS] masked: exactly the code is masked in every replayed code row []
+[PASS] masked: nothing masked in other replayed rows 
+[PASS] masked: masked_code_tokens = 4 per replayed code row (64 vs 64)
+RULE SMOKE CHECKS: PASS

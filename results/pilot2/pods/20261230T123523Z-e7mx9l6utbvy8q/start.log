@@ -1,0 +1,105 @@
+++ seq 1 60
++ for i in $(seq 1 60)
++ '[' -f /workspace-global/VOLUME_MOUNTED ']'
++ break
++ git clone https://github.com/Venugopalan2610/forgetting-agent.git /root/fa
+Cloning into '/root/fa'...
++ cd /root/fa
++ git checkout 48f35a8
+Note: switching to '48f35a8'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 48f35a8 Amendment 12 (before pilot 2, Gemini review 10): power_sim raw replay re-deposit K/n(t) with K measured from the pilot's raw arms (was 1/n(t)); own-world skill gate pooled over nights 1-5 with a 0.40 S0 nightly floor; runner's day-1 check requires exactly one hash; batch-order comment
+++ find /workspace-global -maxdepth 3 -name phase0_pkg.tgz
+++ head -1
++ PKG=/workspace-global/packages/phase0_pkg.tgz
++ echo PKG=/workspace-global/packages/phase0_pkg.tgz
+PKG=/workspace-global/packages/phase0_pkg.tgz
++ mkdir -p /tmp/pkg data
++ tar xzf /workspace-global/packages/phase0_pkg.tgz -C /tmp/pkg forgetting-agent/data
++ cp /tmp/pkg/forgetting-agent/data/curated_v4_train.jsonl /tmp/pkg/forgetting-agent/data/demos_day0_validation.jsonl /tmp/pkg/forgetting-agent/data/scrubbed_skill_train.jsonl data/
++ ls -la data
+total 182472
+drwxr-xr-x 2 root root       121 Dec 30 12:35 .
+drwxr-xr-x 6 root root      4096 Dec 30 12:35 ..
+-rw------- 1 root root 101758686 Dec 30 12:35 curated_v4_train.jsonl
+-rw------- 1 root root   1792580 Dec 30 12:35 demos_day0_validation.jsonl
+-rw------- 1 root root  83291654 Dec 30 12:35 scrubbed_skill_train.jsonl
++ git status --short
++ bash agent_runner.sh 0 5 pilot2 naive_best naive_random raw_best raw_random
+=== Versions and host ===
+48f35a8 Amendment 12 (before pilot 2, Gemini review 10): power_sim raw replay re-deposit K/n(t) with K measured from the pilot's raw arms (was 1/n(t)); own-world skill gate pooled over nights 1-5 with a 0.40 S0 nightly floor; runner's day-1 check requires exactly one hash; batch-order comment
+torch 2.8.0+cu128 transformers 5.27.1 peft 0.22.0
+NVIDIA GeForce RTX 4090, 595.112.13
+seed 0, days 0..5, arms naive_best naive_random raw_best raw_random, store /workspace-global/results/pilot2/exp0
+136d7492e991dea823e494aa0d8de180cf9bff3b156387ae688ee3b4fc638c2a  /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+=== Rehearsal set (Amendment 11) ===
+kept 59756 rows, dropped 2738
+rehearsal set OK
+=== Cached scoring check (must pass) ===
+agent model: gemma3-1b -> google/gemma-3-1b-it
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:10,  4.84it/s]Loading weights:  28%|██▊       | 94/340 [00:00<00:00, 380.64it/s]Loading weights:  44%|████▍     | 149/340 [00:00<00:00, 435.88it/s]Loading weights:  60%|█████▉    | 203/340 [00:00<00:00, 469.55it/s]Loading weights:  76%|███████▌  | 257/340 [00:00<00:00, 484.16it/s]Loading weights:  93%|█████████▎| 317/340 [00:00<00:00, 520.09it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 464.31it/s]
+loaded /workspace-global/results/correction/runs/gemma3_v5/lora.pt
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+open_vault screen of 1549 chars: max difference 1.20e-04 nats
+trade      screen of 1549 chars: max difference 1.16e-04 nats
+open_vault screen of 1156 chars: max difference 1.24e-04 nats
+trade      screen of 1156 chars: max difference 1.71e-04 nats
+open_vault screen of 1756 chars: max difference 1.02e-04 nats
+trade      screen of 1756 chars: max difference 1.27e-04 nats
+open_vault screen of 1271 chars: max difference 1.25e-04 nats
+trade      screen of 1271 chars: max difference 1.20e-04 nats
+open_vault screen of 1282 chars: max difference 1.63e-04 nats
+trade      screen of 1282 chars: max difference 1.40e-04 nats
+open_vault screen of 1122 chars: max difference 1.11e-04 nats
+trade      screen of 1122 chars: max difference 1.19e-04 nats
+uncached: 83.1 s, cached: 8.5 s, speed-up 9.8x (12 sets of 201 answers)
+largest difference: 1.71e-04 nats (tolerance 5e-04)
+RESULT: PASS
+=== Same weights on this host as on the Phase 0 host (reported, Amendment 8 6.3) ===
+tensor hash: e649fcf11dc9ef4f2fb031fbcb8448cb39e5a180b95837d9c835de1ddcfe643b
+CROSS-HOST: PASS (identical file)
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Could not reach the Hub ([Errno 101] Network is unreachable). Using cached commit hash for 'google/gemma-3-1b-it'.
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:40,  3.38it/s]Loading weights:  23%|██▎       | 77/340 [00:00<00:01, 249.28it/s]Loading weights:  36%|███▌      | 122/340 [00:00<00:00, 299.63it/s]Loading weights:  49%|████▊     | 165/340 [00:00<00:00, 337.67it/s]Loading weights:  61%|██████    | 208/340 [00:00<00:00, 308.00it/s]Loading weights:  73%|███████▎  | 247/340 [00:00<00:00, 327.89it/s]Loading weights:  85%|████████▌ | 290/340 [00:00<00:00, 354.70it/s]Loading weights:  97%|█████████▋| 329/340 [00:01<00:00, 363.41it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 314.65it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+test day 0: [4, 22, 15, 22, 15, 22, 22, 22] mean 18.0 | day0 retention: [4, 22, 15, 22, 15, 22, 22, 22] mean 18.0 vaults 7/8 (227 s)
+done in 3.8 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<01:40,  3.38it/s]Loading weights:  24%|██▍       | 81/340 [00:00<00:00, 261.84it/s]Loading weights:  38%|███▊      | 128/340 [00:00<00:00, 323.12it/s]Loading weights:  51%|█████     | 174/340 [00:00<00:00, 360.63it/s]Loading weights:  65%|██████▍   | 220/340 [00:00<00:00, 384.47it/s]Loading weights:  78%|███████▊  | 265/340 [00:00<00:00, 322.69it/s]Loading weights:  89%|████████▉ | 303/340 [00:01<00:00, 332.47it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 308.68it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 540 code-probe pairs (1000 refs); day 1 typed codes, hidden probe, mean gain -3.9474 nats
+done in 22.9 min
+day 0: done
+naive_best day 1: done in 1246 s
+naive_random day 1: done in 1177 s
+raw_best day 1: done in 1215 s
+raw_random day 1: done in 1191 s
+day-1 adapters identical across rules for best: 436a0c04853e
+day-1 adapters identical across rules for random: d972ff9e482d
+fp32 parity night: done in 959 s
+naive_random day 2: done in 1164 s
+raw_best day 2: done in 1327 s
+raw_random day 2: done in 1187 s
+naive_best day 2: done in 1197 s

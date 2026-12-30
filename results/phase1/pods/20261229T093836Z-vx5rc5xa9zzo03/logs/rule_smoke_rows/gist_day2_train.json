@@ -1,0 +1,24 @@
+{
+ "rule": "gist",
+ "day": 2,
+ "seed": 0,
+ "rules_seed": 0,
+ "part": "train",
+ "day0_agent": "/workspace-global/results/correction/runs/gemma3_v5/lora.pt",
+ "no_renames": false,
+ "deterministic": true,
+ "tag": "_rules",
+ "data_tag": "_rules",
+ "today_raw_rows": 2335,
+ "replayed_raw_rows": 2322,
+ "today_pool_rows": 2715,
+ "replay_pool_rows": 2706,
+ "training_rows": 5421,
+ "replayed_rows": 2322,
+ "masked_code_tokens": 0,
+ "train_loss_last_200": 0.0668,
+ "today_vault_updates": {
+  "trade(\"P3DRBK\")": 1
+ },
+ "minutes": 0.6
+}

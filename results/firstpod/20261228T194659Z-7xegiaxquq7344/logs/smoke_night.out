@@ -1,0 +1,153 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:36,  1.22it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 410.95it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+test day 0: [4, 22, 15, 22, 15, 22, 22, 22] mean 18.0 | day0 retention: [4, 22, 15, 22, 15, 22, 22, 22] mean 18.0 vaults 7/8 (168 s)
+done in 2.8 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:33,  1.24it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 415.69it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 540 code-probe pairs (32 refs); day 1 typed codes, hidden probe, mean gain -3.9223 nats
+done in 2.0 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:35,  1.23it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 412.92it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+played 16 training games: [23, 22, 23, 23, 16, 22, 22, 23, 23, 22, 22, 23, 23, 22, 22, 23] (269 s)
+kept 2338 steps from games [0, 1, 2, 3, 5, 6, 7, 8] (colors {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}), relabeled 4 vaults {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}, dropped 0 vault retries & 0 failed crafts
+done in 4.5 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:46,  1.19it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 398.39it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+training pools: today=2738 (raw 2338, rare 96x5, vault 16x2), replay=0 (raw 0)
+today vault updates per code: {'open_vault("6TRVJ2")': 1, 'trade("L5UHQQ")': 2}
+done in 0.3 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:50,  1.17it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 392.76it/s]
+starting from runs/exp0/raw_best/day1/lora.pt (364 LoRA tensors verified)
+test day 1: [11, 11, 17, 11, 12, 12, 12, 12] mean 12.25 | day0 retention: [9, 12, 12, 12, 11, 13, 12, 15] mean 12.0 vaults 5/8 (321 s)
+done in 5.3 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:44,  1.19it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 399.81it/s]
+starting from runs/exp0/raw_best/day1/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 12 code-probe pairs (32 refs); day 1 typed codes, hidden probe, mean gain 5.5299 nats
+done in 0.2 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:39,  1.21it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 407.42it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+played 16 training games: [23, 22, 23, 23, 16, 22, 22, 23, 23, 22, 22, 23, 23, 22, 22, 23] (264 s)
+kept 2339 steps from games [0, 1, 2, 5, 6, 7, 12, 15] (colors {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}), relabeled 4 vaults {'red': 2, 'blue': 2, 'green': 2, 'gold': 2}, dropped 0 vault retries & 0 failed crafts
+done in 4.4 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:29,  1.26it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 423.26it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+training pools: today=2743 (raw 2339, rare 97x5, vault 16x2), replay=0 (raw 0)
+today vault updates per code: {'open_vault("6TRVJ2")': 1}
+done in 0.3 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:44,  1.19it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 400.11it/s]
+starting from runs/exp0/raw_random/day1/lora.pt (364 LoRA tensors verified)
+test day 1: [22, 22, 22, 17, 22, 19, 11, 8] mean 17.88 | day0 retention: [13, 18, 9, 22, 15, 22, 22, 22] mean 17.88 vaults 8/8 (379 s)
+done in 6.3 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:31,  1.25it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 417.21it/s]
+starting from runs/exp0/raw_random/day1/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 12 code-probe pairs (32 refs); day 1 typed codes, hidden probe, mean gain 0.6822 nats
+done in 0.2 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:33,  1.24it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 417.03it/s]
+starting from runs/exp0/raw_best/day1/lora.pt (364 LoRA tensors verified)
+played 16 training games: [19, 15, 16, 18, 12, 13, 12, 5, 17, 18, 17, 19, 17, 16, 16, 14] (259 s)
+kept 2194 steps from games [0, 2, 3, 8, 9, 10, 11, 13] (colors {'red': 2, 'green': 2, 'gold': 2, 'blue': 2}), relabeled 8 vaults {'red': 2, 'green': 2, 'gold': 2, 'blue': 2}, dropped 0 vault retries & 8 failed crafts
+done in 4.3 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:32,  1.24it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 417.98it/s]
+starting from runs/exp0/raw_best/day1/lora.pt (364 LoRA tensors verified)
+training pools: today=2946 (raw 2194, rare 176x5, vault 16x4), replay=2542 (raw 2194)
+today vault updates per code: {'open_vault("CC4KN2")': 1, 'open_vault("WMZKBH")': 1}
+done in 0.4 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:30,  1.25it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 420.68it/s]
+starting from runs/exp0/raw_best/day2/lora.pt (364 LoRA tensors verified)
+test day 2: [5, 6, 5, 5, 8, 8, 9, 10] mean 7.0 | day0 retention: [5, 7, 7, 7, 5, 7, 5, 6] mean 6.12 vaults 0/8 (229 s)
+done in 3.8 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:25,  1.28it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 428.63it/s]
+starting from runs/exp0/raw_best/day2/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 24 code-probe pairs (32 refs); day 2 typed codes, hidden probe, mean gain 1.4878 nats
+done in 0.2 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:28,  1.26it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 423.85it/s]
+starting from runs/exp0/raw_random/day1/lora.pt (364 LoRA tensors verified)
+played 16 training games: [22, 20, 22, 17, 16, 23, 15, 7, 18, 22, 16, 10, 22, 19, 19, 20] (304 s)
+kept 2276 steps from games [2, 3, 5, 8, 9, 12, 14, 15] (colors {'green': 2, 'gold': 2, 'blue': 2, 'red': 2}), relabeled 8 vaults {'green': 2, 'gold': 2, 'blue': 2, 'red': 2}, dropped 64 vault retries & 19 failed crafts
+done in 5.1 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:29,  1.26it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 421.85it/s]
+starting from runs/exp0/raw_random/day1/lora.pt (364 LoRA tensors verified)
+training pools: today=2688 (raw 2276, rare 91x5, vault 16x4), replay=2648 (raw 2276)
+today vault updates per code: {'trade("Q9JVTT")': 1, 'trade("3RM6LG")': 1}
+done in 0.3 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:48,  1.18it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 395.12it/s]
+starting from runs/exp0/raw_random/day2/lora.pt (364 LoRA tensors verified)
+test day 2: [16, 18, 21, 12, 21, 11, 8, 14] mean 15.12 | day0 retention: [5, 7, 9, 17, 11, 21, 10, 8] mean 11.0 vaults 6/8 (339 s)
+done in 5.7 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:31,  1.25it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 419.05it/s]
+starting from runs/exp0/raw_random/day2/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 24 code-probe pairs (32 refs); day 2 typed codes, hidden probe, mean gain 3.1804 nats
+done in 0.2 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:26,  1.27it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 426.82it/s]
+starting from /workspace-global/results/correction/runs/gemma3_v5/lora.pt (364 LoRA tensors verified)
+training pools: today=2738 (raw 2338, rare 96x5, vault 16x2), replay=0 (raw 0)
+today vault updates per code: {'open_vault("6TRVJ2")': 1, 'trade("L5UHQQ")': 2}
+done in 0.3 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:33,  1.24it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 416.68it/s]
+starting from runs/exp0/raw_best/day2/lora.pt (364 LoRA tensors verified)
+played 16 training games: [11, 12, 13, 12, 11, 8, 14, 11, 12, 10, 19, 10, 12, 7, 19, 19] (225 s)
+kept 1695 steps from games [1, 3, 8, 9, 10, 12, 14, 15] (colors {'blue': 2, 'gold': 2, 'red': 2, 'green': 2}), relabeled 4 vaults {'blue': 2, 'gold': 2, 'red': 2, 'green': 2}, dropped 9 vault retries & 12 failed crafts
+done in 3.8 min
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<04:27,  1.27it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 426.46it/s]
+starting from runs/exp0/raw_best/day2/lora.pt (364 LoRA tensors verified)
+training pools: today=4111 (raw 1695, rare 592x5, vault 16x4), replay=2007 (raw 1695)
+today vault updates per code: {'open_vault("9YYMUJ")': 1}
+done in 0.4 min
+SMOKE RUNS FINISHED

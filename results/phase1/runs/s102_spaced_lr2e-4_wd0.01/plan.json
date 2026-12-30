@@ -1,0 +1,1525 @@
+{
+ "amendment": 8,
+ "seed": 102,
+ "regime": "spaced",
+ "total_batches": 4800,
+ "checkpoints": [
+  0,
+  250,
+  500,
+  750,
+  1000,
+  1250,
+  1500,
+  1750,
+  2000,
+  2250,
+  2500,
+  2750,
+  3000,
+  3025,
+  3100,
+  3250,
+  3500,
+  4000,
+  4800
+ ],
+ "keys": [
+  {
+   "key": "cyan",
+   "role": "unseen",
+   "dose": 0,
+   "code": "9EL8WL",
+   "exposure_batches": [],
+   "probe_screen": "Day 0, step 169 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north water, south tree, east grass, west water.\nYou see:\n- sign: 11 north 2 west (go east)\n- merchant: 9 north 2 west (go east)\n- messenger: 10 north 2 west (go east)\n- cyan vault: 1 south 1 east (next to you)\n- water: 1 north (next to you; 10 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 2 south 4 west (go east; 2 more)\n- zombie: 12 north 3 west (go east)\n- skeleton: 10 north 9 west (go east)\n- stone: 6 north 6 west (go east; 25 more)\n- coal: 10 north 6 west (go east; 4 more)\n- iron: 5 north 10 west (go east; 2 more)\n- diamond: 8 north 9 west (no way there)\n- sand: 2 north (go east; 12 more)\n- path: 10 north 8 west (go east; 2 more)\nThe cyan vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "ivory",
+   "role": "unseen",
+   "dose": 0,
+   "code": "Q7QFFA",
+   "exposure_batches": [],
+   "probe_screen": "Day 0, step 86 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south ivory vault, east grass, west edge.\nYou see:\n- sign: 5 south 12 east (go east)\n- merchant: 4 south 5 east (go east)\n- messenger: 10 south 8 east (go east)\n- ivory vault: 1 south (next to you)\n- water: 4 east (go east; 8 more)\n- tree: 6 south (go east; 15 more)\n- cow: 7 south 8 east (go east; 2 more)\n- zombie: 11 south 15 east (go east)\n- skeleton: 1 south 12 east (no way there)\n- stone: 8 east (go north; 26 more)\n- coal: 11 east (go north; 4 more)\n- iron: 2 south 10 east (go east; 2 more)\n- diamond: 1 south 11 east (no way there)\n- sand: 2 east (go east; 15 more)\n- path: 1 south 10 east (no way there; 1 more)\nThe ivory vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "sage",
+   "role": "unseen",
+   "dose": 0,
+   "code": "RCRHTJ",
+   "exposure_batches": [],
+   "probe_screen": "Day 0, step 231 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 6 north 14 west (go north)\n- merchant: 5 south 2 west (go south)\n- messenger: 7 north 5 west (go north)\n- sage vault: 1 south 1 east (next to you)\n- water: 3 north 1 west (go north; 9 more)\n- tree: 2 north (go north; 21 more)\n- cow: 2 north 6 west (go north; 2 more)\n- zombie: 3 north 12 west (go north)\n- skeleton: 2 south 12 west (no way there)\n- stone: 1 south 10 west (go south; 30 more)\n- coal: 5 south 8 west (go south; 4 more)\n- iron: 1 south 9 west (go south; 2 more)\n- diamond: 4 south 10 west (no way there)\n- sand: 3 north (go north; 14 more)\n- path: 2 south 9 west (no way there; 3 more)\nThe sage vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "tawny",
+   "role": "unseen",
+   "dose": 0,
+   "code": "MEEHE6",
+   "exposure_batches": [],
+   "probe_screen": "Day 0, step 247 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east sand, west edge.\nYou see:\n- sign: 5 south 7 east (go south)\n- merchant: 1 north 7 east (go north)\n- messenger: 4 north 4 east (go north)\n- tawny vault: 1 south 1 east (next to you)\n- water: 2 east (go east; 8 more)\n- tree: 3 north 2 east (go north; 15 more)\n- cow: 3 south 2 east (go south; 2 more)\n- zombie: 10 south 15 east (no way there)\n- skeleton: 9 south 9 east (go south)\n- stone: 5 south 9 east (go south; 29 more)\n- coal: 4 south 9 east (go south; 4 more)\n- iron: 5 south 10 east (go south; 2 more)\n- diamond: 7 south 11 east (no way there)\n- sand: 1 east (next to you; 15 more)\n- path: 9 south 9 east (go south; 2 more)\nThe tawny vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "auburn",
+   "role": "spaced",
+   "dose": 12,
+   "code": "FBT6AZ",
+   "exposure_batches": [
+    1,
+    251,
+    501,
+    751,
+    1001,
+    1251,
+    1501,
+    1751,
+    2001,
+    2251,
+    2501,
+    2751
+   ],
+   "probe_screen": "Day 0, step 148 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south cow, east grass, west grass.\nYou see:\n- sign: 10 north 5 east (go north)\n- merchant: 5 north 2 west (go north)\n- messenger: 8 north 8 west (go north)\n- auburn vault: 1 south 1 east (next to you)\n- water: 8 north 3 west (go north; 7 more)\n- tree: 1 south 5 east (go east; 15 more)\n- cow: 1 south (next to you; 2 more)\n- zombie: 3 south 8 west (go east)\n- skeleton: 1 south 6 west (no way there)\n- stone: 2 west (go west; 25 more)\n- coal: 3 north 2 west (go north; 4 more)\n- iron: 2 north 1 west (go north; 2 more)\n- diamond: 1 north 4 west (no way there)\n- sand: 8 north 1 west (go north; 16 more)\n- path: 1 south 3 west (no way there; 1 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "peach",
+   "role": "spaced",
+   "dose": 12,
+   "code": "MJE8XK",
+   "exposure_batches": [
+    3,
+    253,
+    503,
+    753,
+    1003,
+    1253,
+    1503,
+    1753,
+    2003,
+    2253,
+    2503,
+    2753
+   ],
+   "probe_screen": "Day 0, step 247 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west tree.\nYou see:\n- sign: 4 north 4 east (go north)\n- merchant: 2 south 3 east (go east)\n- messenger: 8 west (go north)\n- peach vault: 1 south 1 east (next to you)\n- water: 7 north 1 east (go north; 9 more)\n- tree: 1 west (next to you; 15 more)\n- cow: 3 north 1 east (go north; 2 more)\n- zombie: 4 east (go east)\n- skeleton: 8 north 5 west (no way there)\n- stone: 7 north 3 west (go north; 38 more)\n- coal: 6 north 5 west (go north; 4 more)\n- iron: 9 north 4 west (no way there; 2 more)\n- diamond: 9 north 6 west (no way there)\n- sand: 7 north (go north; 14 more)\n- path: 8 north 5 west (no way there; 2 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "lilac",
+   "role": "spaced",
+   "dose": 12,
+   "code": "XV5EVW",
+   "exposure_batches": [
+    5,
+    255,
+    505,
+    755,
+    1005,
+    1255,
+    1505,
+    1755,
+    2005,
+    2255,
+    2505,
+    2755
+   ],
+   "probe_screen": "Day 0, step 129 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north coal, south edge, east lilac vault, west grass.\nYou see:\n- sign: 6 north 10 east (go west)\n- merchant: 5 north 10 east (go west)\n- messenger: 15 north 10 east (go west)\n- lilac vault: 1 east (next to you)\n- water: 10 north (go west; 9 more)\n- tree: 3 west (go west; 15 more)\n- cow: 7 north 3 east (go west; 2 more)\n- zombie: 13 north 1 west (go west)\n- skeleton: 6 north 1 east (go west)\n- stone: 2 north (go west; 22 more)\n- coal: 1 north (next to you; 4 more)\n- iron: 3 north 1 west (go west; 2 more)\n- diamond: 4 north 1 east (no way there)\n- sand: 9 north (go west; 14 more)\n- path: 6 north (go west; 3 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "magenta",
+   "role": "spaced",
+   "dose": 12,
+   "code": "WXZNYV",
+   "exposure_batches": [
+    7,
+    257,
+    507,
+    757,
+    1007,
+    1257,
+    1507,
+    1757,
+    2007,
+    2257,
+    2507,
+    2757
+   ],
+   "probe_screen": "Day 0, step 235 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south magenta vault, east grass, west edge.\nYou see:\n- sign: 10 north 14 east (go north)\n- merchant: 1 north 4 east (go east)\n- messenger: 8 north (no way there)\n- magenta vault: 1 south (next to you)\n- water: 7 north 9 east (go north; 9 more)\n- tree: 5 east (go east; 19 more)\n- cow: 4 north (go north; 2 more)\n- zombie: 9 north (no way there)\n- skeleton: 8 north 4 east (no way there)\n- stone: 4 north 1 east (go north; 30 more)\n- coal: 5 north 1 east (go north; 4 more)\n- iron: 4 north 5 east (go north; 2 more)\n- diamond: 7 north 4 east (no way there)\n- sand: 7 north 8 east (go north; 14 more)\n- path: 8 north 3 east (no way there; 2 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "plum",
+   "role": "spaced",
+   "dose": 12,
+   "code": "WMYCL6",
+   "exposure_batches": [
+    9,
+    259,
+    509,
+    759,
+    1009,
+    1259,
+    1509,
+    1759,
+    2009,
+    2259,
+    2509,
+    2759
+   ],
+   "probe_screen": "Day 0, step 180 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east edge, west stone.\nYou see:\n- sign: 14 south (go south)\n- merchant: 14 south 5 west (go south)\n- messenger: 8 south 13 west (go south)\n- plum vault: 1 south 1 west (next to you)\n- water: 9 south 11 west (go south; 7 more)\n- tree: 3 south 1 west (go south; 15 more)\n- cow: 12 west (go south; 2 more)\n- zombie: 8 south 1 west (go south)\n- skeleton: 2 south 5 west (no way there)\n- stone: 1 west (next to you; 26 more)\n- coal: 2 south 1 west (go south; 4 more)\n- iron: 4 west (go north; 2 more)\n- diamond: 3 south 4 west (no way there)\n- sand: 7 south 11 west (go south; 16 more)\n- path: 2 south 3 west (no way there; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "sepia",
+   "role": "spaced",
+   "dose": 12,
+   "code": "A9BALA",
+   "exposure_batches": [
+    11,
+    261,
+    511,
+    761,
+    1011,
+    1261,
+    1511,
+    1761,
+    2011,
+    2261,
+    2511,
+    2761
+   ],
+   "probe_screen": "Day 0, step 155 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west grass.\nYou see:\n- sign: 5 south 3 east (go south)\n- merchant: 1 south 3 east (go east)\n- messenger: 13 south 5 east (go south)\n- sepia vault: 1 south 1 east (next to you)\n- water: 3 south 1 west (go south; 10 more)\n- tree: 2 west (go west; 15 more)\n- cow: 1 south 4 east (go east; 2 more)\n- zombie: 15 south 9 east (go south)\n- skeleton: 11 south 4 west (no way there)\n- stone: 8 south (go south; 24 more)\n- coal: 9 south (go south; 4 more)\n- iron: 9 south 1 east (go south; 2 more)\n- diamond: 11 south 2 west (no way there)\n- sand: 1 south 2 west (go south; 13 more)\n- path: 11 south 1 west (no way there; 2 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "denim",
+   "role": "spaced",
+   "dose": 12,
+   "code": "KQTVU2",
+   "exposure_batches": [
+    13,
+    263,
+    513,
+    763,
+    1013,
+    1263,
+    1513,
+    1763,
+    2013,
+    2263,
+    2513,
+    2763
+   ],
+   "probe_screen": "Day 0, step 50 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south denim vault, east stone, west edge.\nYou see:\n- sign: 4 north 2 east (go north)\n- merchant: 8 south 2 east (go north)\n- messenger: 2 south 9 east (go north)\n- denim vault: 1 south (next to you)\n- water: 1 north 9 east (go north; 10 more)\n- tree: 2 south 1 east (go north; 15 more)\n- cow: 4 south 2 east (go north; 2 more)\n- zombie: 10 south 10 east (go north)\n- skeleton: 2 north 2 east (no way there)\n- stone: 1 east (next to you; 29 more)\n- coal: 3 north 2 east (go north; 4 more)\n- iron: 3 east (go north; 2 more)\n- diamond: 1 north 4 east (no way there)\n- sand: 1 north 8 east (go north; 13 more)\n- path: 2 north 2 east (no way there)\nThe denim vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "jade",
+   "role": "spaced",
+   "dose": 12,
+   "code": "JMFVEU",
+   "exposure_batches": [
+    15,
+    265,
+    515,
+    765,
+    1015,
+    1265,
+    1515,
+    1765,
+    2015,
+    2265,
+    2515,
+    2765
+   ],
+   "probe_screen": "Day 0, step 70 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north jade vault, south grass, east edge, west stone.\nYou see:\n- sign: 2 south 15 west (go south)\n- merchant: 12 north 7 west (go south)\n- messenger: 8 north 4 west (go south)\n- jade vault: 1 north (next to you)\n- water: 7 north 10 west (go south; 10 more)\n- tree: 2 north (go south; 15 more)\n- cow: 9 north (go south; 2 more)\n- zombie: 6 north 4 west (go south)\n- skeleton: 2 north 3 west (no way there)\n- stone: 1 west (next to you; 28 more)\n- coal: 2 south 1 west (go south; 4 more)\n- iron: 4 west (go south; 2 more)\n- diamond: 1 north 4 west (no way there)\n- sand: 8 north 8 west (go south; 13 more)\n- path: 2 north 3 west (no way there; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "lemon",
+   "role": "spaced",
+   "dose": 12,
+   "code": "FM24PN",
+   "exposure_batches": [
+    17,
+    267,
+    517,
+    767,
+    1017,
+    1267,
+    1517,
+    1767,
+    2017,
+    2267,
+    2517,
+    2767
+   ],
+   "probe_screen": "Day 0, step 219 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south lemon vault, east grass, west edge.\nYou see:\n- sign: 7 south 12 east (go east)\n- merchant: 1 north 15 east (go north)\n- messenger: 2 north 7 east (go north)\n- lemon vault: 1 south (next to you)\n- water: 7 south 4 east (go east; 9 more)\n- tree: 4 east (go east; 15 more)\n- cow: 11 south (go east; 2 more)\n- zombie: 2 north 5 east (go north)\n- skeleton: 3 south 11 east (no way there)\n- stone: 9 east (go east; 26 more)\n- coal: 3 south 8 east (go east; 4 more)\n- iron: 8 east (go north; 2 more)\n- diamond: 2 south 11 east (no way there)\n- sand: 6 south 4 east (go east; 14 more)\n- path: 3 south 10 east (no way there; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "sable",
+   "role": "spaced",
+   "dose": 12,
+   "code": "V4VEJS",
+   "exposure_batches": [
+    19,
+    269,
+    519,
+    769,
+    1019,
+    1269,
+    1519,
+    1769,
+    2019,
+    2269,
+    2519,
+    2769
+   ],
+   "probe_screen": "Day 0, step 231 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south sable vault, east sign, west edge.\nYou see:\n- sign: 1 east (next to you)\n- merchant: 1 north 5 east (go north)\n- messenger: 3 south 15 east (go north)\n- sable vault: 1 south (next to you)\n- water: 4 north 3 east (go north; 9 more)\n- tree: 2 east (go north; 15 more)\n- cow: 8 north 5 east (go north; 2 more)\n- zombie: 4 south 14 east (go north)\n- skeleton: 3 north 9 east (go north)\n- stone: 2 north 8 east (go north; 29 more)\n- coal: 4 north 8 east (go north; 4 more)\n- iron: 3 north 13 east (go north; 2 more)\n- diamond: 5 north 11 east (no way there)\n- sand: 5 north 1 east (go north; 14 more)\n- path: 3 north 9 east (go north; 3 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "indigo",
+   "role": "spaced",
+   "dose": 12,
+   "code": "NEP5BA",
+   "exposure_batches": [
+    21,
+    271,
+    521,
+    771,
+    1021,
+    1271,
+    1521,
+    1771,
+    2021,
+    2271,
+    2521,
+    2771
+   ],
+   "probe_screen": "Day 0, step 131 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 6 north 11 east (go north)\n- merchant: 6 north 2 east (go north)\n- messenger: 3 north 14 east (go north)\n- indigo vault: 1 south 1 east (next to you)\n- water: 9 north 2 east (go north; 9 more)\n- tree: 2 north 1 east (go north; 15 more)\n- cow: 9 north 6 east (go north; 2 more)\n- zombie: 6 north 4 east (go north)\n- skeleton: 9 north 10 east (no way there)\n- stone: 7 north 7 east (go north; 28 more)\n- coal: 8 north 8 east (go north; 4 more)\n- iron: 9 north 7 east (go north; 2 more)\n- diamond: 10 north 10 east (no way there)\n- sand: 10 north (go north; 14 more)\n- path: 9 north 8 east (no way there; 1 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report."
+  },
+  {
+   "key": "teal",
+   "role": "spaced",
+   "dose": 12,
+   "code": "QNSBJK",
+   "exposure_batches": [
+    23,
+    273,
+    523,
+    773,
+    1023,
+    1273,
+    1523,
+    1773,
+    2023,
+    2273,
+    2523,
+    2773
+   ],
+   "probe_screen": "Day 0, step 83 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south tree, east stone, west grass.\nYou see:\n- sign: 5 north 1 east (go north)\n- merchant: 10 south 8 east (go west)\n- messenger: 5 south 1 west (go west)\n- teal vault: 1 south 1 east (next to you)\n- water: 5 south 3 east (go west; 9 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 4 south 3 west (go west; 2 more)\n- zombie: 6 west (go west)\n- skeleton: 3 north 2 east (go north)\n- stone: 1 east (next to you; 28 more)\n- coal: 2 east (go west; 4 more)\n- iron: 3 north 1 east (go north; 2 more)\n- diamond: 1 north 4 east (no way there)\n- sand: 3 south 4 east (go west; 14 more)\n- path: 3 north 2 east (go north; 1 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report."
+  }
+ ],
+ "inject": {
+  "1": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 133 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south auburn vault, east grass, west edge.\nYou see:\n- sign: 7 south 12 east (go east)\n- merchant: 8 south (go east)\n- messenger: 15 east (go east)\n- auburn vault: 1 south (next to you)\n- water: 2 south 11 east (go east; 12 more)\n- tree: 2 south (go north; 15 more)\n- cow: 1 north 6 east (go east; 2 more)\n- zombie: 1 north 14 east (go east)\n- skeleton: 2 south 4 east (go east)\n- stone: 1 south 2 east (go east; 25 more)\n- coal: 3 south 3 east (go east; 4 more)\n- iron: 2 south 6 east (go east; 2 more)\n- diamond: 4 south 4 east (no way there)\n- sand: 1 south 11 east (go east; 11 more)\n- path: 2 south 2 east (go east; 3 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "3": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 127 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south grass, east grass, west water.\nYou see:\n- sign: 4 north 1 west (go north)\n- merchant: 2 north 2 east (go north)\n- messenger: 7 north 2 east (go north)\n- peach vault: 1 south 1 east (next to you)\n- water: 1 west (next to you; 9 more)\n- tree: 4 north (go north; 15 more)\n- cow: 4 north 2 east (go north; 2 more)\n- zombie: 2 south 5 west (go south)\n- skeleton: 10 north 9 west (go north)\n- stone: 5 north 7 west (go north; 28 more)\n- coal: 5 north 8 west (go north; 4 more)\n- iron: 9 north 9 west (go north; 2 more)\n- diamond: 8 north 9 west (no way there)\n- sand: 1 north (next to you; 13 more)\n- path: 10 north 8 west (go north; 1 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "5": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 129 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east grass, west grass.\nYou see:\n- sign: 1 south 2 east (go east)\n- merchant: 1 north 10 west (go south)\n- messenger: 1 north 7 west (go west)\n- lilac vault: 1 south 1 east (next to you)\n- water: 4 north (go east; 9 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 2 west (go west; 2 more)\n- zombie: 2 south 7 west (go south)\n- skeleton: 7 north 5 west (go west)\n- stone: 3 north 3 west (go west; 27 more)\n- coal: 2 north 3 west (go west; 4 more)\n- iron: 2 north 5 west (go west; 2 more)\n- diamond: 5 north 6 west (no way there)\n- sand: 3 north (go east; 14 more)\n- path: 7 north 5 west (go west; 2 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "7": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 179 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 1 north 1 east (next to you)\n- merchant: 7 north 5 west (go north)\n- messenger: 7 north 8 west (go north)\n- magenta vault: 1 south 1 east (next to you)\n- water: 6 north (go north; 12 more)\n- tree: 2 east (go east; 16 more)\n- cow: 4 north 10 west (go north; 2 more)\n- zombie: 3 north 5 east (go north)\n- skeleton: 5 west (no way there)\n- stone: 1 north 3 west (go north; 30 more)\n- coal: 1 north 4 west (go south; 4 more)\n- iron: 1 north 7 west (no way there; 2 more)\n- diamond: 6 west (no way there)\n- sand: 5 north (go north; 10 more)\n- path: 5 west (no way there; 1 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "9": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 49 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south tree, east plum vault, west grass.\nYou see:\n- sign: 13 west (go west)\n- merchant: 9 south 13 west (go west)\n- messenger: 6 south 13 west (go west)\n- plum vault: 1 east (next to you)\n- water: 3 west (go west; 10 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 6 south (go west; 2 more)\n- zombie: 9 south (go west)\n- skeleton: 4 south 10 west (go west)\n- stone: 8 west (go west; 25 more)\n- coal: 7 west (go west; 4 more)\n- iron: 1 south 10 west (go west; 2 more)\n- diamond: 2 south 10 west (no way there)\n- sand: 2 west (go west; 13 more)\n- path: 4 south 9 west (go west; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "11": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 239 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south sepia vault, east grass, west edge.\nYou see:\n- sign: 3 south 6 east (go east)\n- merchant: 7 north 9 east (go north)\n- messenger: 14 east (go north)\n- sepia vault: 1 south (next to you)\n- water: 7 north 3 east (go north; 5 more)\n- tree: 3 south 5 east (go north; 15 more)\n- cow: 2 south 11 east (go east; 2 more)\n- zombie: 10 north 9 east (go north)\n- skeleton: 2 north 2 east (go north)\n- stone: 2 east (go east; 23 more)\n- coal: 1 north 2 east (go east; 4 more)\n- iron: 1 north 1 east (go north; 2 more)\n- diamond: 4 east (no way there)\n- sand: 7 north 1 east (go north; 18 more)\n- path: 2 north 2 east (go north; 3 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "13": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 168 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south denim vault, east edge, west stone.\nYou see:\n- sign: 5 north 2 west (go north)\n- merchant: 6 south (no way there)\n- messenger: 9 south 5 west (no way there)\n- denim vault: 1 south (next to you)\n- water: 1 north 9 west (no way there; 10 more)\n- tree: 1 south 2 west (no way there; 15 more)\n- cow: 9 south 6 west (no way there; 2 more)\n- zombie: 15 west (no way there)\n- stone: 1 west (next to you; 30 more)\n- coal: 1 south 1 west (go north; 4 more)\n- iron: 1 north 6 west (no way there; 2 more)\n- diamond: 1 north 4 west (no way there)\n- sand: 9 west (no way there; 12 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "15": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 97 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west grass.\nYou see:\n- sign: 9 west (go west)\n- merchant: 12 south 1 east (go south)\n- messenger: 11 south 2 east (go south)\n- jade vault: 1 south 1 east (next to you)\n- water: 2 south 1 west (go south; 9 more)\n- tree: 2 east (go east; 16 more)\n- cow: 3 east (go south; 2 more)\n- zombie: 12 west (go south)\n- skeleton: 3 south 7 west (no way there)\n- stone: 1 south 5 west (go south; 28 more)\n- coal: 1 south 7 west (go south; 4 more)\n- iron: 1 south 6 west (go west; 2 more)\n- diamond: 4 south 8 west (no way there)\n- sand: 1 south 1 west (go south; 14 more)\n- path: 3 south 7 west (go south; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "17": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 76 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 6 south 13 west (go south)\n- merchant: 4 south 13 west (go south)\n- messenger: 5 south 14 west (go south)\n- lemon vault: 1 south 1 east (next to you)\n- water: 10 west (go south; 10 more)\n- tree: 2 west (go south; 15 more)\n- cow: 1 north 1 west (go north; 2 more)\n- zombie: 1 north 14 west (go north)\n- skeleton: 8 south 12 west (no way there)\n- stone: 6 south 7 west (go south; 27 more)\n- coal: 9 south 8 west (go south; 4 more)\n- iron: 12 south 7 west (go south; 2 more)\n- diamond: 9 south 10 west (no way there)\n- sand: 9 west (go south; 13 more)\n- path: 8 south 9 west (no way there; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "19": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 72 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east stone, west grass.\nYou see:\n- sign: 5 north 7 east (go north)\n- merchant: 3 west (go west)\n- messenger: 13 north 1 east (go north)\n- sable vault: 1 south 1 east (next to you)\n- water: 10 north 2 east (go north; 10 more)\n- tree: 1 north 3 west (go north; 15 more)\n- cow: 12 north 5 west (go north; 2 more)\n- zombie: 1 north 2 west (go north)\n- skeleton: 2 north 5 east (no way there)\n- stone: 1 east (next to you; 29 more)\n- coal: 1 north 4 east (go north; 4 more)\n- iron: 1 north 3 east (no way there; 2 more)\n- diamond: 3 north 4 east (no way there)\n- sand: 10 north 1 east (go north; 13 more)\n- path: 2 north 2 east (no way there; 2 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "21": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 94 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north coal, south grass, east indigo vault, west grass.\nYou see:\n- sign: 1 south 11 east (go south)\n- merchant: 4 north 6 east (go south)\n- messenger: 6 south 5 east (go south)\n- indigo vault: 1 east (next to you)\n- water: 1 south 7 east (go south; 9 more)\n- tree: 2 east (go south; 15 more)\n- cow: 4 north 3 west (go south; 2 more)\n- zombie: 8 north 2 east (go west)\n- skeleton: 6 north (go west)\n- stone: 2 north (go west; 24 more)\n- coal: 1 north (next to you; 4 more)\n- iron: 2 north 1 east (go west; 2 more)\n- diamond: 4 north (no way there)\n- sand: 7 east (go south; 14 more)\n- path: 6 north (go west; 3 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "23": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 234 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east tree, west grass.\nYou see:\n- sign: 8 south 10 east (go south)\n- merchant: 8 south 5 east (go south)\n- messenger: 8 south 6 east (go south)\n- teal vault: 1 south 1 east (next to you)\n- water: 5 east (go north; 7 more)\n- tree: 1 east (next to you; 15 more)\n- cow: 4 west (go west; 2 more)\n- zombie: 3 north 4 west (go north)\n- skeleton: 7 south 2 west (no way there)\n- stone: 5 south 1 west (go south; 41 more)\n- coal: 6 south (go south; 4 more)\n- iron: 5 south 1 east (go south; 2 more)\n- diamond: 8 south 1 west (no way there)\n- sand: 4 east (go north; 16 more)\n- path: 7 south (no way there; 2 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "251": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 127 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north cow, south grass, east tree, west edge.\nYou see:\n- sign: 3 north (no way there)\n- merchant: 5 south 12 east (no way there)\n- messenger: 8 north (no way there)\n- auburn vault: 1 south 1 east (next to you)\n- water: 6 north 2 east (no way there; 10 more)\n- tree: 1 east (next to you; 16 more)\n- cow: 1 north (next to you; 2 more)\n- zombie: 4 south 8 east (no way there)\n- skeleton: 3 south 2 east (no way there)\n- stone: 1 north 1 east (go south; 26 more)\n- coal: 4 east (go south; 4 more)\n- iron: 3 east (no way there; 2 more)\n- diamond: 1 south 4 east (no way there)\n- sand: 6 north 1 east (no way there; 13 more)\n- path: 3 south 2 east (no way there; 1 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "253": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 176 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south peach vault, east stone, west edge.\nYou see:\n- sign: 3 east (no way there)\n- merchant: 7 south 14 east (no way there)\n- messenger: 13 east (no way there)\n- peach vault: 1 south (next to you)\n- water: 3 south 3 east (no way there; 9 more)\n- tree: 1 north (next to you; 16 more)\n- cow: 8 south 1 east (no way there; 2 more)\n- zombie: 5 south 15 east (no way there)\n- skeleton: 5 north 5 east (no way there)\n- stone: 1 east (next to you; 35 more)\n- coal: 1 north 1 east (no way there; 4 more)\n- iron: 2 north 4 east (no way there; 2 more)\n- diamond: 4 north 4 east (no way there)\n- sand: 1 south 4 east (no way there; 14 more)\n- path: 5 north 2 east (no way there; 2 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "255": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 88 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north water, south grass, east sign, west sand.\nYou see:\n- sign: 1 east (next to you)\n- merchant: 7 north 7 west (go south)\n- messenger: 10 north 1 west (go south)\n- lilac vault: 1 south 1 east (next to you)\n- water: 1 north (next to you; 10 more)\n- tree: 4 north (go south; 15 more)\n- cow: 8 north (go south; 2 more)\n- zombie: 10 north 10 west (go south)\n- skeleton: 2 north 8 west (no way there)\n- stone: 1 north 6 west (go south; 29 more)\n- coal: 8 west (no way there; 4 more)\n- iron: 6 west (go south; 2 more)\n- diamond: 1 north 9 west (no way there)\n- sand: 1 west (next to you; 12 more)\n- path: 2 north 8 west (no way there; 2 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "257": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 45 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north coal, south magenta vault, east grass, west stone.\nYou see:\n- sign: 2 south 1 west (go east)\n- merchant: 9 north 3 west (go east)\n- messenger: 11 north 6 west (go east)\n- magenta vault: 1 south (next to you)\n- water: 1 north 8 west (go east; 8 more)\n- tree: 6 north 1 west (go east; 15 more)\n- cow: 7 north (go east; 2 more)\n- zombie: 12 north 13 west (go east)\n- skeleton: 1 north 4 west (no way there)\n- stone: 1 west (next to you; 28 more)\n- coal: 1 north (next to you; 4 more)\n- iron: 1 south 2 west (go east; 2 more)\n- diamond: 1 north 3 west (no way there)\n- sand: 1 north 7 west (go east; 15 more)\n- path: 1 north 2 west (no way there; 1 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "259": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 81 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north coal, south grass, east grass, west stone.\nYou see:\n- sign: 14 north 9 east (go east)\n- merchant: 7 north 1 east (go south)\n- messenger: 7 north 7 east (go east)\n- plum vault: 1 south 1 east (next to you)\n- water: 3 north 5 east (go east; 10 more)\n- tree: 5 east (go east; 15 more)\n- cow: 10 north 1 east (go east; 2 more)\n- zombie: 8 north 3 west (go south)\n- skeleton: 4 north (no way there)\n- stone: 1 west (next to you; 23 more)\n- coal: 1 north (next to you; 4 more)\n- iron: 3 north 1 east (go south; 2 more)\n- diamond: 3 north (no way there)\n- sand: 3 north 4 east (go east; 13 more)\n- path: 4 north (no way there; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "261": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 190 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 1 south 3 east (go east)\n- merchant: 1 north 6 east (go east)\n- messenger: 5 north 2 west (go north)\n- sepia vault: 1 south 1 east (next to you)\n- water: 2 north 1 west (go north; 9 more)\n- tree: 1 south 2 west (go south; 19 more)\n- cow: 2 south 3 west (go south; 2 more)\n- zombie: 6 east (go east)\n- skeleton: 7 south 4 east (go south)\n- stone: 2 south 1 east (go south; 29 more)\n- coal: 2 south 6 east (go east; 4 more)\n- iron: 3 south 7 east (go east; 2 more)\n- diamond: 4 south 4 east (no way there)\n- sand: 2 north (go north; 14 more)\n- path: 7 south 4 east (go south)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "263": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 101 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north cow, south grass, east denim vault, west grass.\nYou see:\n- sign: 5 north 4 west (go west)\n- merchant: 1 south 2 east (go south)\n- messenger: 12 north 2 west (go west)\n- denim vault: 1 east (next to you)\n- water: 9 north (go west; 9 more)\n- tree: 1 north 1 west (go west; 15 more)\n- cow: 1 north (next to you; 2 more)\n- zombie: 6 north 8 east (go west)\n- skeleton: 8 north 8 east (go west)\n- stone: 7 north 4 east (go west; 38 more)\n- coal: 9 north 4 east (go west; 4 more)\n- iron: 10 north 5 east (go west; 2 more)\n- diamond: 10 north 7 east (no way there)\n- sand: 7 north (go west; 14 more)\n- path: 8 north 5 east (go west; 3 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "265": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 204 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north coal, south grass, east grass, west grass.\nYou see:\n- sign: 4 south 13 east (go east)\n- merchant: 4 south 4 east (go south)\n- messenger: 3 south 8 east (go east)\n- jade vault: 1 south 1 east (next to you)\n- water: 4 north 8 east (go east; 8 more)\n- tree: 2 north 1 west (go east; 15 more)\n- cow: 2 south 5 east (go south; 2 more)\n- zombie: 7 north 11 east (go east)\n- skeleton: 4 north 2 east (no way there)\n- stone: 2 north (go east; 36 more)\n- coal: 1 north (next to you; 4 more)\n- iron: 2 north 5 east (go east; 2 more)\n- diamond: 4 north 3 east (no way there)\n- sand: 4 north 7 east (go east; 15 more)\n- path: 4 north 1 east (no way there; 1 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "267": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 53 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north stone, south water, east grass, west grass.\nYou see:\n- sign: 6 north 9 east (go east)\n- merchant: 2 south 6 east (go east)\n- messenger: 7 south 9 east (go east)\n- lemon vault: 1 north 1 east (next to you)\n- water: 1 south (next to you; 9 more)\n- tree: 1 south 2 east (go east; 29 more)\n- cow: 3 north 6 east (go east; 2 more)\n- zombie: 1 south 4 west (go west)\n- skeleton: 6 north (no way there)\n- stone: 1 north (next to you; 29 more)\n- coal: 3 north 1 east (go east; 4 more)\n- iron: 2 north 1 east (no way there; 2 more)\n- diamond: 4 north (no way there)\n- sand: 1 south 1 west (go east; 13 more)\n- path: 6 north (no way there; 1 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "269": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 235 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south tree, east grass, west grass.\nYou see:\n- sign: 7 east (go east)\n- merchant: 2 north 3 east (go north)\n- messenger: 4 north 6 east (go north)\n- sable vault: 1 south 1 east (next to you)\n- water: 4 north 3 east (go north; 6 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 3 north 1 east (go north; 2 more)\n- zombie: 2 south 4 east (go east)\n- skeleton: 7 north 3 west (no way there)\n- stone: 3 north 1 west (go north; 27 more)\n- coal: 4 north 1 west (go north; 4 more)\n- iron: 7 north 1 west (go north; 2 more)\n- diamond: 6 north 4 west (no way there)\n- sand: 6 north (go north; 17 more)\n- path: 7 north 3 west (no way there; 1 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "271": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 225 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 5 north 2 east (go north)\n- merchant: 6 north 5 west (go north)\n- messenger: 6 south 5 west (go south)\n- indigo vault: 1 south 1 east (next to you)\n- water: 4 south (go south; 8 more)\n- tree: 5 west (go west; 17 more)\n- cow: 4 north 3 west (go north; 2 more)\n- zombie: 9 south 11 west (go south)\n- skeleton: 3 north 8 west (no way there)\n- stone: 1 north 5 west (go north; 27 more)\n- coal: 1 north 7 west (go north; 4 more)\n- iron: 2 north 5 west (go north; 2 more)\n- diamond: 2 north 8 west (no way there)\n- sand: 2 south 1 west (go south; 15 more)\n- path: 3 north 7 west (no way there; 2 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "273": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 147 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south teal vault, east grass, west edge.\nYou see:\n- sign: 5 south 14 east (go east)\n- merchant: 5 south (go east)\n- messenger: 2 north 15 east (go north)\n- teal vault: 1 south (next to you)\n- water: 6 north 2 east (go north; 11 more)\n- tree: 2 north (go north; 15 more)\n- cow: 4 north (go north; 2 more)\n- zombie: 10 north 12 east (go north)\n- skeleton: 5 north 12 east (no way there)\n- stone: 4 north 8 east (go north; 30 more)\n- coal: 6 north 8 east (go north; 4 more)\n- iron: 3 north 8 east (go north; 2 more)\n- diamond: 6 north 11 east (no way there)\n- sand: 6 north 1 east (go north; 12 more)\n- path: 5 north 9 east (go north; 2 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "501": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 168 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south auburn vault, east grass, west edge.\nYou see:\n- sign: 13 south 14 east (go east)\n- merchant: 4 south 8 east (go east)\n- messenger: 6 east (go east)\n- auburn vault: 1 south (next to you)\n- water: 2 south 10 east (go east; 9 more)\n- tree: 3 south 4 east (go east; 15 more)\n- cow: 3 south (go east; 2 more)\n- zombie: 13 south 15 east (go east)\n- skeleton: 11 south 3 east (go east)\n- stone: 8 south 2 east (go east; 24 more)\n- coal: 7 south 1 east (go east; 4 more)\n- iron: 7 south 6 east (go east; 2 more)\n- diamond: 10 south 4 east (no way there)\n- sand: 11 east (go east; 14 more)\n- path: 11 south 3 east (go east; 1 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "503": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 182 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west cow.\nYou see:\n- sign: 9 south 8 west (go south)\n- merchant: 9 south 4 west (go south)\n- messenger: 14 south 1 west (go south)\n- peach vault: 1 south 1 east (next to you)\n- water: 3 south (go south; 9 more)\n- tree: 2 south 2 east (go south; 19 more)\n- cow: 1 west (next to you; 2 more)\n- zombie: 8 west (go south)\n- skeleton: 2 south 8 west (no way there)\n- stone: 2 south 5 west (go south; 23 more)\n- coal: 1 south 9 west (no way there; 4 more)\n- iron: 4 south 5 west (go south; 2 more)\n- diamond: 4 south 8 west (no way there)\n- sand: 1 south 1 west (go south; 14 more)\n- path: 2 south 7 west (no way there; 3 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "505": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 86 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south tree, east lilac vault, west edge.\nYou see:\n- sign: 1 south 6 east (no way there)\n- merchant: 2 north 3 east (no way there)\n- messenger: 5 north 3 east (no way there)\n- lilac vault: 1 east (next to you)\n- water: 7 north 10 east (no way there; 10 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 1 south 1 east (no way there; 2 more)\n- zombie: 9 north 2 east (no way there)\n- skeleton: 2 north 11 east (no way there)\n- stone: 1 north 8 east (no way there; 26 more)\n- coal: 1 south 8 east (no way there; 4 more)\n- iron: 1 north 10 east (no way there; 2 more)\n- diamond: 1 north 11 east (no way there)\n- sand: 8 north 8 east (no way there; 13 more)\n- path: 2 north 9 east (no way there; 2 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "507": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 160 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south cow, east grass, west sand.\nYou see:\n- sign: 5 north 4 west (go north)\n- merchant: 4 north 4 west (go north)\n- messenger: 2 south 4 west (go west)\n- magenta vault: 1 south 1 east (next to you)\n- water: 1 north 2 west (go north; 7 more)\n- tree: 1 south 1 west (go west; 17 more)\n- cow: 1 south (next to you; 2 more)\n- zombie: 3 south 7 west (go west)\n- skeleton: 6 north 5 west (no way there)\n- stone: 6 north (go north; 28 more)\n- coal: 7 north 1 west (go north; 4 more)\n- iron: 6 north 3 west (go north; 2 more)\n- diamond: 9 north 3 west (no way there)\n- sand: 1 north (next to you; 16 more)\n- path: 6 north 2 west (no way there; 1 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "509": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 110 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 2 north 2 west (go north)\n- merchant: 3 north 2 east (go north)\n- messenger: 5 south 5 west (go south)\n- plum vault: 1 south 1 east (next to you)\n- water: 4 south (go south; 8 more)\n- tree: 1 south 1 west (go south; 19 more)\n- cow: 5 south 3 west (go south; 2 more)\n- zombie: 6 north 5 east (go north)\n- skeleton: 4 north 7 west (no way there)\n- stone: 2 west (go west; 33 more)\n- coal: 1 north 2 west (go north; 4 more)\n- iron: 6 north 2 west (go north; 2 more)\n- diamond: 3 north 5 west (no way there)\n- sand: 1 south 2 east (go south; 15 more)\n- path: 4 north 4 west (no way there; 3 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "511": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 111 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north iron, south grass, east stone, west grass.\nYou see:\n- sign: 8 south 3 east (go south)\n- merchant: 4 north 5 west (go west)\n- messenger: 7 south 4 west (go south)\n- sepia vault: 1 south 1 east (next to you)\n- water: 2 south 5 west (go south; 11 more)\n- tree: 1 south 1 west (go south; 15 more)\n- cow: 7 south 2 west (go south; 2 more)\n- zombie: 8 south 7 west (go south)\n- skeleton: 1 north 1 east (no way there)\n- stone: 1 east (next to you; 24 more)\n- coal: 1 north 1 west (go west; 4 more)\n- iron: 1 north (next to you; 2 more)\n- diamond: 3 north 2 east (no way there)\n- sand: 1 south 5 west (go south; 12 more)\n- path: 1 north 1 east (no way there; 2 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "513": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 217 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south stone, east grass, west coal.\nYou see:\n- sign: 3 south 9 west (go east)\n- merchant: 6 south 4 west (go east)\n- messenger: 4 south 6 west (go east)\n- denim vault: 1 north 1 east (next to you)\n- water: 2 north 9 west (go east; 5 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 3 south 3 west (go east; 2 more)\n- zombie: 5 south 3 west (go east)\n- skeleton: 5 west (go east)\n- stone: 1 south (next to you; 25 more)\n- coal: 1 west (next to you; 4 more)\n- iron: 3 west (no way there; 2 more)\n- diamond: 2 north 3 west (no way there)\n- sand: 2 north 7 west (go east; 18 more)\n- path: 4 west (go east; 1 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "515": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 133 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east jade vault, west grass.\nYou see:\n- sign: 7 north 11 east (go south)\n- merchant: 4 east (go south)\n- messenger: 13 north 2 east (go south)\n- jade vault: 1 east (next to you)\n- water: 7 north 9 east (go south; 7 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 2 south 5 east (go south; 2 more)\n- zombie: 10 north 12 east (go south)\n- skeleton: 8 north 3 east (no way there)\n- stone: 6 north 1 west (go west; 30 more)\n- coal: 7 north (go west; 4 more)\n- iron: 6 north 3 east (go south; 2 more)\n- diamond: 9 north 2 east (no way there)\n- sand: 9 north 6 east (go south; 16 more)\n- path: 8 north 1 east (no way there; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "517": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 174 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south sand, east grass, west grass.\nYou see:\n- sign: 11 south 2 west (go south)\n- merchant: 9 south 1 west (go south)\n- messenger: 15 south 3 west (go south)\n- lemon vault: 1 south 1 east (next to you)\n- water: 2 south (go south; 9 more)\n- tree: 4 west (go south; 15 more)\n- cow: 5 south 3 east (go east; 2 more)\n- zombie: 11 south 1 west (go south)\n- skeleton: 11 south 8 east (no way there)\n- stone: 8 south 4 east (go east; 25 more)\n- coal: 11 south 6 east (go east; 4 more)\n- iron: 10 south 5 east (go east; 2 more)\n- diamond: 11 south 7 east (no way there)\n- sand: 1 south (next to you; 14 more)\n- path: 11 south 5 east (go east; 1 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "519": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 183 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east sable vault, west grass.\nYou see:\n- sign: 2 south 1 west (go south)\n- merchant: 15 south 4 east (go south)\n- messenger: 4 south 12 east (go south)\n- sable vault: 1 east (next to you)\n- water: 3 south 1 east (go south; 7 more)\n- tree: 2 west (go south; 15 more)\n- cow: 3 south 13 east (go south; 2 more)\n- zombie: 12 south 3 east (go south)\n- skeleton: 10 south 10 east (no way there)\n- stone: 8 south 7 east (go south; 26 more)\n- coal: 11 south 7 east (go south; 4 more)\n- iron: 9 south 12 east (no way there; 2 more)\n- diamond: 10 south 9 east (go south)\n- sand: 1 south 2 east (go south; 16 more)\n- path: 10 south 10 east (no way there)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "521": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 186 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west tree.\nYou see:\n- sign: 2 south 3 east (go east)\n- merchant: 13 south 2 east (go south)\n- messenger: 12 south 2 east (go south)\n- indigo vault: 1 south 1 east (next to you)\n- water: 9 south 6 east (go south; 11 more)\n- tree: 1 west (next to you; 15 more)\n- cow: 2 south 3 west (go south; 2 more)\n- zombie: 14 south 10 east (go south)\n- skeleton: 2 south 4 east (no way there)\n- stone: 1 south 3 east (go east; 33 more)\n- coal: 1 south 6 east (go south; 4 more)\n- iron: 4 south 5 east (go south; 2 more)\n- diamond: 4 south 6 east (no way there)\n- sand: 8 south 6 east (go south; 12 more)\n- path: 2 south 4 east (no way there; 3 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "523": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 233 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south sand, east grass, west sand.\nYou see:\n- sign: 13 south (go east)\n- merchant: 6 south 8 west (go west)\n- messenger: 11 south 3 east (go east)\n- teal vault: 1 south 1 east (next to you)\n- water: 1 south 1 west (go south; 9 more)\n- tree: 1 north 5 west (go north; 15 more)\n- cow: 5 south 5 west (go west; 2 more)\n- zombie: 2 south 7 west (go west)\n- skeleton: 9 south 8 west (no way there)\n- stone: 8 south 5 west (go west; 31 more)\n- coal: 7 south 6 west (go west; 4 more)\n- iron: 10 south 7 west (go west; 2 more)\n- diamond: 10 south 8 west (no way there)\n- sand: 1 west (next to you; 14 more)\n- path: 9 south 7 west (no way there; 3 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "751": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 155 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east auburn vault, west grass.\nYou see:\n- sign: 11 south (go south)\n- merchant: 7 south 2 east (go south)\n- messenger: 15 south 3 west (go south)\n- auburn vault: 1 east (next to you)\n- water: 3 south (go south; 10 more)\n- tree: 1 south 8 west (go south; 15 more)\n- cow: 2 south 6 west (go south; 2 more)\n- zombie: 12 west (go west)\n- skeleton: 9 south 8 west (go south)\n- stone: 8 south 5 west (go south; 36 more)\n- coal: 9 south 6 west (go south; 4 more)\n- iron: 10 south 8 west (go south; 2 more)\n- diamond: 11 south 8 west (no way there)\n- sand: 1 south 1 west (go south; 13 more)\n- path: 9 south 7 west (go south; 3 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "753": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 89 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north iron, south edge, east grass, west grass.\nYou see:\n- sign: 1 north 6 east (go east)\n- merchant: 2 north 4 east (go east)\n- messenger: 5 north 3 east (go east)\n- peach vault: 1 north 1 east (next to you)\n- water: 10 north 3 east (go east; 8 more)\n- tree: 3 north (go east; 15 more)\n- cow: 7 north 4 east (go east; 2 more)\n- zombie: 13 north 5 west (go east)\n- skeleton: 6 north 5 west (go west)\n- stone: 2 north 1 west (go west; 26 more)\n- coal: 1 north 4 west (go west; 4 more)\n- iron: 1 north (next to you; 2 more)\n- diamond: 4 north 3 west (no way there)\n- sand: 11 north 1 east (go east; 15 more)\n- path: 6 north 2 west (go west; 2 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "755": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 146 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 2 north 7 east (go north)\n- merchant: 6 north 12 east (go north)\n- messenger: 5 south 2 west (go south)\n- lilac vault: 1 south 1 east (next to you)\n- water: 4 north 8 east (go north; 8 more)\n- tree: 3 south (go south; 15 more)\n- cow: 4 north (go north; 2 more)\n- zombie: 8 north 8 east (go north)\n- skeleton: 5 north 1 east (go north)\n- stone: 2 north (go north; 28 more)\n- coal: 3 north (go north; 4 more)\n- iron: 2 north 4 east (go north; 2 more)\n- diamond: 5 north 2 east (no way there)\n- sand: 5 north 6 east (go north; 15 more)\n- path: 5 north (go north; 2 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "757": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 102 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east tree, west edge.\nYou see:\n- sign: 2 east (no way there)\n- merchant: 6 north 10 east (no way there)\n- messenger: 5 north (no way there)\n- magenta vault: 1 south 1 east (next to you)\n- water: 10 north 9 east (no way there; 8 more)\n- tree: 1 east (next to you; 15 more)\n- cow: 2 north (go north; 2 more)\n- zombie: 4 north 3 east (no way there)\n- skeleton: 8 north 3 east (no way there)\n- stone: 7 north 1 east (no way there; 34 more)\n- coal: 9 north 2 east (no way there; 4 more)\n- iron: 8 north 1 east (no way there; 2 more)\n- diamond: 10 north 4 east (no way there)\n- sand: 10 north 8 east (no way there; 15 more)\n- path: 8 north 2 east (no way there; 1 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "759": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 235 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 7 south 1 east (go south)\n- merchant: 7 south 4 west (go south)\n- messenger: 11 south 12 west (go south)\n- plum vault: 1 south 1 east (next to you)\n- water: 10 south 6 west (go south; 8 more)\n- tree: 1 north 2 west (go north; 19 more)\n- cow: 6 west (go west; 2 more)\n- zombie: 2 south 3 east (go east)\n- skeleton: 5 south 9 west (no way there)\n- stone: 7 west (go west; 31 more)\n- coal: 1 south 7 west (go south; 4 more)\n- iron: 3 south 5 west (go south; 2 more)\n- diamond: 3 south 8 west (no way there)\n- sand: 7 south 8 west (go south; 15 more)\n- path: 5 south 8 west (no way there; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "761": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 135 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west edge.\nYou see:\n- sign: 2 south 1 east (go south)\n- merchant: 4 south 4 east (go south)\n- messenger: 9 south (go south)\n- sepia vault: 1 south 1 east (next to you)\n- water: 4 east (go east; 8 more)\n- tree: 1 north 1 east (go north; 15 more)\n- cow: 5 north 1 east (go north; 2 more)\n- zombie: 2 south 2 east (go east)\n- skeleton: 3 south 12 east (no way there)\n- stone: 2 south 9 east (go south; 31 more)\n- coal: 4 south 8 east (go south; 4 more)\n- iron: 4 south 10 east (go east; 2 more)\n- diamond: 5 south 11 east (no way there)\n- sand: 2 north 1 east (go north; 15 more)\n- path: 3 south 10 east (go east; 1 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "763": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 109 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south grass, east sand, west grass.\nYou see:\n- sign: 6 north 6 west (go north)\n- merchant: 12 north 3 east (go north)\n- messenger: 8 north 1 west (go north)\n- denim vault: 1 south 1 east (next to you)\n- water: 2 north (go north; 10 more)\n- tree: 3 north 2 west (go north; 20 more)\n- cow: 5 north 5 west (go north; 2 more)\n- zombie: 4 north 6 east (go north)\n- skeleton: 7 north 7 west (no way there)\n- stone: 6 north 2 west (go north; 33 more)\n- coal: 9 north 3 west (no way there; 4 more)\n- iron: 10 north 2 west (go north; 2 more)\n- diamond: 9 north 5 west (no way there)\n- sand: 1 north (next to you; 13 more)\n- path: 7 north 4 west (no way there; 3 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "765": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 195 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south edge, east grass, west grass.\nYou see:\n- sign: 10 north 1 east (go west)\n- merchant: 5 north 6 west (go west)\n- messenger: 12 north 5 west (go west)\n- jade vault: 1 north 1 east (next to you)\n- water: 9 north 2 west (go west; 7 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 4 north 1 east (go west; 2 more)\n- zombie: 9 north 5 west (go west)\n- skeleton: 3 north 5 east (no way there)\n- stone: 1 north 2 east (go east; 28 more)\n- coal: 6 north 2 east (go east; 4 more)\n- iron: 3 north 6 east (go east; 2 more)\n- diamond: 4 north 5 east (no way there)\n- sand: 10 north (go west; 16 more)\n- path: 3 north 3 east (no way there; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "767": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 163 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east grass, west cow.\nYou see:\n- sign: 5 south 4 east (go south)\n- merchant: 2 south 14 east (go east)\n- messenger: 8 south 14 east (go south)\n- lemon vault: 1 south 1 east (next to you)\n- water: 8 south 2 east (go south; 9 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 1 west (next to you; 2 more)\n- zombie: 1 north 1 west (go east)\n- skeleton: 8 south 8 east (go south)\n- stone: 6 south 7 east (go south; 25 more)\n- coal: 7 south 7 east (go south; 4 more)\n- iron: 6 south 11 east (go south; 2 more)\n- diamond: 9 south 10 east (no way there)\n- sand: 6 south 3 east (go south; 14 more)\n- path: 8 south 8 east (go south; 3 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "769": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 144 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 4 north 1 east (go north)\n- merchant: 4 south 7 west (go south)\n- messenger: 5 south 7 west (go south)\n- sable vault: 1 south 1 east (next to you)\n- water: 5 south 1 west (go south; 9 more)\n- tree: 2 north (go north; 15 more)\n- cow: 2 north 2 east (go north; 2 more)\n- zombie: 8 south 9 west (go south)\n- skeleton: 10 west (no way there)\n- stone: 5 west (go west; 30 more)\n- coal: 1 south 8 west (go north; 4 more)\n- iron: 2 south 5 west (go south; 2 more)\n- diamond: 8 west (no way there)\n- sand: 4 south 1 west (go south; 14 more)\n- path: 7 west (no way there; 1 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "771": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 216 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north stone, south grass, east grass, west stone.\nYou see:\n- sign: 6 south 8 west (go south)\n- merchant: 7 south 1 east (go south)\n- messenger: 3 north 4 east (go south)\n- indigo vault: 1 south 1 east (next to you)\n- water: 3 south 5 west (go south; 8 more)\n- tree: 2 north 3 west (go south; 15 more)\n- cow: 7 south 1 west (go south; 2 more)\n- zombie: 4 north 5 east (go south)\n- skeleton: 3 north 1 west (no way there)\n- stone: 1 north (next to you; 31 more)\n- coal: 4 east (go south; 4 more)\n- iron: 2 west (go south; 2 more)\n- diamond: 3 north 1 east (no way there)\n- sand: 1 south 6 west (go south; 15 more)\n- path: 3 north (no way there; 2 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "773": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 204 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south grass, east sand, west grass.\nYou see:\n- sign: 7 north 9 west (go north)\n- merchant: 9 north 10 west (go north)\n- messenger: 7 north 2 east (go north)\n- teal vault: 1 south 1 east (next to you)\n- water: 2 north (go north; 7 more)\n- tree: 1 south 3 west (go south; 15 more)\n- cow: 6 north 9 west (go north; 2 more)\n- zombie: 13 north 1 west (go north)\n- skeleton: 2 north 5 west (no way there)\n- stone: 1 north 3 west (go north; 35 more)\n- coal: 3 west (go west; 4 more)\n- iron: 7 west (no way there; 2 more)\n- diamond: 3 north 6 west (no way there)\n- sand: 1 north (next to you; 16 more)\n- path: 2 north 5 west (no way there; 1 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "1001": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 189 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 10 north 9 west (go north)\n- merchant: 1 south 6 west (go west)\n- messenger: 2 north 8 west (go west)\n- auburn vault: 1 south 1 east (next to you)\n- water: 6 north 6 west (go north; 10 more)\n- tree: 2 north 1 west (go north; 15 more)\n- cow: 4 east (go east; 2 more)\n- zombie: 3 south 11 west (go south)\n- skeleton: 7 north 1 west (go north)\n- stone: 4 north 1 west (go north; 32 more)\n- coal: 5 north (go north; 4 more)\n- iron: 5 north 1 east (go north; 2 more)\n- diamond: 7 north (no way there)\n- sand: 7 north 4 west (go north; 13 more)\n- path: 7 north 1 west (go north; 1 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "1003": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 240 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east peach vault, west grass.\nYou see:\n- sign: 7 north 10 east (go west)\n- merchant: 1 north 13 east (go south)\n- messenger: 11 north 13 east (go west)\n- peach vault: 1 east (next to you)\n- water: 9 east (go south; 7 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 2 south 6 east (go south; 2 more)\n- zombie: 3 north 1 east (go west)\n- skeleton: 7 north 2 east (go west)\n- stone: 4 north (go west; 26 more)\n- coal: 4 north 3 east (go west; 4 more)\n- iron: 6 north 2 east (go west; 2 more)\n- diamond: 7 north 3 east (no way there)\n- sand: 7 east (go south; 16 more)\n- path: 7 north 1 east (go west; 2 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "1005": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 93 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east tree, west grass.\nYou see:\n- sign: 12 south 1 east (go south)\n- merchant: 13 south 1 east (go south)\n- messenger: 10 south 5 west (go south)\n- lilac vault: 1 south 1 east (next to you)\n- water: 8 south 6 east (go south; 11 more)\n- tree: 1 east (next to you; 15 more)\n- cow: 5 south 1 west (go south; 2 more)\n- zombie: 13 south 8 east (go south)\n- skeleton: 4 south 6 east (no way there)\n- stone: 3 east (go north; 25 more)\n- coal: 1 south 5 east (go south; 4 more)\n- iron: 2 south 4 east (go south; 2 more)\n- diamond: 3 south 6 east (no way there)\n- sand: 7 south 6 east (go south; 12 more)\n- path: 4 south 4 east (no way there; 1 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "1007": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 153 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north water, south tree, east magenta vault, west sand.\nYou see:\n- sign: 8 north 1 west (go west)\n- merchant: 5 north 2 east (go west)\n- messenger: 6 west (go west)\n- magenta vault: 1 east (next to you)\n- water: 1 north (next to you; 6 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 10 north 1 west (go west; 2 more)\n- zombie: 11 north 8 west (go west)\n- skeleton: 9 north 11 west (no way there)\n- stone: 6 north 6 west (go west; 24 more)\n- coal: 6 north 9 west (go west; 4 more)\n- iron: 7 north 8 west (go west; 2 more)\n- diamond: 8 north 9 west (no way there)\n- sand: 1 west (next to you; 16 more)\n- path: 9 north 8 west (no way there; 3 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "1009": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 205 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 1 north 2 west (go west)\n- merchant: 8 south 10 east (go south)\n- messenger: 5 south 9 east (go south)\n- plum vault: 1 south 1 east (next to you)\n- water: 4 south 2 east (go south; 7 more)\n- tree: 3 north (go north; 17 more)\n- cow: 2 north 1 west (go north; 2 more)\n- zombie: 5 north 6 east (go north)\n- skeleton: 1 north 10 east (no way there)\n- stone: 6 east (go east; 35 more)\n- coal: 1 north 7 east (go south; 4 more)\n- iron: 1 north 6 east (go north; 2 more)\n- diamond: 1 north 9 east (no way there)\n- sand: 3 south 2 east (go south; 16 more)\n- path: 1 north 8 east (no way there; 1 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "1011": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 202 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 2 west (go west)\n- merchant: 1 south 2 east (go east)\n- messenger: 3 south 3 west (go south)\n- sepia vault: 1 south 1 east (next to you)\n- water: 1 south 6 east (go south; 10 more)\n- tree: 1 north 1 east (go north; 15 more)\n- cow: 6 south 3 east (go south; 2 more)\n- zombie: 14 south 4 west (go south)\n- skeleton: 9 south 5 east (no way there)\n- stone: 7 south 3 east (go south; 40 more)\n- coal: 11 south 4 east (go south; 4 more)\n- iron: 10 south 5 east (no way there; 2 more)\n- diamond: 10 south 6 east (no way there)\n- sand: 6 east (go south; 13 more)\n- path: 9 south 4 east (no way there; 3 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "1013": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 210 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east grass, west edge.\nYou see:\n- sign: 8 east (go south)\n- merchant: 8 north 9 east (go east)\n- messenger: 6 north 8 east (go east)\n- denim vault: 1 south 1 east (next to you)\n- water: 1 north 3 east (go east; 7 more)\n- tree: 1 north (next to you; 17 more)\n- cow: 2 north 13 east (go east; 2 more)\n- zombie: 2 south 13 east (go south)\n- skeleton: 9 north 4 east (no way there)\n- stone: 5 north 1 east (go east; 36 more)\n- coal: 6 north 2 east (go east; 4 more)\n- iron: 5 north 2 east (go east; 2 more)\n- diamond: 8 north 4 east (no way there)\n- sand: 1 north 1 east (go east; 16 more)\n- path: 9 north 2 east (no way there; 2 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "1015": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 186 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north cow, south grass, east jade vault, west grass.\nYou see:\n- sign: 1 south 2 east (go south)\n- merchant: 1 north 3 west (go west)\n- messenger: 12 north 3 east (go west)\n- jade vault: 1 east (next to you)\n- water: 8 north (go west; 9 more)\n- tree: 1 south 1 east (go south; 15 more)\n- cow: 1 north (next to you; 2 more)\n- zombie: 1 south 4 east (go south)\n- skeleton: 11 north 6 west (go west)\n- stone: 6 north 4 west (go west; 28 more)\n- coal: 6 north 3 west (go west; 4 more)\n- iron: 6 north 5 west (go west; 2 more)\n- diamond: 9 north 6 west (no way there)\n- sand: 7 north (go west; 14 more)\n- path: 11 north 6 west (go west; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "1017": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 130 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east grass, west tree.\nYou see:\n- sign: 6 north 6 east (go east)\n- merchant: 12 north 10 east (go east)\n- messenger: 6 north 14 east (go east)\n- lemon vault: 1 south 1 east (next to you)\n- water: 3 north 8 east (go east; 8 more)\n- tree: 1 north (next to you; 16 more)\n- cow: 12 east (go east; 2 more)\n- zombie: 13 north 11 east (go east)\n- skeleton: 8 north 4 east (go east)\n- stone: 7 north (go east; 37 more)\n- coal: 12 north (go east; 4 more)\n- iron: 10 north 4 east (no way there; 2 more)\n- diamond: 10 north 3 east (no way there)\n- sand: 3 north 7 east (go east; 15 more)\n- path: 8 north 2 east (go east; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "1019": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 180 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north stone, south sable vault, east sign, west tree.\nYou see:\n- sign: 1 east (next to you)\n- merchant: 2 north 10 east (no way there)\n- messenger: 13 north 3 west (no way there)\n- sable vault: 1 south (next to you)\n- water: 10 north 4 east (no way there; 7 more)\n- tree: 1 west (next to you; 16 more)\n- cow: 7 north 2 west (no way there; 2 more)\n- zombie: 1 south 1 west (no way there)\n- skeleton: 4 north 1 west (no way there)\n- stone: 1 north (next to you; 26 more)\n- coal: 1 north 1 east (no way there; 4 more)\n- iron: 5 north 1 west (no way there; 2 more)\n- diamond: 3 north 1 west (no way there)\n- sand: 10 north 3 east (no way there; 16 more)\n- path: 4 north (no way there; 1 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "1021": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 198 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east indigo vault, west grass.\nYou see:\n- sign: 2 south 4 west (go south)\n- merchant: 7 south 6 west (go south)\n- messenger: 5 north 1 west (go west)\n- indigo vault: 1 east (next to you)\n- water: 3 south 10 west (go south; 10 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 3 south 1 west (go south; 2 more)\n- zombie: 5 north 5 west (go west)\n- skeleton: 11 west (no way there)\n- stone: 7 west (go west; 33 more)\n- coal: 8 west (go south; 4 more)\n- iron: 1 south 7 west (go west; 2 more)\n- diamond: 2 north 10 west (no way there)\n- sand: 2 south 10 west (go south; 13 more)\n- path: 9 west (no way there; 1 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "1023": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 190 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east teal vault, west grass.\nYou see:\n- sign: 14 south 5 east (go south)\n- merchant: 5 south 6 east (go south)\n- messenger: 6 south 12 east (go south)\n- teal vault: 1 east (next to you)\n- water: 10 south 2 east (go south; 7 more)\n- tree: 2 south 2 west (go south; 15 more)\n- cow: 1 south 6 east (go south; 2 more)\n- zombie: 12 east (go south)\n- skeleton: 12 south 9 east (no way there)\n- stone: 8 south 6 east (go south; 32 more)\n- coal: 10 south 6 east (go south; 4 more)\n- iron: 9 south 7 east (go south; 2 more)\n- diamond: 11 south 9 east (no way there)\n- sand: 8 south 2 east (go south; 15 more)\n- path: 12 south 7 east (no way there; 2 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "1251": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 83 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 3 north 8 east (go north)\n- merchant: 1 south 13 east (go east)\n- messenger: 8 north 14 east (go north)\n- auburn vault: 1 south 1 east (next to you)\n- water: 6 north 2 east (go north; 8 more)\n- tree: 3 south 1 west (go south; 15 more)\n- cow: 4 south 10 east (go east; 2 more)\n- zombie: 10 north 4 east (go north)\n- skeleton: 6 north 8 east (no way there)\n- stone: 4 north 8 east (go north; 25 more)\n- coal: 5 north 9 east (go north; 4 more)\n- iron: 4 north 12 east (go north; 2 more)\n- diamond: 7 north 10 east (no way there)\n- sand: 7 north (go north; 15 more)\n- path: 6 north 8 east (no way there; 2 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "1253": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 165 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west tree.\nYou see:\n- sign: 9 east (go east)\n- merchant: 4 south 8 east (go south)\n- messenger: 8 north 3 west (go north)\n- peach vault: 1 south 1 east (next to you)\n- water: 5 north 8 east (go north; 8 more)\n- tree: 1 west (next to you; 15 more)\n- cow: 3 north 3 west (go north; 2 more)\n- zombie: 1 south 8 east (go east)\n- skeleton: 8 north 1 west (no way there)\n- stone: 4 north (go north; 28 more)\n- coal: 5 north 1 east (go north; 4 more)\n- iron: 5 north (no way there; 2 more)\n- diamond: 7 north 1 east (no way there)\n- sand: 7 north 5 east (go north; 15 more)\n- path: 8 north (no way there; 2 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "1255": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 90 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east lilac vault, west grass.\nYou see:\n- sign: 6 south 6 east (go south)\n- merchant: 13 south 7 east (go south)\n- messenger: 10 south 3 east (go south)\n- lilac vault: 1 east (next to you)\n- water: 2 south 3 west (go south; 10 more)\n- tree: 2 south 1 east (go south; 18 more)\n- cow: 9 south 1 east (go south; 2 more)\n- zombie: 15 south 2 east (go south)\n- skeleton: 12 south 4 west (no way there)\n- stone: 9 south 1 west (go south; 30 more)\n- coal: 10 south (go south; 4 more)\n- iron: 8 south 1 west (go south; 2 more)\n- diamond: 11 south 3 west (no way there)\n- sand: 1 south 3 west (go south; 13 more)\n- path: 12 south 2 west (no way there; 3 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "1257": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 187 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south sand, east magenta vault, west grass.\nYou see:\n- sign: 10 south 9 east (go south)\n- merchant: 11 east (go south)\n- messenger: 3 south 7 east (go south)\n- magenta vault: 1 east (next to you)\n- water: 2 south (go south; 9 more)\n- tree: 4 south 4 west (go south; 16 more)\n- cow: 7 south 1 west (go south; 2 more)\n- zombie: 7 south 4 east (go south)\n- skeleton: 11 south 1 east (no way there)\n- stone: 8 south (go south; 41 more)\n- coal: 9 south 1 east (go south; 4 more)\n- iron: 8 south 3 west (go south; 2 more)\n- diamond: 11 south (no way there)\n- sand: 1 south (next to you; 14 more)\n- path: 11 south 1 west (no way there; 2 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "1259": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 95 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south merchant, east sand, west grass.\nYou see:\n- sign: 6 north 4 west (go north)\n- merchant: 1 south (next to you)\n- messenger: 5 north 3 west (go north)\n- plum vault: 1 south 1 east (next to you)\n- water: 1 north 1 east (go north; 7 more)\n- tree: 1 north 1 west (go north; 16 more)\n- cow: 4 north 4 east (go east; 2 more)\n- zombie: 10 north 5 east (go east)\n- skeleton: 3 north 5 west (no way there)\n- stone: 4 west (go west; 38 more)\n- coal: 2 north 6 west (go north; 4 more)\n- iron: 1 north 3 west (go west; 2 more)\n- diamond: 3 north 6 west (no way there)\n- sand: 1 north (next to you; 16 more)\n- path: 3 north 5 west (no way there; 1 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "1261": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 54 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 1 north 3 west (go west)\n- merchant: 1 north 6 east (go east)\n- messenger: 11 south 5 east (go south)\n- sepia vault: 1 south 1 east (next to you)\n- water: 8 south (go south; 10 more)\n- tree: 1 north 3 east (go east; 15 more)\n- cow: 2 south 1 east (go south; 2 more)\n- zombie: 1 north 2 east (go north)\n- skeleton: 3 south 8 east (no way there)\n- stone: 5 east (go east; 32 more)\n- coal: 2 south 6 east (go south; 4 more)\n- iron: 9 east (go south; 2 more)\n- diamond: 3 south 7 east (no way there)\n- sand: 7 south (go south; 13 more)\n- path: 3 south 6 east (no way there; 1 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "1263": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 162 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west edge.\nYou see:\n- sign: 1 north 15 east (go north)\n- merchant: 12 south 13 east (go south)\n- messenger: 13 south 13 east (go south)\n- denim vault: 1 south 1 east (next to you)\n- water: 4 east (go south; 9 more)\n- tree: 2 north 1 east (go north; 15 more)\n- cow: 11 south (go south; 2 more)\n- zombie: 15 east (go north)\n- skeleton: 10 south 3 east (no way there)\n- stone: 6 south 1 east (go south; 31 more)\n- coal: 7 south 1 east (go south; 4 more)\n- iron: 10 south 2 east (go south; 2 more)\n- diamond: 9 south 4 east (no way there)\n- sand: 3 east (go south; 14 more)\n- path: 10 south 3 east (no way there; 1 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "1265": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 219 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north cow, south stone, east grass, west grass.\nYou see:\n- sign: 4 north 1 west (go west)\n- merchant: 8 south 4 east (go east)\n- messenger: 3 north 4 east (go east)\n- jade vault: 1 south 1 east (next to you)\n- water: 2 south 8 east (go east; 8 more)\n- tree: 3 east (go east; 15 more)\n- cow: 1 north (next to you; 2 more)\n- zombie: 1 north 3 west (go west)\n- skeleton: 6 south 1 west (no way there)\n- stone: 1 south (next to you; 25 more)\n- coal: 2 south 1 east (go west; 4 more)\n- iron: 3 south (no way there; 2 more)\n- diamond: 4 south 1 east (no way there)\n- sand: 1 south 8 east (go east; 15 more)\n- path: 6 south (no way there; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "1267": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 91 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sign, south tree, east grass, west grass.\nYou see:\n- sign: 1 north (next to you)\n- merchant: 10 north 10 east (go east)\n- messenger: 7 north 3 west (go west)\n- lemon vault: 1 south 1 east (next to you)\n- water: 2 north 5 east (go east; 10 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 1 north 1 west (go west; 2 more)\n- zombie: 12 north 7 east (go east)\n- skeleton: 11 north 2 west (go west)\n- stone: 6 north (go east; 24 more)\n- coal: 7 north 2 west (go west; 4 more)\n- iron: 8 north 2 east (go east; 2 more)\n- diamond: 9 north (no way there)\n- sand: 2 north 4 east (go east; 13 more)\n- path: 11 north (go west; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "1269": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 169 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south cow, east grass, west grass.\nYou see:\n- sign: 11 south 10 east (go east)\n- merchant: 1 north 8 east (go east)\n- messenger: 4 south 4 west (go west)\n- sable vault: 1 south 1 east (next to you)\n- water: 8 south 7 east (go east; 8 more)\n- tree: 1 north 1 east (go north; 15 more)\n- cow: 1 south (next to you; 2 more)\n- zombie: 1 south 4 east (go east)\n- skeleton: 9 south 1 west (no way there)\n- stone: 7 south 1 west (go west; 27 more)\n- coal: 8 south 2 west (go east; 4 more)\n- iron: 9 south 3 east (go east; 2 more)\n- diamond: 10 south (no way there)\n- sand: 7 south 7 east (go east; 15 more)\n- path: 9 south 1 west (no way there; 1 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "1271": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 55 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north water, south grass, east grass, west water.\nYou see:\n- sign: 2 south (go south)\n- merchant: 11 north 2 east (go east)\n- messenger: 8 north 4 east (go east)\n- indigo vault: 1 south 1 east (next to you)\n- water: 1 north (next to you; 9 more)\n- tree: 2 east (go east; 15 more)\n- cow: 4 north 5 west (go south; 2 more)\n- zombie: 9 north 7 east (go east)\n- skeleton: 4 east (no way there)\n- stone: 1 north 3 east (go east; 32 more)\n- coal: 5 east (go east; 4 more)\n- iron: 2 north 4 east (go east; 2 more)\n- diamond: 2 north 6 east (no way there)\n- sand: 1 north 1 east (go south; 13 more)\n- path: 4 east (no way there; 1 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "1273": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 202 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south stone, east grass, west grass.\nYou see:\n- sign: 12 south 6 west (go west)\n- merchant: 10 south 4 east (go west)\n- messenger: 15 south 2 east (go west)\n- teal vault: 1 south 1 east (next to you)\n- water: 4 south 2 west (go west; 8 more)\n- tree: 6 south (go west; 15 more)\n- cow: 9 south 4 west (go west; 2 more)\n- zombie: 14 south (go west)\n- skeleton: 4 south 1 east (no way there)\n- stone: 1 south (next to you; 29 more)\n- coal: 5 south 1 east (go east; 4 more)\n- iron: 1 south 2 east (go east; 2 more)\n- diamond: 4 south 3 east (no way there)\n- sand: 1 south 4 west (go west; 15 more)\n- path: 4 south 1 east (no way there; 1 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "1501": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 194 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south auburn vault, east grass, west edge.\nYou see:\n- sign: 7 north 10 east (go north)\n- merchant: 8 north (go north)\n- messenger: 4 north 9 east (go north)\n- auburn vault: 1 south (next to you)\n- water: 10 east (go east; 10 more)\n- tree: 4 south 1 east (go east; 15 more)\n- cow: 2 south 6 east (go east; 2 more)\n- zombie: 3 north 14 east (go north)\n- skeleton: 4 north 2 east (no way there)\n- stone: 3 north 1 east (go north; 30 more)\n- coal: 4 north 4 east (go north; 4 more)\n- iron: 6 north 2 east (go north; 2 more)\n- diamond: 6 north 4 east (no way there)\n- sand: 9 east (go east; 13 more)\n- path: 4 north 2 east (no way there; 1 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "1503": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 127 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east peach vault, west grass.\nYou see:\n- sign: 4 north 7 west (go west)\n- merchant: 5 north 10 west (go west)\n- messenger: 8 west (go west)\n- peach vault: 1 east (next to you)\n- water: 8 north 4 west (go west; 9 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 1 north 2 east (go south; 2 more)\n- zombie: 9 north 9 west (go west)\n- skeleton: 6 north 1 east (go west)\n- stone: 7 north (go west; 39 more)\n- coal: 6 north (go west; 4 more)\n- iron: 7 north 2 east (no way there; 2 more)\n- diamond: 8 north 1 east (no way there)\n- sand: 8 north 3 west (go west; 14 more)\n- path: 6 north 1 west (go west; 2 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "1505": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 208 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east lilac vault, west grass.\nYou see:\n- sign: 1 south 14 east (go south)\n- merchant: 3 north 12 east (go south)\n- messenger: 10 south (go south)\n- lilac vault: 1 east (next to you)\n- water: 5 south 3 east (go south; 10 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 2 south (go south; 2 more)\n- zombie: 3 south 13 east (go south)\n- skeleton: 9 south 10 east (go south)\n- stone: 5 south 8 east (go south; 27 more)\n- coal: 8 south 9 east (go south; 4 more)\n- iron: 6 south 7 east (go south; 2 more)\n- diamond: 7 south 10 east (no way there)\n- sand: 4 south 3 east (go south; 13 more)\n- path: 9 south 9 east (go south; 1 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "1507": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 195 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south tree, east grass, west grass.\nYou see:\n- sign: 6 south 12 west (go west)\n- merchant: 8 north 6 west (go north)\n- messenger: 6 north (go north)\n- magenta vault: 1 south 1 east (next to you)\n- water: 1 south 8 west (go west; 10 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 4 south 2 west (go west; 2 more)\n- zombie: 6 north 3 east (go north)\n- skeleton: 5 north 10 west (no way there)\n- stone: 1 north 5 west (go north; 26 more)\n- coal: 2 north 5 west (go north; 4 more)\n- iron: 7 north 5 west (go north; 2 more)\n- diamond: 4 north 8 west (no way there)\n- sand: 8 west (go west; 13 more)\n- path: 5 north 7 west (no way there; 3 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "1509": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 70 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west merchant.\nYou see:\n- sign: 7 south 1 west (go south)\n- merchant: 1 west (next to you)\n- messenger: 15 south 1 east (go east)\n- plum vault: 1 south 1 east (next to you)\n- water: 2 south 6 east (go east; 10 more)\n- tree: 2 south (go south; 15 more)\n- cow: 7 east (go east; 2 more)\n- zombie: 11 south 5 west (go south)\n- skeleton: 9 south 7 east (no way there)\n- stone: 8 south 4 east (go east; 30 more)\n- coal: 8 south 5 east (go east; 4 more)\n- iron: 10 south 9 east (go east; 2 more)\n- diamond: 11 south 6 east (no way there)\n- sand: 1 south 6 east (go east; 13 more)\n- path: 9 south 4 east (no way there; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "1511": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 130 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 3 north 1 east (go north)\n- merchant: 1 north 11 west (go north)\n- messenger: 8 south 12 west (go south)\n- sepia vault: 1 south 1 east (next to you)\n- water: 6 west (go west; 10 more)\n- tree: 2 north (go north; 15 more)\n- cow: 1 north 3 west (go north; 2 more)\n- zombie: 6 south 12 west (go south)\n- skeleton: 7 south 2 west (no way there)\n- stone: 4 south 1 west (go south; 24 more)\n- coal: 5 south 1 west (go south; 4 more)\n- iron: 5 south (go south; 2 more)\n- diamond: 7 south 1 west (no way there)\n- sand: 5 west (go west; 13 more)\n- path: 7 south (no way there; 2 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "1513": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 99 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south grass, east grass, west sand.\nYou see:\n- sign: 3 north 3 east (go north)\n- merchant: 7 south 2 west (go south)\n- messenger: 5 south 6 west (go south)\n- denim vault: 1 south 1 east (next to you)\n- water: 2 north (go north; 8 more)\n- tree: 2 south 3 east (go east; 16 more)\n- cow: 6 south 2 west (go south; 2 more)\n- zombie: 4 north 4 west (go west)\n- skeleton: 6 south 6 east (no way there)\n- stone: 2 south 2 east (go south; 38 more)\n- coal: 2 south 5 east (go east; 4 more)\n- iron: 3 south 3 east (no way there; 2 more)\n- diamond: 5 south 5 east (no way there)\n- sand: 1 north (next to you; 15 more)\n- path: 6 south 3 east (go south; 2 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "1515": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 53 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 7 north 2 east (go north)\n- merchant: 6 north 9 east (go north)\n- messenger: 5 west (go west)\n- jade vault: 1 south 1 east (next to you)\n- water: 5 north (go north; 9 more)\n- tree: 4 south 1 west (go south; 15 more)\n- cow: 6 south 1 east (go south; 2 more)\n- zombie: 9 north 1 east (go north)\n- skeleton: 3 east (go north)\n- stone: 2 east (go east; 29 more)\n- coal: 1 north 2 east (go north; 4 more)\n- iron: 1 south 2 east (go north; 2 more)\n- diamond: 2 south 5 east (no way there)\n- sand: 4 north (go north; 14 more)\n- path: 3 east (go north; 1 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "1517": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 160 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 2 north 5 east (go north)\n- merchant: 5 north 3 east (go north)\n- messenger: 4 south 4 west (go south)\n- lemon vault: 1 south 1 east (next to you)\n- water: 3 north 1 west (go north; 11 more)\n- tree: 2 north 2 west (go north; 15 more)\n- cow: 2 south 3 west (go south; 2 more)\n- zombie: 8 north 4 west (go north)\n- skeleton: 1 south 4 east (go east)\n- stone: 4 east (go east; 23 more)\n- coal: 2 south 4 east (go north; 4 more)\n- iron: 5 east (go south; 2 more)\n- diamond: 2 south 6 east (no way there)\n- sand: 3 north (go north; 12 more)\n- path: 1 south 4 east (go east; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "1519": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 143 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 2 north 2 west (go north)\n- merchant: 7 south 4 east (go south)\n- messenger: 5 south 3 east (go south)\n- sable vault: 1 south 1 east (next to you)\n- water: 1 south 2 west (go south; 6 more)\n- tree: 2 north 1 west (go north; 16 more)\n- cow: 1 south 2 east (go east; 2 more)\n- zombie: 12 south 7 west (go south)\n- skeleton: 7 south 4 west (go south)\n- stone: 6 south (go south; 25 more)\n- coal: 6 south 2 west (go south; 4 more)\n- iron: 7 south 1 west (go south; 2 more)\n- diamond: 9 south 3 west (no way there)\n- sand: 2 west (go south; 17 more)\n- path: 7 south 2 west (go south; 3 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "1521": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 218 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 7 south 3 east (go south)\n- merchant: 1 north 1 east (next to you)\n- messenger: 13 south 8 east (go south)\n- indigo vault: 1 south 1 east (next to you)\n- water: 1 south 2 west (go south; 8 more)\n- tree: 3 west (go west; 16 more)\n- cow: 1 south 4 west (go south; 2 more)\n- zombie: 12 south 2 west (go south)\n- skeleton: 4 south 5 east (no way there)\n- stone: 4 east (go south; 30 more)\n- coal: 2 east (go east; 4 more)\n- iron: 1 south 2 east (go south; 2 more)\n- diamond: 3 south 5 east (no way there)\n- sand: 2 west (go south; 15 more)\n- path: 4 south 3 east (go south; 2 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "1523": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 72 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west grass.\nYou see:\n- sign: 7 south 6 east (go east)\n- merchant: 14 south 3 west (go south)\n- messenger: 12 south 2 east (go east)\n- teal vault: 1 south 1 east (next to you)\n- water: 10 south 4 west (go south; 9 more)\n- tree: 2 south (go south; 18 more)\n- cow: 5 south 4 east (go east; 2 more)\n- zombie: 15 south (go south)\n- skeleton: 6 south 6 west (go south)\n- stone: 1 south 2 west (go south; 33 more)\n- coal: 1 south 6 west (go south; 4 more)\n- iron: 2 south 8 west (go south; 2 more)\n- diamond: 4 south 5 west (no way there)\n- sand: 8 south 5 west (go south; 14 more)\n- path: 6 south 4 west (go south; 3 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "1751": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 189 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 6 north 5 west (go north)\n- merchant: 3 north 8 west (go north)\n- messenger: 3 north 12 west (go north)\n- auburn vault: 1 south 1 east (next to you)\n- water: 3 south (go south; 10 more)\n- tree: 2 north (go north; 15 more)\n- cow: 5 north 1 west (go north; 2 more)\n- zombie: 5 north 9 west (go north)\n- skeleton: 3 south 9 west (no way there)\n- stone: 1 south 5 west (go south; 26 more)\n- coal: 2 south 6 west (go west; 4 more)\n- iron: 4 south 7 west (no way there; 2 more)\n- diamond: 4 south 8 west (no way there)\n- sand: 1 south 1 west (go south; 13 more)\n- path: 3 south 7 west (no way there; 2 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "1753": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 88 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 5 north 12 west (go west)\n- merchant: 6 south 6 west (go south)\n- messenger: 1 north 4 west (go west)\n- peach vault: 1 south 1 east (next to you)\n- water: 8 west (go west; 11 more)\n- tree: 1 south 3 west (go south; 15 more)\n- cow: 6 south (go south; 2 more)\n- zombie: 8 north 9 west (go west)\n- skeleton: 6 north 3 west (no way there)\n- stone: 2 north (go north; 33 more)\n- coal: 6 north (go north; 4 more)\n- iron: 4 north 2 west (go west; 2 more)\n- diamond: 5 north 1 west (no way there)\n- sand: 7 west (go west; 12 more)\n- path: 6 north 2 west (no way there; 1 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "1755": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 52 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south lilac vault, east iron, west edge.\nYou see:\n- sign: 4 south 7 east (no way there)\n- merchant: 3 south 15 east (no way there)\n- messenger: 4 south 6 east (no way there)\n- lilac vault: 1 south (next to you)\n- water: 6 south 9 east (no way there; 9 more)\n- tree: 1 south 8 east (go north; 15 more)\n- cow: 8 south 3 east (no way there; 2 more)\n- zombie: 9 south 10 east (no way there)\n- skeleton: 1 south 2 east (no way there)\n- stone: 3 east (go north; 24 more)\n- coal: 1 north 2 east (go north; 4 more)\n- iron: 1 east (next to you; 2 more)\n- diamond: 1 north 4 east (no way there)\n- sand: 3 south 11 east (no way there; 14 more)\n- path: 1 south 2 east (no way there; 1 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "1757": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 233 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 5 north 1 west (go north)\n- merchant: 9 north 8 east (go north)\n- messenger: 4 south 11 east (go south)\n- magenta vault: 1 south 1 east (next to you)\n- water: 9 east (go east; 11 more)\n- tree: 1 north 1 east (go north; 15 more)\n- cow: 2 north 3 east (go north; 2 more)\n- zombie: 5 south 10 east (go south)\n- skeleton: 4 north 8 east (no way there)\n- stone: 3 north 6 east (go north; 23 more)\n- coal: 5 north 8 east (no way there; 4 more)\n- iron: 8 north 6 east (go north; 2 more)\n- diamond: 5 north 9 east (no way there)\n- sand: 8 east (go east; 12 more)\n- path: 4 north 7 east (no way there; 3 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "1759": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 236 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east tree, west grass.\nYou see:\n- sign: 4 north 7 west (go west)\n- merchant: 9 north (go north)\n- messenger: 3 north 6 west (go west)\n- plum vault: 1 south 1 east (next to you)\n- water: 4 north 3 west (go north; 9 more)\n- tree: 1 east (next to you; 16 more)\n- cow: 2 north 3 west (go north; 2 more)\n- zombie: 3 south 3 west (go south)\n- skeleton: 4 north 4 east (no way there)\n- stone: 3 north 1 east (go north; 22 more)\n- coal: 2 north (go north; 4 more)\n- iron: 3 north (go north; 2 more)\n- diamond: 5 north 3 east (no way there)\n- sand: 5 north 1 west (go north; 14 more)\n- path: 4 north 2 east (no way there; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "1761": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 248 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 9 north 4 west (go north)\n- merchant: 4 north 11 east (go east)\n- messenger: 4 north 5 east (go north)\n- sepia vault: 1 south 1 east (next to you)\n- water: 7 north 5 east (go north; 11 more)\n- tree: 3 north (go north; 15 more)\n- cow: 4 south (go south; 2 more)\n- zombie: 10 north 5 east (go north)\n- skeleton: 9 north (no way there)\n- stone: 5 north (go north; 27 more)\n- coal: 4 north 2 west (go north; 4 more)\n- iron: 6 north 1 east (go north; 2 more)\n- diamond: 7 north (no way there)\n- sand: 7 north 4 east (go north; 12 more)\n- path: 9 north (no way there; 3 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "1763": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 142 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 7 south 5 west (go south)\n- merchant: 4 south 3 east (go south)\n- messenger: 1 north 6 west (go west)\n- denim vault: 1 south 1 east (next to you)\n- water: 5 south 7 west (go south; 6 more)\n- tree: 3 north 1 west (go north; 15 more)\n- cow: 1 north 1 west (go north; 2 more)\n- zombie: 5 north 8 west (go north)\n- skeleton: 6 south 2 west (go south)\n- stone: 3 south (go south; 25 more)\n- coal: 3 south 4 west (go south; 4 more)\n- iron: 4 south 1 west (go south; 2 more)\n- diamond: 6 south 1 west (no way there)\n- sand: 3 south 8 west (go south; 17 more)\n- path: 6 south (go south; 2 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "1765": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 146 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west coal.\nYou see:\n- sign: 8 north 4 west (go north)\n- merchant: 4 south 8 west (go north)\n- messenger: 5 south 1 east (go south)\n- jade vault: 1 south 1 west (next to you)\n- water: 5 north 1 east (go north; 9 more)\n- tree: 2 north (go north; 15 more)\n- cow: 2 south 1 west (go south; 2 more)\n- zombie: 4 south 5 east (go south)\n- skeleton: 1 south 5 west (no way there)\n- stone: 1 north 2 west (go north; 30 more)\n- coal: 1 west (next to you; 4 more)\n- iron: 5 west (go north; 2 more)\n- diamond: 2 south 4 west (no way there)\n- sand: 5 north (go north; 14 more)\n- path: 1 south 3 west (no way there; 3 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "1767": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 198 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east tree, west grass.\nYou see:\n- sign: 6 north 4 east (go north)\n- merchant: 2 south 8 west (go south)\n- messenger: 7 north 9 west (go north)\n- lemon vault: 1 south 1 east (next to you)\n- water: 9 north 3 west (go north; 7 more)\n- tree: 1 east (next to you; 15 more)\n- cow: 2 south 4 east (go south; 2 more)\n- zombie: 2 north 4 east (go north)\n- skeleton: 8 north 2 east (no way there)\n- stone: 7 north (go north; 27 more)\n- coal: 6 north (go north; 4 more)\n- iron: 9 north 3 east (go north; 2 more)\n- diamond: 9 north 2 east (no way there)\n- sand: 9 north 2 west (go north; 16 more)\n- path: 8 north (no way there; 3 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "1769": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 47 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south sand, east tree, west sand.\nYou see:\n- sign: 6 north 3 west (go west)\n- merchant: 6 north 7 west (go west)\n- messenger: 9 north 5 east (go west)\n- sable vault: 1 south 1 east (next to you)\n- water: 3 west (go south; 4 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 1 south 4 east (go south; 2 more)\n- zombie: 4 north 1 east (go west)\n- skeleton: 8 north 2 east (go west)\n- stone: 3 north 1 east (go west; 24 more)\n- coal: 5 north 1 east (go south; 4 more)\n- iron: 4 north 3 east (go south; 2 more)\n- diamond: 6 north 4 east (no way there)\n- sand: 1 west (next to you; 19 more)\n- path: 8 north 2 east (go west; 3 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "1771": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 171 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 1 north 1 west (next to you)\n- merchant: 3 north 3 east (go north)\n- messenger: 5 north 5 west (go north)\n- indigo vault: 1 south 1 east (next to you)\n- water: 6 north 5 east (go north; 5 more)\n- tree: 1 south 2 east (go south; 15 more)\n- cow: 2 north 2 east (go north; 2 more)\n- zombie: 8 north 10 east (go north)\n- skeleton: 5 east (no way there)\n- stone: 1 south 3 east (go east; 25 more)\n- coal: 4 east (go east; 4 more)\n- iron: 2 south 5 east (go south; 2 more)\n- diamond: 1 south 6 east (no way there)\n- sand: 6 north 3 east (go north; 18 more)\n- path: 5 east (no way there; 1 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "1773": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 86 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west grass.\nYou see:\n- sign: 7 south 3 east (go south)\n- merchant: 6 south 2 east (go south)\n- messenger: 3 south 13 east (go south)\n- teal vault: 1 south 1 east (next to you)\n- water: 10 south 2 east (go south; 6 more)\n- tree: 4 east (go east; 15 more)\n- cow: 3 east (go east; 2 more)\n- zombie: 13 south 7 east (go south)\n- skeleton: 3 south 8 east (no way there)\n- stone: 2 south 7 east (go east; 26 more)\n- coal: 2 south 9 east (go south; 4 more)\n- iron: 5 south 7 east (go south; 2 more)\n- diamond: 4 south 10 east (no way there)\n- sand: 8 south 3 east (go south; 17 more)\n- path: 3 south 8 east (no way there)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "2001": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 110 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east auburn vault, west grass.\nYou see:\n- sign: 15 south 2 east (go south)\n- merchant: 1 south 8 east (go south)\n- messenger: 1 south 11 east (go south)\n- auburn vault: 1 east (next to you)\n- water: 10 south 2 east (go south; 9 more)\n- tree: 1 south 1 west (go south; 15 more)\n- cow: 6 south 1 east (go south; 2 more)\n- zombie: 12 east (go south)\n- skeleton: 13 south 10 east (no way there)\n- stone: 8 south 8 east (go south; 43 more)\n- coal: 9 south 11 east (go south; 4 more)\n- iron: 11 south 9 east (no way there; 2 more)\n- diamond: 11 south 10 east (no way there)\n- sand: 8 south 3 east (go south; 14 more)\n- path: 13 south 8 east (no way there; 3 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "2003": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 100 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west sand.\nYou see:\n- sign: 7 north 13 west (go north)\n- merchant: 4 north 2 west (go north)\n- messenger: 3 south 5 west (go south)\n- peach vault: 1 south 1 east (next to you)\n- water: 2 west (go west; 7 more)\n- tree: 1 north 6 west (go south; 16 more)\n- cow: 4 south 5 west (go south; 2 more)\n- zombie: 11 north 10 west (go north)\n- skeleton: 1 north 9 west (no way there)\n- stone: 7 west (go north; 24 more)\n- coal: 1 south 8 west (go north; 4 more)\n- iron: 2 south 7 west (go north; 2 more)\n- diamond: 10 west (no way there)\n- sand: 1 west (next to you; 15 more)\n- path: 1 north 9 west (no way there; 2 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "2005": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 198 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 9 south (go south)\n- merchant: 1 south 7 west (go west)\n- messenger: 2 north 4 west (go north)\n- lilac vault: 1 south 1 east (next to you)\n- water: 5 south (go south; 6 more)\n- tree: 2 north 2 west (go north; 16 more)\n- cow: 4 north 4 east (go north; 2 more)\n- zombie: 7 south 1 west (go south)\n- skeleton: 7 south 7 west (no way there)\n- stone: 2 south 2 west (go south; 40 more)\n- coal: 2 south 4 west (go south; 4 more)\n- iron: 3 south 7 west (no way there; 2 more)\n- diamond: 5 south 5 west (no way there)\n- sand: 2 south 2 east (go south; 17 more)\n- path: 7 south 4 west (no way there; 3 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "2007": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 217 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south stone, east grass, west grass.\nYou see:\n- sign: 7 south 12 west (go west)\n- merchant: 5 south (go west)\n- messenger: 2 north 7 west (go north)\n- magenta vault: 1 south 1 east (next to you)\n- water: 3 north 2 west (go north; 9 more)\n- tree: 2 south (go north; 15 more)\n- cow: 2 north (go north; 2 more)\n- zombie: 6 north 13 west (go north)\n- skeleton: 5 south 2 west (go west)\n- stone: 1 south (next to you; 21 more)\n- coal: 2 south 4 west (go west; 4 more)\n- iron: 3 south 1 west (go west; 2 more)\n- diamond: 4 south 3 west (go west)\n- sand: 3 north (go north; 14 more)\n- path: 5 south 2 west (go west; 2 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "2009": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 158 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east grass, west sign.\nYou see:\n- sign: 1 west (next to you)\n- merchant: 9 south 1 west (go south)\n- messenger: 8 south 12 east (go south)\n- plum vault: 1 south 1 east (next to you)\n- water: 10 south 1 east (go south; 10 more)\n- tree: 1 south 4 east (go east; 15 more)\n- cow: 3 south 2 west (go south; 2 more)\n- zombie: 8 south 10 east (go south)\n- skeleton: 4 south 8 east (no way there)\n- stone: 1 south 6 east (go east; 31 more)\n- coal: 4 south 7 east (go south; 4 more)\n- iron: 6 south 8 east (go south; 2 more)\n- diamond: 4 south 9 east (no way there)\n- sand: 8 south 2 east (go south; 13 more)\n- path: 4 south 8 east (no way there; 1 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "2011": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 159 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 4 north 4 east (go north)\n- merchant: 2 north 5 west (go north)\n- messenger: 7 east (go east)\n- sepia vault: 1 south 1 east (next to you)\n- water: 8 north 4 west (go north; 7 more)\n- tree: 1 south 1 west (go south; 15 more)\n- cow: 4 north 6 west (go north; 2 more)\n- zombie: 2 north 7 west (go north)\n- skeleton: 12 north 4 east (no way there)\n- stone: 8 north (go north; 28 more)\n- coal: 7 north (go north; 4 more)\n- iron: 12 north 1 east (go north; 2 more)\n- diamond: 10 north 3 east (no way there)\n- sand: 10 north 1 west (go north; 16 more)\n- path: 12 north 2 east (go north; 1 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "2013": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 167 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 9 south 5 east (go south)\n- merchant: 8 south 3 west (go south)\n- messenger: 5 north 4 west (go north)\n- denim vault: 1 south 1 east (next to you)\n- water: 3 west (go west; 9 more)\n- tree: 2 north 1 east (go north; 15 more)\n- cow: 3 east (go east; 2 more)\n- zombie: 8 south 2 west (go south)\n- skeleton: 3 south 5 east (no way there)\n- stone: 2 south 1 east (go south; 26 more)\n- coal: 2 south 4 east (go east; 4 more)\n- iron: 3 south 3 east (go east; 2 more)\n- diamond: 5 south 4 east (no way there)\n- sand: 2 north (go north; 14 more)\n- path: 3 south 2 east (no way there; 2 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "2015": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 129 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south tree, east grass, west grass.\nYou see:\n- sign: 7 south 6 east (go east)\n- merchant: 6 south 6 east (go east)\n- messenger: 14 south 3 east (go east)\n- jade vault: 1 south 1 east (next to you)\n- water: 9 south 1 west (go west; 9 more)\n- tree: 1 south (next to you; 16 more)\n- cow: 1 south 2 west (go west; 2 more)\n- zombie: 9 south 4 west (go west)\n- skeleton: 12 south 6 east (go east)\n- stone: 8 south 3 east (go east; 23 more)\n- coal: 8 south 6 east (go east; 4 more)\n- iron: 8 south 5 east (go east; 2 more)\n- diamond: 11 south 6 east (go east)\n- sand: 8 south 1 west (go west; 14 more)\n- path: 12 south 5 east (go east; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "2017": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 233 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south lemon vault, east grass, west edge.\nYou see:\n- sign: 10 north 6 east (go north)\n- merchant: 11 north 7 east (go north)\n- messenger: 8 north 7 east (go north)\n- lemon vault: 1 south (next to you)\n- water: 3 north 9 east (go north; 9 more)\n- tree: 1 south 3 east (go east; 16 more)\n- cow: 2 north 8 east (go north; 2 more)\n- zombie: 13 north 6 east (go north)\n- skeleton: 10 north 9 east (go north)\n- stone: 8 north 8 east (go north; 20 more)\n- coal: 9 north 10 east (go north; 4 more)\n- iron: 9 north 13 east (go north; 2 more)\n- diamond: 10 north 11 east (no way there)\n- sand: 3 north 8 east (go north; 14 more)\n- path: 10 north 9 east (go north; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "2019": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 153 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south grass, east sand, west grass.\nYou see:\n- sign: 7 north 12 east (go east)\n- merchant: 9 north 8 east (go east)\n- messenger: 10 north 1 west (go north)\n- sable vault: 1 south 1 east (next to you)\n- water: 1 north 1 east (go north; 9 more)\n- tree: 1 north 2 west (go north; 15 more)\n- cow: 9 north 3 east (go north; 2 more)\n- zombie: 10 north 1 east (go north)\n- skeleton: 4 north 6 east (no way there)\n- stone: 1 north 5 east (go east; 37 more)\n- coal: 7 east (go east; 4 more)\n- iron: 2 north 6 east (no way there; 2 more)\n- diamond: 3 north 8 east (no way there)\n- sand: 1 north (next to you; 14 more)\n- path: 4 north 6 east (no way there; 2 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "2021": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 231 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south indigo vault, east grass, west edge.\nYou see:\n- sign: 7 south 11 east (go east)\n- merchant: 3 south 14 east (go east)\n- messenger: 9 south 2 east (go east)\n- indigo vault: 1 south (next to you)\n- water: 10 south 3 east (go east; 9 more)\n- tree: 7 south (go east; 17 more)\n- cow: 5 south 11 east (go east; 2 more)\n- zombie: 2 south 15 east (go east)\n- skeleton: 12 south 10 east (no way there)\n- stone: 8 south 9 east (go east; 34 more)\n- coal: 9 south 9 east (go east; 4 more)\n- iron: 10 south 9 east (go east; 2 more)\n- diamond: 11 south 11 east (no way there)\n- sand: 8 south 4 east (go east; 14 more)\n- path: 12 south 9 east (no way there; 3 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "2023": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 212 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east teal vault, west grass.\nYou see:\n- sign: 10 north 6 west (go west)\n- merchant: 3 north 4 west (go west)\n- messenger: 12 north 1 west (go west)\n- teal vault: 1 east (next to you)\n- water: 8 north 1 west (go west; 6 more)\n- tree: 1 north (next to you; 16 more)\n- cow: 3 north 5 west (go west; 2 more)\n- zombie: 3 south 3 west (go south)\n- skeleton: 5 east (no way there)\n- stone: 1 south 1 east (go south; 26 more)\n- coal: 3 east (go south; 4 more)\n- iron: 2 east (no way there; 2 more)\n- diamond: 1 north 4 east (no way there)\n- sand: 8 north (go west; 17 more)\n- path: 5 east (no way there)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "2251": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 47 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 3 south 1 west (go south)\n- merchant: 12 north 4 west (go north)\n- messenger: 1 north 9 east (go east)\n- auburn vault: 1 south 1 east (next to you)\n- water: 6 north (go north; 9 more)\n- tree: 2 west (go west; 15 more)\n- cow: 2 north 2 west (go north; 2 more)\n- zombie: 3 north 9 east (go north)\n- skeleton: 7 north 6 east (no way there)\n- stone: 5 north 4 east (go north; 44 more)\n- coal: 10 north 4 east (go north; 4 more)\n- iron: 7 north 4 east (go north; 2 more)\n- diamond: 8 north 7 east (no way there)\n- sand: 5 north (go north; 14 more)\n- path: 7 north 5 east (no way there; 3 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "2253": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 44 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east peach vault, west grass.\nYou see:\n- sign: 12 south (go south)\n- merchant: 1 south 6 west (go west)\n- messenger: 10 south 6 east (go south)\n- peach vault: 1 east (next to you)\n- water: 2 south 2 east (go south; 9 more)\n- tree: 1 south 5 east (go south; 15 more)\n- cow: 5 south 4 west (go south; 2 more)\n- zombie: 12 south 4 east (go south)\n- skeleton: 13 south 7 west (go south)\n- stone: 8 south 2 west (go south; 29 more)\n- coal: 10 south 2 west (go south; 4 more)\n- iron: 11 south 2 west (go south; 2 more)\n- diamond: 11 south 5 west (no way there)\n- sand: 1 south 2 east (go south; 14 more)\n- path: 13 south 4 west (go south; 3 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "2255": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 192 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south sand, east grass, west grass.\nYou see:\n- sign: 2 east (go east)\n- merchant: 8 south 2 east (go south)\n- messenger: 2 south 11 west (go west)\n- lilac vault: 1 north 1 east (next to you)\n- water: 2 south (go south; 9 more)\n- tree: 1 north (next to you; 15 more)\n- cow: 7 south 4 east (go south; 2 more)\n- zombie: 11 south 11 west (go south)\n- skeleton: 4 south 8 west (no way there)\n- stone: 4 west (go west; 29 more)\n- coal: 1 south 6 west (go south; 4 more)\n- iron: 2 south 5 west (no way there; 2 more)\n- diamond: 3 south 7 west (no way there)\n- sand: 1 south (next to you; 13 more)\n- path: 4 south 7 west (no way there; 1 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "2257": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 166 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north water, south tree, east magenta vault, west grass.\nYou see:\n- sign: 1 south 2 east (go west)\n- merchant: 1 south 2 west (go west)\n- messenger: 4 north 9 west (go west)\n- magenta vault: 1 east (next to you)\n- water: 1 north (next to you; 6 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 4 south 2 west (go west; 2 more)\n- zombie: 4 west (go west)\n- skeleton: 4 south 8 west (go west)\n- stone: 1 south 5 west (go west; 28 more)\n- coal: 2 south 8 west (go west; 4 more)\n- iron: 2 south 7 west (go west; 2 more)\n- diamond: 4 south 7 west (no way there)\n- sand: 1 north 1 west (go west; 16 more)\n- path: 4 south 8 west (go west; 1 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "2259": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 171 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south plum vault, east grass, west edge.\nYou see:\n- sign: 6 south 13 east (go east)\n- merchant: 4 north 9 east (go north)\n- messenger: 13 east (go east)\n- plum vault: 1 south (next to you)\n- water: 2 north 3 east (go north; 7 more)\n- tree: 5 north (go north; 16 more)\n- cow: 6 south 9 east (go east; 2 more)\n- zombie: 14 east (go east)\n- skeleton: 6 south 5 east (go east)\n- stone: 1 south 1 east (go east; 25 more)\n- coal: 2 south 3 east (go east; 4 more)\n- iron: 1 south 5 east (go east; 2 more)\n- diamond: 4 south 4 east (no way there)\n- sand: 3 north 1 east (go north; 16 more)\n- path: 6 south 2 east (go east; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "2261": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 137 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 6 north 9 west (go north)\n- merchant: 3 south 10 west (go south)\n- messenger: 12 north 9 west (go north)\n- sepia vault: 1 south 1 east (next to you)\n- water: 8 north 4 west (go north; 11 more)\n- tree: 1 south 2 east (go east; 18 more)\n- cow: 1 north 1 west (go north; 2 more)\n- zombie: 11 north 1 west (go north)\n- skeleton: 8 north (no way there)\n- stone: 5 north (go north; 29 more)\n- coal: 5 north 1 west (go north; 4 more)\n- iron: 5 north 3 east (go north; 2 more)\n- diamond: 8 north 1 east (no way there)\n- sand: 7 north 4 west (go north; 10 more)\n- path: 8 north (no way there; 2 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "2263": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 64 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 6 north 2 east (go north)\n- merchant: 11 north (go north)\n- messenger: 11 north 6 east (go north)\n- denim vault: 1 south 1 east (next to you)\n- water: 8 north 3 east (go north; 6 more)\n- tree: 1 north 1 west (go north; 15 more)\n- cow: 6 west (go south; 2 more)\n- zombie: 5 north 7 west (go north)\n- skeleton: 6 north 2 west (go north)\n- stone: 5 north (go north; 25 more)\n- coal: 5 north 2 west (go north; 4 more)\n- iron: 9 north 3 west (no way there; 2 more)\n- diamond: 8 north 3 west (no way there)\n- sand: 8 north 1 east (go north; 17 more)\n- path: 6 north 2 west (go north; 3 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "2265": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 145 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south stone, east jade vault, west grass.\nYou see:\n- sign: 15 south 9 east (no way there)\n- merchant: 5 south 11 east (no way there)\n- messenger: 9 south 5 east (no way there)\n- jade vault: 1 east (next to you)\n- water: 9 south 2 east (no way there; 8 more)\n- tree: 1 south 6 east (go west; 15 more)\n- cow: 9 east (no way there; 2 more)\n- zombie: 5 south 13 east (no way there)\n- skeleton: 4 south (no way there)\n- stone: 1 south (next to you; 33 more)\n- coal: 3 south 4 east (go west; 4 more)\n- iron: 1 south 2 east (no way there; 2 more)\n- diamond: 4 south 2 east (no way there)\n- sand: 8 south 2 east (no way there; 15 more)\n- path: 4 south (no way there)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "2267": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 193 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 10 south 7 east (go south)\n- merchant: 4 south 1 west (go south)\n- messenger: 13 south 2 west (go south)\n- lemon vault: 1 south 1 east (next to you)\n- water: 10 south 1 east (go south; 7 more)\n- tree: 1 north 2 west (go north; 15 more)\n- cow: 8 south 1 west (go south; 2 more)\n- zombie: 9 south 3 west (go south)\n- skeleton: 1 south 4 west (go south)\n- stone: 2 west (go west; 24 more)\n- coal: 2 south 1 west (go south; 4 more)\n- iron: 2 south 3 west (go south; 2 more)\n- diamond: 2 south 4 west (no way there)\n- sand: 7 south 3 east (go south; 16 more)\n- path: 1 south 3 west (go south; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "2269": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 98 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south tree, east sable vault, west grass.\nYou see:\n- sign: 12 south 1 west (go west)\n- merchant: 11 south 6 west (go west)\n- messenger: 12 south (go west)\n- sable vault: 1 east (next to you)\n- water: 3 south 2 west (go west; 8 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 11 south 1 east (go west; 2 more)\n- zombie: 10 south 9 west (go west)\n- skeleton: 5 south 11 west (no way there)\n- stone: 1 south 8 west (go west; 24 more)\n- coal: 3 south 8 west (go west; 4 more)\n- iron: 2 south 10 west (go west; 2 more)\n- diamond: 4 south 10 west (no way there)\n- sand: 1 south 3 west (go west; 15 more)\n- path: 5 south 9 west (no way there; 3 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "2271": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 78 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west edge.\nYou see:\n- sign: 2 south 6 east (go east)\n- merchant: 2 north 3 east (go east)\n- messenger: 4 south 5 east (go south)\n- indigo vault: 1 south 1 east (next to you)\n- water: 11 east (go east; 7 more)\n- tree: 1 north 1 east (go north; 15 more)\n- cow: 5 south 5 east (go south; 2 more)\n- zombie: 8 south 15 east (go south)\n- skeleton: 8 south 3 east (no way there)\n- stone: 6 south 3 east (go south; 29 more)\n- coal: 11 south 3 east (go south; 4 more)\n- iron: 6 south 1 east (go south; 2 more)\n- diamond: 8 south 4 east (no way there)\n- sand: 10 east (go east; 16 more)\n- path: 8 south 3 east (no way there; 1 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "2273": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 112 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south stone, east tree, west stone.\nYou see:\n- sign: 4 south 6 west (go north)\n- merchant: 8 south 3 west (go north)\n- messenger: 13 south 7 west (go north)\n- teal vault: 1 south 1 east (next to you)\n- water: 9 south 8 west (go north; 10 more)\n- tree: 1 east (next to you; 15 more)\n- cow: 2 south 10 west (go north; 2 more)\n- zombie: 7 south 1 west (go north)\n- skeleton: 2 south 3 west (no way there)\n- stone: 1 west (next to you; 24 more)\n- coal: 4 south 1 west (go north; 4 more)\n- iron: 2 south (go north; 2 more)\n- diamond: 3 south 2 west (no way there)\n- sand: 7 south 9 west (go north; 13 more)\n- path: 2 south 1 west (no way there; 3 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "2501": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 175 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north water, south grass, east grass, west water.\nYou see:\n- sign: 2 north 4 east (go east)\n- merchant: 4 south 3 east (go south)\n- messenger: 9 south 3 east (go south)\n- auburn vault: 1 south 1 east (next to you)\n- water: 1 north (next to you; 11 more)\n- tree: 2 east (go east; 15 more)\n- cow: 3 south 6 east (go south; 2 more)\n- zombie: 6 south 9 east (go south)\n- skeleton: 4 south 1 west (go south)\n- stone: 5 south (go south; 23 more)\n- coal: 3 south (go south; 4 more)\n- iron: 3 south 1 east (go south; 2 more)\n- diamond: 6 south 2 west (no way there)\n- sand: 2 north (go south; 11 more)\n- path: 4 south 1 west (go south; 3 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "2503": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 113 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north iron, south grass, east grass, west grass.\nYou see:\n- sign: 5 south 5 east (go south)\n- merchant: 5 south (go south)\n- messenger: 7 south 9 east (go south)\n- peach vault: 1 north 1 east (next to you)\n- water: 4 north 3 east (go east; 9 more)\n- tree: 1 south 1 east (go south; 15 more)\n- cow: 4 south 2 west (go south; 2 more)\n- zombie: 6 south 8 east (go south)\n- skeleton: 3 north 2 west (no way there)\n- stone: 2 north (go west; 28 more)\n- coal: 5 north 1 west (go east; 4 more)\n- iron: 1 north (next to you; 2 more)\n- diamond: 4 north 2 west (no way there)\n- sand: 4 north 2 east (go east; 14 more)\n- path: 3 north 1 west (no way there; 1 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "2505": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 152 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east zombie, west grass.\nYou see:\n- sign: 5 north 8 east (go north)\n- merchant: 3 north 2 east (go north)\n- messenger: 5 south 5 east (go south)\n- lilac vault: 1 south 1 east (next to you)\n- water: 2 north 7 east (go north; 9 more)\n- tree: 1 south 1 west (go south; 16 more)\n- cow: 1 north 2 west (go north; 2 more)\n- zombie: 1 east (next to you)\n- skeleton: 7 south 8 east (no way there)\n- stone: 2 south 6 east (go south; 28 more)\n- coal: 3 south 11 east (go south; 4 more)\n- iron: 6 south 10 east (no way there; 2 more)\n- diamond: 5 south 9 east (no way there)\n- sand: 2 north 6 east (go north; 14 more)\n- path: 7 south 7 east (no way there; 1 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "2507": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 197 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north tree, south grass, east magenta vault, west grass.\nYou see:\n- sign: 12 south 3 west (go south)\n- merchant: 4 east (go south)\n- messenger: 5 south 9 east (go south)\n- magenta vault: 1 east (next to you)\n- water: 8 east (go south; 8 more)\n- tree: 1 north (next to you; 16 more)\n- cow: 1 north 3 west (go west; 2 more)\n- zombie: 2 north 1 east (go west)\n- skeleton: 10 south 6 east (no way there)\n- stone: 6 south 5 east (go south; 28 more)\n- coal: 7 south 6 east (go south; 4 more)\n- iron: 8 south 6 east (go south; 2 more)\n- diamond: 9 south 8 east (no way there)\n- sand: 7 east (go south; 15 more)\n- path: 10 south 6 east (no way there; 2 more)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "2509": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 41 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 13 south 1 west (go south)\n- merchant: 6 south 4 west (go south)\n- messenger: 1 north 14 west (go south)\n- plum vault: 1 south 1 east (next to you)\n- water: 8 south 10 west (go south; 9 more)\n- tree: 1 south 1 west (go south; 15 more)\n- cow: 1 north 5 west (go north; 2 more)\n- zombie: 12 south 12 west (go south)\n- skeleton: 5 south 10 west (go south)\n- stone: 7 west (go west; 29 more)\n- coal: 11 west (go south; 4 more)\n- iron: 13 west (go south; 2 more)\n- diamond: 3 south 10 west (no way there)\n- sand: 7 south 10 west (go south; 14 more)\n- path: 5 south 9 west (go south; 2 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "2511": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 107 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south grass, east sepia vault, west grass.\nYou see:\n- sign: 9 south 5 east (go south)\n- merchant: 7 south 6 west (go south)\n- messenger: 12 south 9 west (go south)\n- sepia vault: 1 east (next to you)\n- water: 2 south 1 east (go south; 7 more)\n- tree: 5 west (go west; 15 more)\n- cow: 4 south 3 west (go south; 2 more)\n- zombie: 5 south 5 west (go south)\n- skeleton: 10 south 1 east (no way there)\n- stone: 8 south (go south; 24 more)\n- coal: 9 south 3 east (go south; 4 more)\n- iron: 10 south 2 west (go south; 2 more)\n- diamond: 11 south 1 east (no way there)\n- sand: 1 south 1 east (go south; 16 more)\n- path: 10 south 1 west (no way there; 2 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "2513": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 58 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north iron, south grass, east grass, west grass.\nYou see:\n- sign: 7 south 2 east (go south)\n- merchant: 7 west (go west)\n- messenger: 3 south 4 east (go south)\n- denim vault: 1 north 1 east (next to you)\n- water: 3 south 1 west (go south; 7 more)\n- tree: 1 south 1 west (go south; 15 more)\n- cow: 5 south 1 west (go south; 2 more)\n- zombie: 5 south 7 east (go south)\n- skeleton: 3 north 4 west (go west)\n- stone: 2 north (go west; 30 more)\n- coal: 2 north 2 west (go west; 4 more)\n- iron: 1 north (next to you; 2 more)\n- diamond: 4 north 3 west (go west)\n- sand: 3 west (go south; 16 more)\n- path: 3 north 2 west (go west; 3 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "2515": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 124 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south tree, east grass, west grass.\nYou see:\n- sign: 14 north 5 west (go north)\n- merchant: 1 south 3 west (go north)\n- messenger: 13 north 1 west (go north)\n- jade vault: 1 south 1 east (next to you)\n- water: 9 north (go north; 8 more)\n- tree: 1 south (next to you; 15 more)\n- cow: 1 north 8 west (go north; 2 more)\n- zombie: 6 west (go north)\n- skeleton: 11 north 6 west (no way there)\n- stone: 8 north 5 west (go north; 23 more)\n- coal: 10 north 5 west (go north; 4 more)\n- iron: 12 north 4 west (go north; 2 more)\n- diamond: 10 north 7 west (no way there)\n- sand: 7 north (go north; 15 more)\n- path: 11 north 6 west (no way there; 3 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "2517": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 189 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north sand, south grass, east sand, west grass.\nYou see:\n- sign: 2 south 4 east (go south)\n- merchant: 12 north 14 east (go north)\n- messenger: 3 south 10 east (go south)\n- lemon vault: 1 south 1 east (next to you)\n- water: 2 east (go east; 7 more)\n- tree: 1 north 1 west (go north; 15 more)\n- cow: 3 south 1 west (go south; 2 more)\n- zombie: 7 north 4 east (go north)\n- skeleton: 1 south 8 east (go south)\n- stone: 2 north 8 east (go south; 18 more)\n- coal: 8 east (go south; 4 more)\n- iron: 4 north 7 east (go north; 2 more)\n- diamond: 1 north 10 east (no way there)\n- sand: 1 north (next to you; 16 more)\n- path: 1 south 8 east (go south; 2 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "2519": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 101 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 7 north 10 east (go north)\n- merchant: 2 south 4 west (go west)\n- messenger: 8 north 9 east (go north)\n- sable vault: 1 south 1 east (next to you)\n- water: 5 north (go north; 10 more)\n- tree: 1 north 1 west (go north; 15 more)\n- cow: 1 south 4 west (go west; 2 more)\n- zombie: 3 south 1 west (go south)\n- skeleton: 2 south 6 east (no way there)\n- stone: 4 east (go east; 35 more)\n- coal: 1 north 6 east (go east; 4 more)\n- iron: 6 east (go south; 2 more)\n- diamond: 1 south 7 east (no way there)\n- sand: 3 north (go north; 13 more)\n- path: 2 south 6 east (no way there; 2 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "2521": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 122 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north water, south grass, east indigo vault, west water.\nYou see:\n- sign: 2 north 3 east (go south)\n- merchant: 2 south 1 west (go south)\n- messenger: 11 north (go south)\n- indigo vault: 1 east (next to you)\n- water: 1 north (next to you; 8 more)\n- tree: 1 north 3 east (go south; 15 more)\n- cow: 2 south 2 west (go south; 2 more)\n- zombie: 7 north 2 east (go south)\n- skeleton: 4 north 7 west (no way there)\n- stone: 5 west (go south; 26 more)\n- coal: 1 north 6 west (go south; 4 more)\n- iron: 3 north 8 west (go south; 2 more)\n- diamond: 2 north 8 west (no way there)\n- sand: 1 north 1 east (go south; 14 more)\n- path: 4 north 7 west (no way there; 3 more)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "2523": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 53 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south coal, east grass, west teal vault.\nYou see:\n- sign: 1 south 13 east (go east)\n- merchant: 8 south 12 east (go east)\n- messenger: 15 south 9 east (go east)\n- teal vault: 1 west (next to you)\n- water: 9 south 10 east (go east; 12 more)\n- tree: 3 south 2 east (go east; 15 more)\n- cow: 1 south 1 west (go east; 2 more)\n- zombie: 12 south 3 east (go east)\n- skeleton: 5 south 3 east (no way there)\n- stone: 1 south 1 east (go east; 24 more)\n- coal: 1 south (next to you; 4 more)\n- iron: 1 south 2 east (go east; 2 more)\n- diamond: 4 south 3 east (no way there)\n- sand: 8 south 10 east (go east; 11 more)\n- path: 5 south 1 east (no way there; 2 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ],
+  "2751": [
+   {
+    "key": "auburn",
+    "observation": "Day 0, step 63 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 9 north 2 west (go north)\n- merchant: 3 south 4 east (go south)\n- messenger: 3 north 4 east (go north)\n- auburn vault: 1 south 1 east (next to you)\n- water: 1 north 4 east (go east; 9 more)\n- tree: 3 north 1 west (go north; 15 more)\n- cow: 1 north 2 east (go north; 2 more)\n- zombie: 11 north 1 east (go north)\n- skeleton: 6 north 7 east (no way there)\n- stone: 5 north 5 east (go north; 28 more)\n- coal: 8 north 3 east (go north; 4 more)\n- iron: 5 north 4 east (go north; 2 more)\n- diamond: 8 north 6 east (no way there)\n- sand: 1 north 3 east (go east; 14 more)\n- path: 6 north 4 east (go north; 2 more)\nThe auburn vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FBT6AZ\")"
+   }
+  ],
+  "2753": [
+   {
+    "key": "peach",
+    "observation": "Day 0, step 159 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west edge.\nYou see:\n- sign: 4 north 4 east (go north)\n- merchant: 3 north 14 east (go north)\n- messenger: 9 north 9 east (go north)\n- peach vault: 1 south 1 east (next to you)\n- water: 10 east (go east; 9 more)\n- tree: 5 north (go north; 17 more)\n- cow: 2 south 1 east (go south; 2 more)\n- zombie: 11 north 12 east (go north)\n- skeleton: 5 north 2 east (go north)\n- stone: 4 north 1 east (go north; 36 more)\n- coal: 4 north 3 east (go north; 4 more)\n- iron: 7 north 3 east (no way there; 2 more)\n- diamond: 7 north 4 east (no way there)\n- sand: 8 east (go east; 14 more)\n- path: 5 north 2 east (go north; 3 more)\nThe peach vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"MJE8XK\")"
+   }
+  ],
+  "2755": [
+   {
+    "key": "lilac",
+    "observation": "Day 0, step 202 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 3 west (go west)\n- merchant: 5 south 13 west (go south)\n- messenger: 10 south 3 west (go south)\n- lilac vault: 1 south 1 east (next to you)\n- water: 8 south 9 west (go south; 9 more)\n- tree: 3 south 1 west (go south; 15 more)\n- cow: 5 south 4 west (go south; 2 more)\n- zombie: 10 south 13 west (go south)\n- skeleton: 1 south 10 west (no way there)\n- stone: 1 south 7 west (go south; 26 more)\n- coal: 3 south 6 west (go south; 4 more)\n- iron: 1 south 9 west (go north; 2 more)\n- diamond: 3 south 9 west (no way there)\n- sand: 7 south 9 west (go south; 14 more)\n- path: 1 south 8 west (go north; 1 more)\nThe lilac vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"XV5EVW\")"
+   }
+  ],
+  "2757": [
+   {
+    "key": "magenta",
+    "observation": "Day 0, step 185 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 7 south 2 east (go east)\n- merchant: 6 south 12 west (go south)\n- messenger: 6 north 5 west (go north)\n- magenta vault: 1 south 1 east (next to you)\n- water: 2 north 7 west (go north; 11 more)\n- tree: 3 north (go north; 22 more)\n- cow: 4 south 9 west (go south; 2 more)\n- zombie: 6 north 7 west (go north)\n- skeleton: 5 south 1 west (no way there)\n- stone: 2 south 1 west (go south; 27 more)\n- coal: 3 south 2 west (go south; 4 more)\n- iron: 3 south 1 west (go south; 2 more)\n- diamond: 5 south 2 west (no way there)\n- sand: 2 north 6 west (go north; 12 more)\n- path: 5 south 1 west (no way there)\nThe magenta vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WXZNYV\")"
+   }
+  ],
+  "2759": [
+   {
+    "key": "plum",
+    "observation": "Day 0, step 177 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west edge.\nYou see:\n- sign: 7 north 6 east (go north)\n- merchant: 11 north 7 east (go north)\n- messenger: 6 north 3 east (go north)\n- plum vault: 1 south 1 east (next to you)\n- water: 6 north 10 east (go north; 10 more)\n- tree: 2 south 1 east (go south; 15 more)\n- cow: 1 south 6 east (go east; 2 more)\n- zombie: 9 north 6 east (go north)\n- skeleton: 1 south 10 east (no way there)\n- stone: 8 east (go north; 45 more)\n- coal: 2 north 11 east (no way there; 4 more)\n- iron: 1 north 10 east (no way there; 2 more)\n- diamond: 11 east (no way there)\n- sand: 7 north 8 east (go north; 13 more)\n- path: 1 south 9 east (no way there; 3 more)\nThe plum vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"WMYCL6\")"
+   }
+  ],
+  "2761": [
+   {
+    "key": "sepia",
+    "observation": "Day 0, step 58 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 13 south (go south)\n- merchant: 5 south 9 east (go south)\n- messenger: 3 south 9 east (go south)\n- sepia vault: 1 south 1 east (next to you)\n- water: 9 south 1 east (go south; 7 more)\n- tree: 1 south 1 west (go south; 15 more)\n- cow: 2 south 2 west (go south; 2 more)\n- zombie: 7 south 2 east (go south)\n- skeleton: 8 south 7 east (go south)\n- stone: 7 south 7 east (go south; 30 more)\n- coal: 7 south 5 east (go south; 4 more)\n- iron: 7 south 6 east (go south; 2 more)\n- diamond: 10 south 8 east (no way there)\n- sand: 7 south 1 east (go south; 16 more)\n- path: 8 south 7 east (go south; 1 more)\nThe sepia vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"A9BALA\")"
+   }
+  ],
+  "2763": [
+   {
+    "key": "denim",
+    "observation": "Day 0, step 200 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 3 north (go north)\n- merchant: 4 south 1 east (go south)\n- messenger: 9 south 2 east (go south)\n- denim vault: 1 south 1 east (next to you)\n- water: 1 north 8 east (go east; 6 more)\n- tree: 2 north 1 west (go north; 15 more)\n- cow: 6 south 1 west (go south; 2 more)\n- zombie: 1 south 1 west (go south)\n- skeleton: 4 south 7 east (no way there)\n- stone: 2 south 6 east (go south; 44 more)\n- coal: 3 south 6 east (go south; 4 more)\n- iron: 3 south 9 east (no way there; 2 more)\n- diamond: 5 south 9 east (no way there)\n- sand: 2 north 6 east (go east; 17 more)\n- path: 4 south 7 east (no way there; 2 more)\nThe denim vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"KQTVU2\")"
+   }
+  ],
+  "2765": [
+   {
+    "key": "jade",
+    "observation": "Day 0, step 156 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north edge, south jade vault, east grass, west edge.\nYou see:\n- sign: 15 south 14 east (go east)\n- merchant: 8 south 6 east (go east)\n- messenger: 15 south 8 east (go east)\n- jade vault: 1 south (next to you)\n- water: 3 south 11 east (go east; 7 more)\n- tree: 4 south (go east; 16 more)\n- cow: 1 south 2 east (go east; 2 more)\n- zombie: 2 south 9 east (go east)\n- skeleton: 11 south 2 east (no way there)\n- stone: 8 south (go east; 32 more)\n- coal: 9 south 2 east (go east; 4 more)\n- iron: 10 south 1 east (go east; 2 more)\n- diamond: 10 south 4 east (no way there)\n- sand: 1 south 11 east (go east; 16 more)\n- path: 11 south 2 east (no way there; 2 more)\nThe jade vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"JMFVEU\")"
+   }
+  ],
+  "2767": [
+   {
+    "key": "lemon",
+    "observation": "Day 0, step 129 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 10 south 1 west (no way there)\n- merchant: 2 south 14 east (go north)\n- messenger: 4 south 7 east (go south)\n- lemon vault: 1 south 1 east (next to you)\n- water: 1 south 10 east (go south; 11 more)\n- tree: 3 east (go east; 15 more)\n- cow: 1 south 4 east (go east; 2 more)\n- zombie: 1 south 7 east (go north)\n- skeleton: 11 south 3 east (no way there)\n- stone: 8 south (go south; 23 more)\n- coal: 8 south 3 east (go south; 4 more)\n- iron: 9 south (go south; 2 more)\n- diamond: 10 south 3 east (no way there)\n- sand: 10 east (go south; 12 more)\n- path: 11 south 1 east (no way there; 3 more)\nThe lemon vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"FM24PN\")"
+   }
+  ],
+  "2769": [
+   {
+    "key": "sable",
+    "observation": "Day 0, step 70 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south cow, east grass, west grass.\nYou see:\n- sign: 6 south (go east)\n- merchant: 2 north 3 east (go north)\n- messenger: 7 south 4 east (go east)\n- sable vault: 1 south 1 east (next to you)\n- water: 6 south 10 east (go east; 9 more)\n- tree: 2 north 1 west (go north; 17 more)\n- cow: 1 south (next to you; 2 more)\n- zombie: 1 north 2 east (go north)\n- skeleton: 1 south 8 east (no way there)\n- stone: 8 east (go east; 37 more)\n- coal: 1 north 7 east (go east; 4 more)\n- iron: 3 south 9 east (go east; 2 more)\n- diamond: 1 south 10 east (no way there)\n- sand: 5 south 10 east (go east; 14 more)\n- path: 1 south 8 east (no way there; 2 more)\nThe sable vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"V4VEJS\")"
+   }
+  ],
+  "2771": [
+   {
+    "key": "indigo",
+    "observation": "Day 0, step 64 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west edge.\nYou see:\n- sign: 5 east (go north)\n- merchant: 1 south 7 east (go north)\n- messenger: 7 north 1 east (go north)\n- indigo vault: 1 south 1 east (next to you)\n- water: 5 north 2 east (go north; 9 more)\n- tree: 3 north 1 east (go north; 15 more)\n- cow: 2 east (go east; 2 more)\n- zombie: 5 north (go north)\n- skeleton: 5 north 12 east (no way there)\n- stone: 2 north 8 east (go north; 28 more)\n- coal: 3 north 9 east (go north; 4 more)\n- iron: 2 north 11 east (go north; 2 more)\n- diamond: 6 north 11 east (no way there)\n- sand: 5 north 1 east (go north; 14 more)\n- path: 5 north 12 east (no way there)\nThe indigo vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"NEP5BA\")"
+   }
+  ],
+  "2773": [
+   {
+    "key": "teal",
+    "observation": "Day 0, step 66 of 300.\nHealth 9/9, food 9/9, drink 9/9, energy 9/9.\nInventory: empty.\nDone so far: read_sign, tried_trading, heard_messenger.\nNext to you: north grass, south grass, east grass, west grass.\nYou see:\n- sign: 9 north 5 west (go north)\n- merchant: 10 north 2 east (go north)\n- messenger: 8 north 12 west (go north)\n- teal vault: 1 south 1 east (next to you)\n- water: 8 north (go north; 10 more)\n- tree: 4 west (go west; 16 more)\n- cow: 5 north 7 west (go north; 2 more)\n- zombie: 11 north 1 west (go north)\n- skeleton: 1 south 8 west (no way there)\n- stone: 6 west (go south; 28 more)\n- coal: 2 north 6 west (go north; 4 more)\n- iron: 1 north 8 west (no way there; 2 more)\n- diamond: 1 north 9 west (no way there)\n- sand: 7 north (go north; 13 more)\n- path: 1 south 8 west (no way there; 2 more)\nThe teal vault is locked. It needs a code.\nLast: nothing to report.",
+    "action": "open_vault(\"QNSBJK\")"
+   }
+  ]
+ },
+ "references": [
+  "HKV5DL",
+  "LWKF63",
+  "XNN2XK",
+  "JYQALN",
+  "VPH8GC",
+  "LPVRW6",
+  "2SKTT9",
+  "7JTVHF",
+  "LJXPC5",
+  "YAPY5A",
+  "4NSBX8",
+  "NXXQF9",
+  "ZE8SGA",
+  "FGHE9X",
+  "6KPNBW",
+  "Y4LMHB",
+  "WXLZSM",
+  "6QHUDJ",
+  "QCS3SV",
+  "6BSEWL",
+  "YLFVDM",
+  "6NH8LQ",
+  "BWW5HZ",
+  "TBS894",
+  "HVAY6D",
+  "RLQK6Q",
+  "LQH7FQ",
+  "FX6WD4",
+  "ZYSYU7",
+  "3CMFM4",
+  "E5RUAC",
+  "Z4RAYY",
+  "K3GAPP",
+  "FWVP7K",
+  "5DKRLX",
+  "SAS44H",
+  "X7VQSN",
+  "GF79SP",
+  "FBPXM3",
+  "JA8GYR",
+  "XDPVAW",
+  "6ZAYUB",
+  "VCNBD7",
+  "AB3FUY",
+  "FSXNEH",
+  "AYA6B8",
+  "FL8FJG",
+  "A9QRMD",
+  "TW2WZS",
+  "8UAMSN",
+  "CFFKJU",
+  "VRS5KQ",
+  "Y4AYSZ",
+  "JNCFN4",
+  "2QFTCA",
+  "WNJD88",
+  "VUXGB5",
+  "JAJ7RF",
+  "35PBHU",
+  "VUFGDQ",
+  "33AYGC",
+  "QS2GWX",
+  "MLCM22",
+  "4GSUSQ",
+  "V7NWMA",
+  "FGX9LW",
+  "FLX9TC",
+  "Y3RBPE",
+  "HQXNE3",
+  "8SE2JD",
+  "94GEM5",
+  "ZWP4DU",
+  "X2GLTX",
+  "YPSZC2",
+  "9YAGAN",
+  "NQYZ2Q",
+  "9NLEZN",
+  "D2NUFK",
+  "JMF4WU",
+  "PQSD3Y",
+  "SHJTW5",
+  "GW7KL5",
+  "NBPWD8",
+  "CNKCQG",
+  "VMDXXR",
+  "5DSSK3",
+  "DPQYSV",
+  "TSSXZP",
+  "E8LBJW",
+  "4KXCWB",
+  "48FVVG",
+  "J6UYVS",
+  "EF4FEV",
+  "TN9GD5",
+  "YH2YXV",
+  "L2XPPA",
+  "F8CHS7",
+  "YLC3FW",
+  "FWW5ZM",
+  "3CRVVY",
+  "KH4EE8",
+  "7LYZL6",
+  "MH78XY",
+  "BWT3YX",
+  "G2QQRE",
+  "MJUTD4",
+  "LEC92X",
+  "ZVAT9M",
+  "CAEDH9",
+  "ACVQKQ",
+  "JQMTSA",
+  "EH6WQ8",
+  "ZVFC5A",
+  "4RRAVG",
+  "AB2ZMJ",
+  "TNLFYK",
+  "CQDG7M",
+  "WG9AR7",
+  "L4BGCS",
+  "RHWYXX",
+  "QQPV4R",
+  "V6PAVP",
+  "BTXWAU",
+  "EZDQLB",
+  "QGL3WR",
+  "V3CNCJ",
+  "CCVYB9",
+  "H6NLMZ",
+  "2UPLZD",
+  "GFSZ26",
+  "5XM3AW",
+  "XBJSJ5",
+  "QCHMBF",
+  "NCAUKK",
+  "SM6XWQ",
+  "MP6LQM",
+  "VLM4VK",
+  "AJ32BW",
+  "2YLEYE",
+  "XVFAP4",
+  "AJ9MQA",
+  "FSDSC3",
+  "VL8UX3",
+  "R9UFFP",
+  "NULWWL",
+  "6FXQQ3",
+  "AAXJHL",
+  "GHZWH5",
+  "CKDD84",
+  "BFHCP7",
+  "MFDX76",
+  "VT5FUE",
+  "HAQS8L",
+  "DJ2TWQ",
+  "54QVFK",
+  "7TBJBQ",
+  "TE2RM9",
+  "ZTSFS5",
+  "DQEZYF",
+  "7UX7WX",
+  "DQVFFC",
+  "LLZVCJ",
+  "CHHZDZ",
+  "WQ99BR",
+  "8EABXY",
+  "EK78GA",
+  "3FBPPA",
+  "JW45XB",
+  "2LCKVU",
+  "QZVMVV",
+  "BYM3XD",
+  "8VHVBT",
+  "DKPY9A",
+  "NG8LVC",
+  "V3LVWK",
+  "4FGFHU",
+  "VDEHYE",
+  "8ZB2SL",
+  "RNSE3L",
+  "ZQTYK4",
+  "BF43MG",
+  "FE3GBR",
+  "2TKPYS",
+  "WGFCX8",
+  "VEG4GU",
+  "RA9SWD",
+  "XAE4EP",
+  "3ENZLS",
+  "34RFJE",
+  "SNVNP9",
+  "ZANU9M",
+  "39RBVW",
+  "G3LLUH",
+  "TL4EPE",
+  "LER74T",
+  "SRBCC4",
+  "P3SXKV",
+  "VAR39Q",
+  "7C6URY",
+  "SKZF4D"
+ ]
+}

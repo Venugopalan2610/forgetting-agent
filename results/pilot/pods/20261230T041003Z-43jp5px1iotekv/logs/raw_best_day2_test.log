@@ -1,0 +1,6 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:13,  2.54it/s]Loading weights:  31%|███▏      | 107/340 [00:00<00:00, 282.29it/s]Loading weights:  50%|████▉     | 169/340 [00:00<00:00, 368.92it/s]Loading weights:  67%|██████▋   | 229/340 [00:00<00:00, 418.30it/s]Loading weights:  84%|████████▍ | 287/340 [00:00<00:00, 381.55it/s]Loading weights:  99%|█████████▉| 336/340 [00:01<00:00, 398.53it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 339.21it/s]
+starting from runs/exp0/raw_best/day2/lora.pt (364 LoRA tensors verified)
+test day 2: [3, 5, 7, 13, 10, 18, 2, 19] mean 9.62 | day0 retention: [19, 18, 19, 6, 18, 2, 17, 2] mean 12.62 vaults 0/8 (523 s)
+done in 8.7 min

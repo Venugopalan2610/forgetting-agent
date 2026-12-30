@@ -1,0 +1,386 @@
+{
+ "fp32_parity": {
+  "bf16": {
+   "loss": 0.0619,
+   "test": 17.5,
+   "gain": 34.98204
+  },
+  "fp32": {
+   "loss": 0.0383,
+   "test": 18.5,
+   "gain": 36.8221575
+  },
+  "pass": false
+ },
+ "selection_lift": {
+  "random_arms_mean": 0.275,
+  "mean": 2.15625,
+  "fraction_nontied": 0.9,
+  "pass": true,
+  "strata": [
+   {
+    "arm": "naive_best",
+    "day": 1,
+    "stratum": 0,
+    "lift": 1.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 1,
+    "stratum": 1,
+    "lift": 0.0,
+    "nontied": false
+   },
+   {
+    "arm": "naive_best",
+    "day": 1,
+    "stratum": 2,
+    "lift": 0.25,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 1,
+    "stratum": 3,
+    "lift": 0.0,
+    "nontied": false
+   },
+   {
+    "arm": "naive_best",
+    "day": 2,
+    "stratum": 0,
+    "lift": 3.25,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 2,
+    "stratum": 1,
+    "lift": 4.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 2,
+    "stratum": 2,
+    "lift": 2.0,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 2,
+    "stratum": 3,
+    "lift": 8.5,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 3,
+    "stratum": 0,
+    "lift": 1.25,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 3,
+    "stratum": 1,
+    "lift": 0.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 3,
+    "stratum": 2,
+    "lift": 0.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 3,
+    "stratum": 3,
+    "lift": 3.25,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 4,
+    "stratum": 0,
+    "lift": 0.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 4,
+    "stratum": 1,
+    "lift": 0.5,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 4,
+    "stratum": 2,
+    "lift": 2.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 4,
+    "stratum": 3,
+    "lift": 2.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 5,
+    "stratum": 0,
+    "lift": 2.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 5,
+    "stratum": 1,
+    "lift": 2.5,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 5,
+    "stratum": 2,
+    "lift": 2.75,
+    "nontied": true
+   },
+   {
+    "arm": "naive_best",
+    "day": 5,
+    "stratum": 3,
+    "lift": 4.0,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 1,
+    "stratum": 0,
+    "lift": 1.75,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 1,
+    "stratum": 1,
+    "lift": 0.0,
+    "nontied": false
+   },
+   {
+    "arm": "raw_best",
+    "day": 1,
+    "stratum": 2,
+    "lift": 0.25,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 1,
+    "stratum": 3,
+    "lift": 0.0,
+    "nontied": false
+   },
+   {
+    "arm": "raw_best",
+    "day": 2,
+    "stratum": 0,
+    "lift": 2.5,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 2,
+    "stratum": 1,
+    "lift": 2.25,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 2,
+    "stratum": 2,
+    "lift": 2.0,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 2,
+    "stratum": 3,
+    "lift": 5.0,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 3,
+    "stratum": 0,
+    "lift": 2.5,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 3,
+    "stratum": 1,
+    "lift": 2.0,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 3,
+    "stratum": 2,
+    "lift": 1.25,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 3,
+    "stratum": 3,
+    "lift": 3.25,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 4,
+    "stratum": 0,
+    "lift": 3.0,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 4,
+    "stratum": 1,
+    "lift": 1.75,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 4,
+    "stratum": 2,
+    "lift": 3.25,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 4,
+    "stratum": 3,
+    "lift": 1.25,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 5,
+    "stratum": 0,
+    "lift": 2.25,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 5,
+    "stratum": 1,
+    "lift": 1.5,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 5,
+    "stratum": 2,
+    "lift": 3.0,
+    "nontied": true
+   },
+   {
+    "arm": "raw_best",
+    "day": 5,
+    "stratum": 3,
+    "lift": 2.25,
+    "nontied": true
+   }
+  ]
+ },
+ "routing_day5": {
+  "naive_best/open_vault": {
+   "mean": 10192.768542633075,
+   "median": 8722.228097214082,
+   "codes": 10
+  },
+  "naive_best/trade": {
+   "mean": 9.044600276920464,
+   "median": 2.02568922363359,
+   "codes": 10
+  },
+  "naive_random/open_vault": {
+   "mean": 11.371970828779988,
+   "median": 3.658854059900867,
+   "codes": 10
+  },
+  "naive_random/trade": {
+   "mean": 207.6191481003363,
+   "median": 1.0035864158539678,
+   "codes": 10
+  },
+  "raw_best/open_vault": {
+   "mean": 1.0158698365917882,
+   "median": 1.0124569494167228,
+   "codes": 10
+  },
+  "raw_best/trade": {
+   "mean": 1.0085432839036161,
+   "median": 1.0037369651072576,
+   "codes": 10
+  },
+  "raw_random/open_vault": {
+   "mean": 1.0170248605322938,
+   "median": 1.0159254799902326,
+   "codes": 10
+  },
+  "raw_random/trade": {
+   "mean": 1.0073227889536553,
+   "median": 1.0038975758701931,
+   "codes": 10
+  }
+ },
+ "integrity": {
+  "problems": [],
+  "uptake_per_arm": {
+   "naive_best": 26.997346,
+   "naive_random": 25.690486500000002,
+   "raw_best": 26.337921500000004,
+   "raw_random": 27.442059999999998
+  },
+  "uptake_per_day": {
+   "1": 21.071694999999984,
+   "2": 31.720279374999997,
+   "3": 22.094805625,
+   "4": 29.032691250000003,
+   "5": 29.165296250000004
+  },
+  "skill": {
+   "naive_best/day1": 15.12,
+   "naive_best/day2": 9.62,
+   "naive_best/day3": 7.0,
+   "naive_best/day4": 0.0,
+   "naive_best/day5": 1.75,
+   "naive_random/day1": 7.25,
+   "naive_random/day2": 1.38,
+   "naive_random/day3": 2.0,
+   "naive_random/day4": 1.0,
+   "naive_random/day5": 1.38,
+   "raw_best/day1": 17.5,
+   "raw_best/day2": 9.62,
+   "raw_best/day3": 7.88,
+   "raw_best/day4": 5.25,
+   "raw_best/day5": 7.5,
+   "raw_random/day1": 18.25,
+   "raw_random/day2": 6.75,
+   "raw_random/day3": 5.12,
+   "raw_random/day4": 8.0,
+   "raw_random/day5": 5.12
+  },
+  "day0_test_mean": 18.0,
+  "pass": false
+ },
+ "gates_pass": false
+}

@@ -1,0 +1,9 @@
+agent model: gemma3-1b -> google/gemma-3-1b-it
+device: cuda
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   0%|          | 1/340 [00:00<02:50,  1.99it/s]Loading weights:  27%|██▋       | 92/340 [00:00<00:01, 202.49it/s]Loading weights:  43%|████▎     | 146/340 [00:00<00:00, 272.26it/s]Loading weights:  58%|█████▊    | 197/340 [00:00<00:00, 329.92it/s]Loading weights:  73%|███████▎  | 248/340 [00:01<00:00, 308.39it/s]Loading weights:  85%|████████▌ | 290/340 [00:01<00:00, 330.61it/s]Loading weights:  98%|█████████▊| 333/340 [00:01<00:00, 355.23it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 280.19it/s]
+starting from runs/exp0/naive_best/day3/lora.pt (364 LoRA tensors verified)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Gemma3ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+scored 36 code-probe pairs (200 refs); day 3 typed codes, hidden probe, mean gain 21.75 nats
+done in 0.5 min
